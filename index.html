@@ -1446,7 +1446,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
       <div class="inline-row" style="margin-top:14px;">
         <div class="field">
           <label><span class="no">Dr</span> Bulan mulai</label>
-          <input type="month" id="kpiBisnisStart" min="2026-01" value="2026-01">
+          <input type="month" id="kpiBisnisStart" min="2026-02" value="2026-02">
         </div>
         <div class="field">
           <label><span class="no">Ke</span> Bulan akhir</label>
@@ -8331,106 +8331,81 @@ function applyRejectedAlasanFilter_(which){
       wrap.innerHTML = '<div class="empty-log">Belum ada data KPI Bisnis untuk rentang ini.</div>';
       return;
     }
-
     var metrics = [
-      {key:"gadai", label:"Gadai", icon:"🔒"},
-      {key:"pp", label:"PP", icon:"📦"},
-      {key:"nasabah", label:"Nasabah", icon:"👥"},
-      {key:"gaol", label:"Gaol", icon:"🏅"}
+      {key:"gadai", label:"Gadai"},
+      {key:"pp", label:"PP"},
+      {key:"nasabah", label:"Nasabah"},
+      {key:"gaol", label:"Gaol"}
     ];
-    var CHART_H = 200, LABEL_PAD = 22;
+    function tone_(raw){ return raw >= 100 ? 'ok' : (raw >= 79.5 ? 'mid' : 'low'); }
     var totalBobot = 0, totalNilaiKpi = 0;
+    var bulanFirst = String(data.perBulan[0].bulan).split(" ")[0].slice(0,3);
+    var bulanLast = String(data.perBulan[data.perBulan.length-1].bulan).split(" ")[0].slice(0,3);
 
-    // Kartu ringkasan atas (gaya Dashboard Harian) — paling atas
-    var bobotMap = (typeof BOBOT_KPI === "object" && BOBOT_KPI) ? BOBOT_KPI : {gadai:25,pp:25,nasabah:25,gaol:25};
-    var cardsHtml = '<div class="kinerja-kpi-grid kpi-bisnis-top kb-grid">' + metrics.map(function(metric){
-      var tt = data.totals[metric.key] || {aktual:0,target:0};
-      var nAktual = Number(tt.aktual) || 0;
-      var nTarget = Number(tt.target) || 0;
-      var pctRaw = nTarget > 0 ? (nAktual / nTarget) * 100 : 0;
-      var pct = pctTxt_(pctRaw);
-      var ringPct = Math.max(0, Math.min(100, pctRaw));
-      var wAktual = Math.max(0, Math.min(100, pctRaw));
-      var selisih = nAktual - nTarget;
-      var bobot = Number(bobotMap[metric.key]) || 25;
-      var scoring = (typeof scoringFromPersentase_ === "function") ? scoringFromPersentase_(pctRaw) : (pctRaw >= 100 ? 1 : pctRaw/100);
-      var nilaiKpi = Math.round(bobot * scoring * 100) / 100;
-      return '<div class="kinerja-kpi-card kb-card">'+
-        '<div class="kinerja-kpi-card-head kb-head">'+
-          '<span class="label kb-label">'+metric.label.toUpperCase()+'</span>'+
-          '<div class="kinerja-kpi-ring" style="--ring-pct:'+ringPct+'%;--ring-color:#2563EB;"><span>'+pct+'%</span></div>'+
-        '</div>'+
-        '<div class="kinerja-kpi-nums kb-nums">Aktual: <b>'+fmt(nAktual)+'</b> &nbsp;|&nbsp; Target: <b>'+fmt(nTarget)+'</b></div>'+
-        '<div class="kpi-tri-bar kb-track">'+
-          '<div class="seg aktual kb-fill'+(pctRaw>=100?' capai':'')+'" style="width:'+wAktual+'%;"></div>'+
-        '</div>'+
-        '<div class="kinerja-kpi-footer kb-foot">'+
-          '<span>Selisih: <b class="'+(selisih>=0?'kb-pos':'kb-neg')+'">'+(selisih>=0?"+":"")+fmt(selisih)+'</b></span>'+
-          '<span>Nilai KPI: <b>'+fmt(nilaiKpi)+'</b> · bobot '+bobot+'</span>'+
-        '</div>'+
-      '</div>';
-    }).join("") + '</div>';
-
-    var sectionsHtml = metrics.map(function(metric){
-      var t = data.totals[metric.key];
-      var pctRaw = t.target > 0 ? (t.aktual / t.target) * 100 : 0;
-      var pct = pctTxt_(pctRaw);
-      var selisih = t.aktual - t.target;
-      var selisihColor = selisih >= 0 ? "var(--ok)" : "var(--err)";
-      var selisihLabel = selisih > 0 ? "lebih" : (selisih < 0 ? "kurang" : "pas");
-
+    var info = metrics.map(function(metric, idx){
+      var t = data.totals[metric.key] || {aktual:0,target:0};
+      var nA = Number(t.aktual)||0, nT = Number(t.target)||0;
+      var raw = nT > 0 ? (nA / nT) * 100 : 0;
       var bobot = BOBOT_KPI[metric.key];
-      var scoring = scoringFromPersentase_(pctRaw);
-      var nilaiKpi = bobot * scoring;
-      totalBobot += bobot;
-      totalNilaiKpi += nilaiKpi;
+      var scoring = scoringFromPersentase_(raw);
+      var nilai = bobot * scoring;
+      totalBobot += bobot; totalNilaiKpi += nilai;
+      return { m:metric, idx:idx, a:nA, t:nT, raw:raw, pct:pctTxt_(raw), gap:nA-nT, bobot:bobot, scoring:scoring, nilai:nilai };
+    });
 
-      var maxVal = Math.max.apply(null, data.perBulan.map(function(r){
-        return Math.max(r[metric.key].target, r[metric.key].aktual);
-      }).concat([1]));
+    var kpiCards = info.map(function(x){
+      return '<button type="button" class="om-kpi ' + tone_(x.raw) + '" data-go="' + x.idx + '">' +
+        '<span class="om-k-top"><span class="om-k-name">' + x.m.label + '</span><span class="om-k-gap">' + (x.t > 0 ? (x.gap >= 0 ? 'Lebih ' : 'Kurang ') + fmt(Math.abs(x.gap)) : '–') + '</span></span>' +
+        '<span class="om-k-val">' + x.pct + '%</span>' +
+        '<span class="om-k-bar"><i style="width:' + Math.min(100, x.raw).toFixed(1) + '%"></i></span>' +
+        '<span class="om-k-sub"><span>' + fmt(x.a) + ' / ' + fmt(x.t) + '</span></span>' +
+        '<span class="om-k-foot"><span>Nilai KPI <b>' + fmt(x.nilai) + '</b> dari ' + x.bobot + '</span><span>Skor ' + Math.round(x.scoring*100) + '%</span></span>' +
+      '</button>';
+    }).join('');
 
-      var barsHtml = data.perBulan.map(function(r){
-        var m = r[metric.key];
-        var tH = Math.round((m.target / maxVal) * (CHART_H - LABEL_PAD));
-        var aH = Math.round((m.aktual / maxVal) * (CHART_H - LABEL_PAD));
-        var hit = m.target > 0 && m.aktual >= m.target;
-        return '<div class="ob-group"><div class="ob-bars">'+
-          '<div class="ob-bar target" style="height:'+tH+'px;"><span class="ob-bar-val">'+fmt(m.target)+'</span></div>'+
-          '<div class="ob-bar aktual'+(hit?' capai':'')+'" style="height:'+aH+'px;"><span class="ob-bar-val">'+fmt(m.aktual)+'</span></div>'+
-          '</div></div>';
-      }).join("");
+    var totalPct = totalBobot > 0 ? (totalNilaiKpi / totalBobot) * 100 : 0;
+    var hero = '<div class="kp-hero">' +
+      '<div class="kp-ring" style="--p:' + Math.min(100, totalPct).toFixed(1) + '"><b>' + fmt(totalNilaiKpi) + '</b><small>/ ' + totalBobot + '</small></div>' +
+      '<div class="kp-hero-tx"><span class="kp-eyebrow">Total Nilai KPI Bisnis</span>' +
+        '<div class="kp-big">' + fmt(totalNilaiKpi) + ' <small>dari ' + totalBobot + ' poin</small></div>' +
+        '<div class="kp-chips">' + info.map(function(x){ return '<span class="' + tone_(x.raw) + '">' + x.m.label + ' ' + fmt(x.nilai) + '/' + x.bobot + '</span>'; }).join('') + '</div>' +
+      '</div>' +
+      '<div class="kp-range">' + data.perBulan.length + ' bulan<br><b>' + bulanFirst + ' – ' + bulanLast + '</b></div>' +
+    '</div>';
 
-      var labelsHtml = data.perBulan.map(function(r){
-        var mm = r[metric.key], aRaw = (mm.target > 0) ? (mm.aktual / mm.target) * 100 : 0;
-        return '<div class="ob-month-label">'+r.bulan.split(" ")[0].slice(0,3).toUpperCase()+'<span class="ob-month-ach'+(aRaw>=100?' ok':'')+'">'+pctTxt_(aRaw)+'%</span></div>';
-      }).join("");
+    var charts = info.map(function(x){
+      var key = x.m.key, maxVal = 1;
+      data.perBulan.forEach(function(r){ maxVal = Math.max(maxVal, r[key].target, r[key].aktual); });
+      var cols = data.perBulan.map(function(r){
+        var m = r[key], t = Number(m.target)||0, a = Number(m.aktual)||0;
+        var raw = t > 0 ? (a / t) * 100 : 0, tH = (t / maxVal) * 100, aH = (a / maxVal) * 100;
+        var bl = escHtml(String(r.bulan));
+        return '<div class="om-col' + (t > 0 && a >= t ? ' hit' : '') + '" title="' + bl + ': aktual ' + fmt(a) + ', target ' + fmt(t) + '">' +
+          '<div class="om-plot"><span class="om-tgt" style="height:' + tH.toFixed(2) + '%"></span><span class="om-act" style="height:' + aH.toFixed(2) + '%"></span>' +
+          '<span class="om-val" style="bottom:' + Math.max(tH, aH).toFixed(2) + '%">' + fmt(a) + '</span></div>' +
+          '<div class="om-mon">' + escHtml(String(r.bulan).split(" ")[0].slice(0,3)) + '</div>' +
+          '<div class="om-pct ' + (t > 0 ? tone_(raw) : 'none') + '">' + pctTxt_(raw) + '%</div>' +
+          '<div class="om-tv">' + fmt(t) + '</div></div>';
+      }).join('');
+      return '<section class="om-chart-card" data-om="' + x.idx + '">' +
+        '<header class="om-ch-head"><div><h4>' + x.m.label + ' <span class="kp-w">bobot ' + x.bobot + '</span></h4>' +
+        '<p>Aktual <b>' + fmt(x.a) + '</b> dari target ' + fmt(x.t) + ' · ' + (x.gap >= 0 ? 'lebih ' : 'kurang ') + fmt(Math.abs(x.gap)) + '</p></div>' +
+        '<span class="om-badge ' + tone_(x.raw) + '">' + x.pct + '%</span></header>' +
+        '<div class="kp-score"><span>Scoring ' + Math.round(x.scoring*100) + '%</span><span>' + x.bobot + ' × ' + Math.round(x.scoring*100) + '% = <b>' + fmt(x.nilai) + '</b></span></div>' +
+        '<div class="om-legend"><span><i class="t"></i>Target</span><span><i class="a"></i>Aktual</span><span><i class="h"></i>Capai target</span><span class="note">Angka bawah = target · oranye &lt; 80%</span></div>' +
+        '<div class="om-scroll"><div class="om-cols" style="--n:' + data.perBulan.length + '">' + cols + '</div></div></section>';
+    }).join('');
 
-      return '<div class="rejected-top3 kb-sec">'+
-        '<div class="rejected-top3-title">'+metric.label+' <span style="color:var(--ink-soft); font-weight:400; text-transform:none; letter-spacing:0;">(Bobot '+bobot+')</span></div>'+
-        '<div class="ob-summary">'+
-          '<div class="ob-summary-card"><div class="k">Target</div><div class="v">'+fmt(t.target)+'</div></div>'+
-          '<div class="ob-summary-card ach"><div class="k">Pencapaian</div><div class="v">'+fmt(t.aktual)+'</div></div>'+
-          '<div class="ob-summary-card"><div class="k">Persentase</div><div class="v">'+pct+'%</div></div>'+
-          '<div class="ob-summary-card"><div class="k">Selisih</div><div class="v" style="color:'+selisihColor+';">'+(selisih>=0?"+":"")+fmt(selisih)+' ('+selisihLabel+')</div></div>'+
-          '<div class="ob-summary-card ach"><div class="k">Nilai KPI</div><div class="v">'+fmt(nilaiKpi)+'</div>'+
-            '<div style="font-size:9.5px; color:var(--ink-soft); margin-top:3px; font-family:\'JetBrains Mono\', monospace;">Scoring '+Math.round(scoring*100)+'% &middot; '+bobot+' &times; '+(scoring*100)+'%</div>'+
-          '</div>'+
-        '</div>'+
-        '<div class="ob-legend"><div class="item"><span class="swatch target"></span>Target</div><div class="item"><span class="swatch aktual"></span>Aktual</div><div class="item"><span class="swatch capai"></span>Capai target</div></div>'+
-        '<div class="ob-scroll"><div class="ob-scroll-in" style="--n:'+data.perBulan.length+'">'+
-        '<div class="ob-chart">'+barsHtml+'</div>'+
-        '<div class="ob-month-labels">'+labelsHtml+'</div>'+
-        '</div></div>'+
-      '</div>';
-    }).join("");
-
-    var totalHtml =
-      '<div class="ob-summary-card ach kb-total">'+
-        '<div class="k">Total Nilai KPI Bisnis</div>'+
-        '<div class="v" style="font-size:24px;">'+fmt(totalNilaiKpi)+' <span style="font-size:13px; color:var(--ink-soft); font-weight:400;">/ '+totalBobot+'</span></div>'+
-      '</div>';
-
-    wrap.innerHTML = cardsHtml + totalHtml + sectionsHtml;
+    wrap.innerHTML = '<div class="om-root kp-root" data-keepcolor>' + hero + '<div class="om-kpis">' + kpiCards + '</div><div class="om-grid">' + charts + '</div></div>';
+    Array.prototype.forEach.call(wrap.querySelectorAll('.om-scroll'), function(sc){ sc.scrollLeft = sc.scrollWidth; });
+    Array.prototype.forEach.call(wrap.querySelectorAll('.om-kpi'), function(btn){
+      btn.addEventListener('click', function(){
+        var card = wrap.querySelector('.om-chart-card[data-om="' + btn.getAttribute('data-go') + '"]');
+        if(!card) return;
+        card.scrollIntoView({ behavior:'smooth', block:'nearest' });
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+      });
+    });
   }
 
   $on("kpiBisnisLoadBtn", "click", function(){
@@ -8474,44 +8449,54 @@ function applyRejectedAlasanFilter_(which){
       return;
     }
 
-    function chartBlock_(title, months){
-      if(!months || !months.length) return '';
-      var totT = 0, totA = 0, maxVal = 1;
-      months.forEach(function(r){
-        totT += Number(r.target)||0;
-        totA += Number(r.aktual)||0;
-        maxVal = Math.max(maxVal, Number(r.target)||0, Number(r.aktual)||0);
+    function num_(v){ return Number(v)||0; }
+    function tone_(raw){ return raw >= 100 ? 'ok' : (raw >= 79.5 ? 'mid' : 'low'); }
+    function stat_(months){
+      var s = { t:0, a:0, n:(months||[]).length, hit:0, best:null };
+      (months||[]).forEach(function(m){
+        var t = num_(m.target), a = num_(m.aktual);
+        s.t += t; s.a += a;
+        if(t > 0){
+          if(a >= t) s.hit++;
+          if(!s.best || a/t > s.best.r) s.best = { r:a/t, bulan:String(m.bulan).slice(0,3) };
+        }
       });
-      var ach = totT > 0 ? pctTxt_((totA / totT) * 100) : 0;
-      var CHART_H = 160, LABEL_PAD = 20;
-      var barsHtml = months.map(function(r){
-        var tH = Math.round(((Number(r.target)||0) / maxVal) * (CHART_H - LABEL_PAD));
-        var aH = Math.round(((Number(r.aktual)||0) / maxVal) * (CHART_H - LABEL_PAD));
-        var hit = (Number(r.target)||0) > 0 && (Number(r.aktual)||0) >= (Number(r.target)||0);
-        return '<div class="ob-group"><div class="ob-bars">'+
-          '<div class="ob-bar target" style="height:'+tH+'px;"><span class="ob-bar-val">'+fmt(r.target)+'</span></div>'+
-          '<div class="ob-bar aktual'+(hit?' capai':'')+'" style="height:'+aH+'px;"><span class="ob-bar-val">'+fmt(r.aktual)+'</span></div>'+
-          '</div></div>';
-      }).join("");
-      var labelsHtml = months.map(function(r){
-        var aRaw = (Number(r.target)>0) ? (Number(r.aktual)/Number(r.target))*100 : 0;
-        return '<div class="ob-month-label">'+String(r.bulan).slice(0,3)+'<span class="ob-month-ach'+(aRaw>=100?' ok':'')+'">'+pctTxt_(aRaw)+'%</span></div>';
-      }).join("");
-      return '<div class="ob-cat-block">'+
-        '<div class="ob-cat-head">'+
-          '<span class="ob-cat-title">'+title+'</span>'+
-          '<span class="ob-cat-meta">Target '+fmt(totT)+' · Aktual '+fmt(totA)+' · <b>'+ach+'%</b></span>'+
-        '</div>'+
-        '<div class="ob-legend">'+
-          '<span class="item"><span class="swatch target"></span>Target</span>'+
-          '<span class="item"><span class="swatch aktual"></span>Aktual</span>'+
-          '<span class="item"><span class="swatch capai"></span>Capai target</span>'+
-        '</div>'+
-        '<div class="ob-scroll"><div class="ob-scroll-in" style="--n:'+months.length+'">'+
-        '<div class="ob-chart" style="min-height:'+CHART_H+'px">'+barsHtml+'</div>'+
-        '<div class="ob-month-labels">'+labelsHtml+'</div>'+
-        '</div></div>'+
-      '</div>';
+      s.raw = s.t > 0 ? (s.a / s.t) * 100 : 0;
+      s.ach = s.t > 0 ? pctTxt_(s.raw) : 0;
+      s.gap = s.a - s.t;
+      return s;
+    }
+    function gapTxt_(g){ return g >= 0 ? 'Lebih ' + fmt(g) : 'Kurang ' + fmt(-g); }
+
+    function chartBlock_(title, months, idx){
+      if(!months || !months.length) return '';
+      var s = stat_(months), maxVal = 1;
+      months.forEach(function(r){ maxVal = Math.max(maxVal, num_(r.target), num_(r.aktual)); });
+      var cols = months.map(function(r){
+        var t = num_(r.target), a = num_(r.aktual);
+        var raw = t > 0 ? (a / t) * 100 : 0;
+        var tH = (t / maxVal) * 100, aH = (a / maxVal) * 100;
+        var bln = escHtml(String(r.bulan));
+        var tip = bln + ': aktual ' + fmt(a) + ', target ' + fmt(t) + (t > 0 ? ', ' + gapTxt_(a - t).toLowerCase() : '');
+        return '<div class="om-col' + (t > 0 && a >= t ? ' hit' : '') + '" title="' + tip + '">' +
+          '<div class="om-plot">' +
+            '<span class="om-tgt" style="height:' + tH.toFixed(2) + '%"></span>' +
+            '<span class="om-act" style="height:' + aH.toFixed(2) + '%"></span>' +
+            '<span class="om-val" style="bottom:' + Math.max(tH, aH).toFixed(2) + '%">' + fmt(a) + '</span>' +
+          '</div>' +
+          '<div class="om-mon">' + escHtml(String(r.bulan).slice(0,3)) + '</div>' +
+          '<div class="om-pct ' + (t > 0 ? tone_(raw) : 'none') + '">' + pctTxt_(raw) + '%</div>' +
+          '<div class="om-tv">' + fmt(t) + '</div>' +
+        '</div>';
+      }).join('');
+      return '<section class="om-chart-card" data-om="' + idx + '">' +
+        '<header class="om-ch-head">' +
+          '<div><h4>' + escHtml(title) + '</h4><p>Aktual <b>' + fmt(s.a) + '</b> dari target ' + fmt(s.t) + '</p></div>' +
+          '<span class="om-badge ' + tone_(s.raw) + '">' + s.ach + '%</span>' +
+        '</header>' +
+        '<div class="om-legend"><span><i class="t"></i>Target</span><span><i class="a"></i>Aktual</span><span><i class="h"></i>Capai target</span><span class="note">Angka bawah = target \u00b7 oranye &lt; 80%</span></div>' +
+        '<div class="om-scroll"><div class="om-cols" style="--n:' + months.length + '">' + cols + '</div></div>' +
+      '</section>';
     }
 
     var cabangLabel = cabang === "TOTAL_AREA" ? "Total Area (Semua Cabang)" : cabang;
@@ -8519,33 +8504,45 @@ function applyRejectedAlasanFilter_(which){
     // Siapkan list kategori (fallback Gadai saja)
     var cats = (kategori && kategori.length) ? kategori : [{ key:"gadai", label:"Gadai", months: results }];
 
-    // Summary per KPI (bukan gabungan)
-    var kpiCards = cats.map(function(cat){
-      var totT = 0, totA = 0, n = (cat.months||[]).length;
-      (cat.months||[]).forEach(function(m){
-        totT += Number(m.target)||0;
-        totA += Number(m.aktual)||0;
-      });
-      var ach = totT > 0 ? pctTxt_((totA / totT) * 100) : 0;
-      return '<div class="ob-summary-card ob-kpi-card">'+
-        '<div class="k">'+escHtml(cat.label||cat.key)+' · '+n+' bln</div>'+
-        '<div class="v">'+ach+'%</div>'+
-        '<div class="k">T '+fmt(totT)+' · A '+fmt(totA)+'</div>'+
-      '</div>';
+    var first = (cats[0] && cats[0].months) || [];
+    var range = first.length ? String(first[0].bulan).slice(0,3) + ' – ' + String(first[first.length-1].bulan).slice(0,3) : '';
+
+    // Ringkasan per KPI (bukan gabungan)
+    var kpiCards = cats.map(function(cat, idx){
+      var s = stat_(cat.months || []);
+      return '<button type="button" class="om-kpi ' + tone_(s.raw) + '" data-go="' + idx + '">' +
+        '<span class="om-k-top"><span class="om-k-name">' + escHtml(cat.label||cat.key) + '</span><span class="om-k-gap">' + (s.t > 0 ? gapTxt_(s.gap) : '–') + '</span></span>' +
+        '<span class="om-k-val">' + s.ach + '%</span>' +
+        '<span class="om-k-bar"><i style="width:' + Math.min(100, s.raw).toFixed(1) + '%"></i></span>' +
+        '<span class="om-k-sub"><span>' + fmt(s.a) + ' / ' + fmt(s.t) + '</span></span>' +
+        '<span class="om-k-foot"><span>' + s.hit + ' dari ' + s.n + ' bulan capai</span>' + (s.best ? '<span>Terbaik: ' + escHtml(s.best.bulan) + '</span>' : '') + '</span>' +
+      '</button>';
     }).join('');
 
     var summaryHtml =
-      '<div class="ob-summary-top">'+
-        '<div class="ob-summary-card"><div class="k">Cabang / Area</div><div class="v" style="font-size:14px;">'+cabangLabel+'</div></div>'+
-        '<button type="button" class="btn-xs ob-export-btn" id="obExportBtn">Export Excel</button>'+
-      '</div>'+
-      '<div class="ob-summary ob-summary-kpi">'+kpiCards+'</div>';
+      '<div class="om-bar">' +
+        '<div class="om-where"><b>' + escHtml(cabangLabel) + '</b><span>' + first.length + ' bulan' + (range ? ' · ' + range : '') + '</span></div>' +
+        '<button type="button" class="om-export" id="obExportBtn"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg>Export Excel</button>' +
+      '</div>' +
+      '<div class="om-kpis">' + kpiCards + '</div>';
 
-    var chartsHtml = cats.map(function(cat){
-      return chartBlock_(cat.label || cat.key, cat.months || []);
+    var chartsHtml = cats.map(function(cat, idx){
+      return chartBlock_(cat.label || cat.key, cat.months || [], idx);
     }).join('');
 
-    wrap.innerHTML = summaryHtml + '<div class="ob-cat-stack">'+chartsHtml+'</div>';
+    wrap.innerHTML = '<div class="om-root' + (cats.length < 2 ? ' single' : '') + '" data-keepcolor>' + summaryHtml + '<div class="om-grid">' + chartsHtml + '</div></div>';
+
+    // layar sempit: tampilkan bulan terbaru dulu
+    Array.prototype.forEach.call(wrap.querySelectorAll('.om-scroll'), function(sc){ sc.scrollLeft = sc.scrollWidth; });
+
+    Array.prototype.forEach.call(wrap.querySelectorAll('.om-kpi'), function(btn){
+      btn.addEventListener('click', function(){
+        var card = wrap.querySelector('.om-chart-card[data-om="' + btn.getAttribute('data-go') + '"]');
+        if(!card) return;
+        card.scrollIntoView({ behavior:'smooth', block:'nearest' });
+        card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+      });
+    });
 
     // Export Excel (CSV → Excel-friendly)
     var expBtn = wrap.querySelector("#obExportBtn");
@@ -19484,5 +19481,128 @@ html[data-mode="dark"] :is(#adminSidebar,#kanitSidebar) .admin-nav-btn.active::a
   label();
 })();
 </script>
+<style id="omset-bulanan-polish-20261205">@layer uipolish{
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-root{--c:#fff;--bd:#E3E9F4;--tx:#0B1F4B;--mu:#5B6B8C;--dim:#8794B3;--tg:#E4E9F8;--tgb:#BFCBEA;--ac1:#4F82F0;--ac2:#2552C4;--ok1:#2FC57A;--ok2:#12894F;display:flex;flex-direction:column;gap:12px;color:var(--tx);}
+html[data-mode="dark"] :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-root{--c:#0F2150;--bd:rgba(150,185,255,.16);--tx:#EAF0FF;--mu:#A9B8DC;--dim:#8292BC;--tg:rgba(150,180,255,.13);--tgb:rgba(150,180,255,.34);--ac1:#6EA0FF;--ac2:#2F6BE8;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-root *{box-sizing:border-box;-webkit-text-fill-color:currentColor !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-bar{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;flex-wrap:wrap !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-where{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-where b{font-size:16px !important;font-weight:800 !important;color:var(--tx) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-where span{font-size:12px !important;font-weight:700 !important;color:var(--mu) !important;background:var(--tg);padding:4px 10px;border-radius:99px;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-export{display:inline-flex !important;align-items:center !important;gap:7px !important;width:auto !important;height:36px !important;min-height:36px !important;margin:0 !important;padding:0 16px !important;border-radius:11px !important;border:1px solid var(--bd) !important;background:var(--c) !important;color:var(--tx) !important;font:700 12.5px Inter,system-ui,sans-serif !important;box-shadow:0 1px 2px rgba(15,23,42,.06) !important;cursor:pointer;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-export:hover{border-color:var(--ac1) !important;color:var(--ac2) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-kpis{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(210px,1fr)) !important;gap:12px !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) button.om-kpi{display:flex !important;flex-direction:column !important;align-items:stretch !important;justify-content:flex-start !important;gap:6px !important;width:100% !important;height:auto !important;min-height:0 !important;max-height:none !important;margin:0 !important;padding:13px 16px 12px !important;text-align:left !important;border:1px solid var(--bd) !important;border-radius:16px !important;background:var(--c) !important;color:var(--tx) !important;box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 24px -18px rgba(15,23,42,.35) !important;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s,border-color .15s;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) button.om-kpi:hover{transform:translateY(-2px) !important;border-color:var(--ac1) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-kpi.ok{--st:#16A34A;--stbg:rgba(22,163,74,.13);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-kpi.mid{--st:#2F6BFF;--stbg:rgba(47,107,255,.12);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-kpi.low{--st:#E07A0B;--stbg:rgba(224,122,11,.14);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-top{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-name{font-size:11.5px !important;font-weight:800 !important;letter-spacing:.1em;text-transform:uppercase;color:var(--mu) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-gap{font-size:11px !important;font-weight:800 !important;padding:3px 9px;border-radius:99px;background:var(--stbg);color:var(--st) !important;white-space:nowrap;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-val{font-size:30px !important;font-weight:800 !important;line-height:1.05;letter-spacing:-.02em;color:var(--tx) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-bar{display:block;height:7px;border-radius:99px;background:var(--tg);overflow:hidden;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-bar i{display:block;height:100%;border-radius:99px;background:var(--st);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-sub{font-size:12.5px !important;font-weight:700 !important;color:var(--tx) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-sub span{color:inherit !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 8px;font-size:11px !important;font-weight:600 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-foot span{color:var(--dim) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-grid{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:12px !important;}
+@media (min-width:1100px){:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-root:not(.single) .om-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;}}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-chart-card{min-width:0;padding:14px 14px 10px;border:1px solid var(--bd);border-radius:18px;background:var(--c);box-shadow:0 10px 28px -22px rgba(15,23,42,.45);scroll-margin:70px;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-chart-card.flash{animation:omFlash 1.3s ease;}
+@keyframes omFlash{20%,60%{box-shadow:0 0 0 4px rgba(47,107,255,.35);border-color:#2F6BFF}}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-ch-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-ch-head h4{margin:0 !important;padding:0 !important;font-size:15px !important;font-weight:800 !important;color:var(--tx) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-ch-head p{margin:2px 0 0 !important;font-size:12px !important;color:var(--mu) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-ch-head p b{color:var(--tx) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-badge{flex:0 0 auto;padding:5px 12px;border-radius:99px;font-size:13px !important;font-weight:800 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-badge.ok{background:rgba(22,163,74,.14);color:#12894F !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-badge.mid{background:rgba(47,107,255,.13);color:#2457C5 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-badge.low{background:rgba(224,122,11,.15);color:#B45F06 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:9px 0 4px;font-size:11px;font-weight:700;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend span{display:inline-flex;align-items:center;gap:5px;color:var(--mu) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend i{width:10px;height:10px;border-radius:3px;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend i.t{background:var(--tg);border:1px solid var(--tgb);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend i.a{background:var(--ac2);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend i.h{background:var(--ok2);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend .note{margin-left:auto;color:var(--dim) !important;font-weight:600;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-cols{display:grid;grid-template-columns:repeat(var(--n),minmax(40px,1fr));min-width:calc(var(--n) * 40px);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-col{min-width:0;text-align:center;padding:0 1px 2px;border-radius:10px;transition:background .15s;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-col:hover{background:rgba(79,130,240,.09);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-plot{position:relative;height:148px;margin-top:20px;border-bottom:1px solid var(--bd);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-tgt,:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-act{position:absolute;bottom:0;left:50%;transform:translateX(-50%);}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-tgt{width:min(34px,78%);border-radius:7px 7px 0 0;background:var(--tg);border:1px solid var(--tgb);border-bottom:0;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-act{width:min(20px,46%);border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--ac1),var(--ac2));transform-origin:bottom;animation:omGrow .5s ease both;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-col.hit .om-act{background:linear-gradient(180deg,var(--ok1),var(--ok2));}
+@keyframes omGrow{from{height:0}}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-val{position:absolute;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:11px !important;font-weight:800 !important;white-space:nowrap;color:var(--tx) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-mon{margin-top:6px;font-size:11px !important;font-weight:800 !important;text-transform:uppercase;letter-spacing:.04em;color:var(--mu) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-pct{display:inline-block;margin-top:3px;padding:1px 5px;border-radius:6px;font-size:10.5px !important;font-weight:800 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-pct.ok{background:rgba(22,163,74,.14);color:#12894F !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-pct.mid{background:rgba(47,107,255,.11);color:#2457C5 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-pct.low{background:rgba(224,122,11,.15);color:#B45F06 !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-pct.none{color:var(--dim) !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-tv{margin-top:3px;font-size:10.5px !important;font-weight:600 !important;color:var(--dim) !important;}
+html[data-mode="dark"] :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) :is(.om-badge,.om-pct).ok{color:#86EFAC !important;}
+html[data-mode="dark"] :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) :is(.om-badge,.om-pct).mid{color:#A9C5FF !important;}
+html[data-mode="dark"] :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) :is(.om-badge,.om-pct).low{color:#FCD08A !important;}
+@media (max-width:720px){
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-kpis{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important;}
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) button.om-kpi{padding:11px 12px !important;}
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-top{flex-direction:column;align-items:flex-start;gap:4px;}
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-k-val{font-size:25px !important;}
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-chart-card{padding:12px 10px 8px;}
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-legend .note{margin-left:0;width:100%;}
+  :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-export{width:100% !important;justify-content:center !important;height:40px !important;}
+}
+@media (prefers-reduced-motion:reduce){:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-act,:is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisnis) .om-chart-card{animation:none !important;}}
+/* filter di atas */
+@media (min-width:900px){
+#tab-omsetbulanan#tab-omsetbulanan#tab-omsetbulanan > .inline-row{display:flex !important;align-items:center !important;gap:12px !important;padding:8px 12px !important;margin:0 !important;}
+#tab-omsetbulanan#tab-omsetbulanan > .inline-row .field{display:flex !important;flex-direction:row !important;align-items:center !important;gap:12px !important;flex:0 1 560px !important;margin:0 !important;}
+#tab-omsetbulanan#tab-omsetbulanan > .inline-row .field label{flex:0 0 auto !important;margin:0 !important;}
+#tab-omsetbulanan#tab-omsetbulanan > .inline-row .field select{flex:1 1 auto !important;min-width:0 !important;height:36px !important;min-height:36px !important;margin:0 !important;}
+#tab-omsetbulanan#tab-omsetbulanan > .inline-row > button{flex:0 0 auto !important;width:auto !important;height:36px !important;min-height:36px !important;margin:0 !important;padding:0 22px !important;}
+}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan) > .hint{border:0 !important;padding:0 2px !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan) > [id$="OmsetBulananWrap"],:is(#tab-omsetbulanan,#tab-kanitomsetbulanan) > #omsetBulananWrap{margin-top:10px !important;}
+:is(#tab-omsetbulanan,#tab-kanitomsetbulanan) > .hint{margin:8px 0 0 !important;font-size:12px !important;}
+
+#tab-kpibisnis .kp-hero{color:#fff !important;display:flex;align-items:center;gap:18px;padding:16px 20px;border-radius:20px;color:#fff;background:radial-gradient(120% 140% at 0% 0%,#2F6BFF 0%,transparent 60%),linear-gradient(120deg,#12307A,#0B1B45);box-shadow:0 18px 36px -24px rgba(11,27,69,.8);}
+#tab-kpibisnis .kp-hero *{color:#fff !important;-webkit-text-fill-color:currentColor !important;}
+#tab-kpibisnis .kp-ring{flex:0 0 92px;width:92px;height:92px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#0F2150 78%,transparent 80%),conic-gradient(#5EE0A0 calc(var(--p)*1%),rgba(255,255,255,.18) 0);}
+#tab-kpibisnis .kp-ring b{font-size:24px;line-height:1;font-weight:800;}
+#tab-kpibisnis .kp-ring small{font-size:11px;opacity:.8;font-weight:700;}
+#tab-kpibisnis .kp-hero-tx{flex:1;min-width:0;}
+#tab-kpibisnis .kp-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.8;}
+#tab-kpibisnis .kp-big{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.02em;}
+#tab-kpibisnis .kp-big small{font-size:13px;font-weight:600;opacity:.75;letter-spacing:0;}
+#tab-kpibisnis .kp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+#tab-kpibisnis .kp-chips span{padding:4px 11px;border-radius:99px;font-size:12px;font-weight:700;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);}
+#tab-kpibisnis .kp-chips span.ok{background:rgba(52,211,153,.22);}
+#tab-kpibisnis .kp-chips span.low{background:rgba(251,146,60,.25);}
+#tab-kpibisnis .kp-range{flex:0 0 auto;text-align:right;font-size:12px;font-weight:600;opacity:.85;line-height:1.5;}
+#tab-kpibisnis .kp-range b{font-size:15px;}
+#tab-kpibisnis .kp-w{margin-left:6px;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:var(--tg);color:var(--mu) !important;vertical-align:2px;}
+#tab-kpibisnis .kp-score{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:9px;padding:7px 11px;border-radius:10px;background:var(--tg);font-size:12px;font-weight:700;}
+#tab-kpibisnis .kp-score span{color:var(--mu) !important;}
+#tab-kpibisnis .kp-score b{color:var(--tx) !important;}
+@media (max-width:720px){
+  #tab-kpibisnis .kp-hero{flex-wrap:wrap;padding:14px;gap:12px;}
+  #tab-kpibisnis .kp-ring{flex-basis:76px;width:76px;height:76px;}
+  #tab-kpibisnis .kp-big{font-size:24px;}
+  #tab-kpibisnis .kp-range{width:100%;text-align:left;}
+}
+@media (min-width:900px){
+#tab-kpibisnis#tab-kpibisnis#tab-kpibisnis > .inline-row{display:flex !important;align-items:center !important;gap:12px !important;padding:8px 12px !important;margin:0 0 10px !important;}
+#tab-kpibisnis#tab-kpibisnis > .inline-row .field{display:flex !important;flex-direction:row !important;align-items:center !important;gap:10px !important;flex:0 1 300px !important;margin:0 !important;}
+#tab-kpibisnis#tab-kpibisnis > .inline-row .field label{flex:0 0 auto !important;margin:0 !important;}
+#tab-kpibisnis#tab-kpibisnis > .inline-row .field input{flex:1 1 auto !important;min-width:0 !important;height:36px !important;min-height:36px !important;margin:0 !important;}
+#tab-kpibisnis#tab-kpibisnis > .inline-row > button{flex:0 0 auto !important;width:auto !important;height:36px !important;min-height:36px !important;margin:0 !important;padding:0 22px !important;}
+}
+#tab-kpibisnis > #kpiBisnisWrap{margin-top:10px !important;}
+}</style>
 </body>
 </html>
