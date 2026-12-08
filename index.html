@@ -20300,5 +20300,16 @@ html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo
   #sbTip::before{content:"";position:absolute;left:-5px;top:50%;width:8px;height:8px;margin-top:-4px;background:#14307A;border-left:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);transform:rotate(45deg)}
 }
 }</style>
+<style id="sidebar-user-fix-20261208">@layer uipolish{
+@media (min-width:900px){
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{gap:10px !important;padding:6px 10px 6px 7px !important;min-height:50px !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .tx{display:flex !important;flex-direction:column !important;justify-content:center !important;gap:3px !important;min-width:0 !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .tx b{display:block !important;line-height:1.2 !important;font-weight:700 !important;letter-spacing:0 !important;margin:0 !important;padding:0 !important;color:#fff !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .tx small{display:block !important;line-height:1.2 !important;font-size:11px !important;font-weight:500 !important;letter-spacing:.01em !important;color:#A8BAE3 !important;margin:0 !important;padding:0 !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av{flex:0 0 34px !important;width:34px !important;height:34px !important;border-radius:50% !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av img{width:100% !important;height:100% !important;border-radius:50% !important;object-fit:cover !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av::after{right:-2px !important;bottom:-2px !important;width:10px !important;height:10px !important}
+}
+}</style>
 </body>
 </html>
