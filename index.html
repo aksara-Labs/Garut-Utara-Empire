@@ -2146,7 +2146,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
   // Antrian fetch hybrid: max 3 paralel (hindari 404/timeout Apps Script saat banjir request)
   var _hybridQ = [];
   var _hybridActive = 0;
-  var _HYBRID_MAX = 8;
+  var _HYBRID_MAX = 10;
   function _hybridPump(){
     while (_hybridActive < _HYBRID_MAX && _hybridQ.length) {
       var job = _hybridQ.shift();
@@ -2154,8 +2154,11 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
       job(function(){ _hybridActive--; _hybridPump(); });
     }
   }
+  var _hybridT0 = Date.now();
   function _hybridEnqueue(runFn){
-    _hybridQ.push(runFn);
+    /* permintaan dari klik pengguna (setelah masa muat awal) didahulukan, tidak antre di belakang
+       belasan permintaan latar belakang yang lambat */
+    if (Date.now() - _hybridT0 > 6000) _hybridQ.unshift(runFn); else _hybridQ.push(runFn);
     _hybridPump();
   }
 
@@ -5367,7 +5370,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
                 tip = String(tip).replace(/"/g, "&quot;");
                 return '<tr class="'+(isCurrent ? "oh-w-current" : "")+'" title="'+tip+'">'+
                   '<td class="oh-w-num">P'+w.week+(isCurrent ? ' <span class="oh-w-now">berjalan</span>' : '')+'</td>'+
-                  '<td class="oh-w-range">'+pad2_(w.start)+'–'+pad2_(w.end)+'</td>'+
+                  '<td class="oh-w-range">'+pad2(w.start)+'–'+pad2(w.end)+'</td>'+
                   '<td class="num oh-w-total">'+fmt(w.total)+'</td>'+
                   '<td class="num">'+fmt(w.baseTarget)+'</td>'+
                   '<td class="oh-w-pct '+pctCls+'" ">'+
