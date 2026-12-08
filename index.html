@@ -8,7 +8,7 @@
   4. Login NIK + PIN 123456
   5. Console: [MyDashboard] build SIDEBAR-FIX-20261028
 -->
-<head>
+<head><style id="preload-guard">html:not(.ui-ready){background:#0b1f4d}html:not(.ui-ready) body{visibility:hidden}</style><script>(function(){var d=document.documentElement;function r(){d.classList.add("ui-ready")}document.addEventListener("DOMContentLoaded",function(){requestAnimationFrame(function(){requestAnimationFrame(r)})});window.addEventListener("load",r);setTimeout(r,8000)})();</script>
 <title>MYdashboard</title>
 <base target="_top">
 <meta charset="UTF-8">
@@ -357,6 +357,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
       <label>Cabang</label>
       <input type="text" value="Semua cabang" readonly>
     </div>
+    <div class="field pf-theme"><label>Tampilan</label><div class="pf-theme-seg" role="group" aria-label="Mode tampilan"><button type="button" data-set-theme="light"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Terang</button><button type="button" data-set-theme="dark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Gelap</button></div></div>
     <button type="button" id="adminProfileTogglePin" class="btn-xs profile-btn-neutral profile-btn-block">Ganti PIN</button>
     <div class="profile-pin-box" id="adminProfilePinBox">
       <div class="field">
@@ -414,6 +415,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
       <label>Cabang</label>
       <input type="text" id="kanitProfileCabangInput" readonly placeholder="—">
     </div>
+    <div class="field pf-theme"><label>Tampilan</label><div class="pf-theme-seg" role="group" aria-label="Mode tampilan"><button type="button" data-set-theme="light"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Terang</button><button type="button" data-set-theme="dark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Gelap</button></div></div>
     <button type="button" id="kanitProfileTogglePin" class="btn-xs profile-btn-neutral profile-btn-block">Ganti PIN</button>
     <div class="profile-pin-box" id="kanitProfilePinBox">
       <div class="field">
@@ -1835,28 +1837,29 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
     <!-- Update Data (pilih Omset atau Rejected) -->
     <div class="panel subpanel" id="tab-updatedata">
       <div id="updateDataHub">
-        <div class="admin-menu-grid" style="margin-top:4px;">
+        <div class="ud-intro">Pilih data yang mau diperbarui. Tempel data dari sumbernya, lalu simpan ke spreadsheet.</div>
+        <div class="admin-menu-grid ud-grid" style="margin-top:4px;">
           <button type="button" class="admin-menu-card" id="updateDataOmsetCard">
             <div class="admin-menu-icon accent"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg></div>
-            <div class="admin-menu-card-body"><div class="admin-menu-card-title">Omset</div></div>
+            <div class="admin-menu-card-body"><div class="admin-menu-card-title">Omset</div><div class="admin-menu-card-desc">Data omset dari HRIS</div></div>
             <span class="admin-menu-arrow">&rarr;</span>
           </button>
           <button type="button" class="admin-menu-card" id="updateDataRejectedCard">
             <div class="admin-menu-icon accent"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></div>
-            <div class="admin-menu-card-body"><div class="admin-menu-card-title">Rejected</div></div>
+            <div class="admin-menu-card-body"><div class="admin-menu-card-title">Rejected</div><div class="admin-menu-card-desc">Data reject dari Excel</div></div>
             <span class="admin-menu-arrow">&rarr;</span>
           </button>
           <button type="button" class="admin-menu-card" id="updateDataAcpCard">
             <div class="admin-menu-icon accent"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 14 2 2 4-4"/></svg></div>
-            <div class="admin-menu-card-body"><div class="admin-menu-card-title">Audit ACP</div></div>
+            <div class="admin-menu-card-body"><div class="admin-menu-card-title">Audit ACP</div><div class="admin-menu-card-desc">Data ACP untuk Dashboard Audit</div></div>
             <span class="admin-menu-arrow">&rarr;</span>
           </button>
         </div>
       </div>
 
       <div id="updateDataOmsetPanel" class="hub-panel-full" style="display:none;">
-        <button type="button" class="hub-back-btn" data-hub="updateData">&larr; Kembali</button>
-        <textarea id="omsetImportText" rows="8" placeholder="Paste data dari HRIS di sini (Ctrl+V)..."></textarea>
+        <div class="ud-head"><button type="button" class="hub-back-btn" data-hub="updateData">&larr; Kembali</button><div class="ud-ht"><div class="ud-title">Update Omset</div><div class="ud-sub">Tempel data dari HRIS (Ctrl+V), lalu simpan ke spreadsheet.</div></div></div>
+        <div class="ud-box"><textarea id="omsetImportText" rows="8" placeholder="Paste data dari HRIS di sini (Ctrl+V)..."></textarea><div class="ud-box-foot"><span class="ud-count" data-for="omsetImportText">Belum ada data ditempel</span><button type="button" class="ud-clear" data-for="omsetImportText">Kosongkan</button></div></div>
         <button id="omsetImportBtn" style="margin-top:10px;">Simpan ke Spreadsheet</button>
         <div class="progress-bar-wrap" id="omsetImportProgress" style="display:none;"><div class="progress-bar-fill"></div></div>
         <div class="progress-bar-pct" id="omsetImportProgressPct" style="display:none;"></div>
@@ -1868,8 +1871,8 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
       </div>
 
       <div id="updateDataRejectedPanel" class="hub-panel-full" style="display:none;">
-        <button type="button" class="hub-back-btn" data-hub="updateData">&larr; Kembali</button>
-        <textarea id="rejectedImportText" rows="8" placeholder="Paste data dari Excel di sini (Ctrl+V)..."></textarea>
+        <div class="ud-head"><button type="button" class="hub-back-btn" data-hub="updateData">&larr; Kembali</button><div class="ud-ht"><div class="ud-title">Update Rejected</div><div class="ud-sub">Tempel data dari Excel (Ctrl+V), lalu simpan ke spreadsheet.</div></div></div>
+        <div class="ud-box"><textarea id="rejectedImportText" rows="8" placeholder="Paste data dari Excel di sini (Ctrl+V)..."></textarea><div class="ud-box-foot"><span class="ud-count" data-for="rejectedImportText">Belum ada data ditempel</span><button type="button" class="ud-clear" data-for="rejectedImportText">Kosongkan</button></div></div>
         <button id="rejectedImportBtn" style="margin-top:10px;">Simpan ke Spreadsheet</button>
         <div class="progress-bar-wrap" id="rejectedImportProgress" style="display:none;"><div class="progress-bar-fill"></div></div>
         <div class="progress-bar-pct" id="rejectedImportProgressPct" style="display:none;"></div>
@@ -1882,13 +1885,9 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
       </div>
 
       <div id="updateDataAcpPanel" class="hub-panel-full" style="display:none;">
-        <button type="button" class="hub-back-btn" data-hub="updateData">&larr; Kembali</button>
-        <p style="font-size:13px;color:#CBD5E1;margin:0 0 10px;line-height:1.45;">
-          Paste data dari Excel ACP (termasuk <b>header</b>). 
-          Hanya periode yang ada di data yang diganti — <b>bulan lain tidak hilang</b>.
-          Dashboard Audit langsung ter-update.
-        </p>
-        <textarea id="acpImportText" rows="10" placeholder="Paste di sini (Ctrl+V)… header + baris data ACP"></textarea>
+        <div class="ud-head"><button type="button" class="hub-back-btn" data-hub="updateData">&larr; Kembali</button><div class="ud-ht"><div class="ud-title">Update Audit ACP</div><div class="ud-sub">Tempel data Excel ACP lengkap dengan header. Bulan lain tidak hilang.</div></div></div>
+        <div class="ud-note">Hanya periode yang ada di data yang diganti. Dashboard Audit langsung ter-update setelah import.</div>
+        <div class="ud-box"><textarea id="acpImportText" rows="10" placeholder="Paste di sini (Ctrl+V)… header + baris data ACP"></textarea><div class="ud-box-foot"><span class="ud-count" data-for="acpImportText">Belum ada data ditempel</span><button type="button" class="ud-clear" data-for="acpImportText">Kosongkan</button></div></div>
         <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <button type="button" id="acpImportBtn" class="btn-xs" style="width:auto;">Proses Import ACP</button>
         </div>
@@ -4212,6 +4211,11 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
       '.ft b{display:block;margin-top:2px;font-size:14px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}',
       '.ft div.e b{font-size:18px;color:var(--stc)}',
       '.empty{padding:22px;border-radius:16px;background:var(--soft);color:var(--mute);text-align:center}',
+      '.hd{margin:0 0 10px}.hd h2{font-size:17px}.hd p{margin:1px 0 0;font-size:11.5px}.chip{padding:4px 10px}',
+      '.stats{gap:10px;margin-bottom:8px}.stat{padding:9px 13px;gap:10px;border-radius:14px;align-items:center}.stat .ic{width:32px;height:32px;border-radius:10px}.stat .ic svg{width:17px;height:17px}.stat .v{margin-top:1px;font-size:19px}.stat .v.sm{font-size:16px}.stat .mb{margin-top:5px;height:5px}',
+      '.bm-t{margin:0 0 5px}.bm{gap:8px;margin-bottom:8px}.bmc{padding:6px 11px;border-radius:12px;gap:9px}.bmc .ci{width:28px;height:28px;border-radius:9px}.bmc .n{font-size:14px}',
+      '.grid{gap:10px}.card{padding:11px 14px 9px;border-radius:16px}.ch{margin-bottom:8px;gap:9px}.ch .ico{width:32px;height:32px;border-radius:10px}.ch .ico svg{width:17px;height:17px}.ch .nm b{font-size:13px}.pill{margin-top:2px}.ring,.ring svg{width:46px;height:46px}.ring span{font-size:11px}',
+      '.nums{gap:6px;margin-bottom:8px}.nums div{padding:6px 9px;border-radius:10px}.nums b{font-size:15px;margin-top:0}.bar{height:8px}.lg{margin:6px 0 8px}.ft{padding-top:8px}.ft div.e b{font-size:16px}.ft b{font-size:13px}',
       '@media (prefers-reduced-motion:reduce){.dot{animation:none}.card{transition:none}}'
     ].join('');
     function khIc_(n){
@@ -4304,8 +4308,8 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
       var tot = kpiByKey[cat.key] || {};
       var rows = cat.rows || [];
       // Light mode solid white cards — teks gelap terbaca
-      var st = 'style="color:var(--kh-ink,#EAF0FF) !important;background:transparent !important"'; var stNC = 'style="background:transparent !important;font-weight:700"';
-      var stH = 'style="color:var(--kh-mute,#9DB1DB) !important;background:var(--kh-hbg,rgba(255,255,255,.04)) !important;font-weight:700"';
+      var st = ''; var stNC = ''; var stH = '';
+      function pctCell_(txt){ var n = Math.max(0, Math.min(100, parseNum(txt) || 0)); return '<td class="khd-pct"><span class="khd-pn">'+escHtml(txt)+'</span><span class="khd-pb"><i style="width:'+n+'%"></i></span></td>'; }
       var body = rows.map(function(r){
         var gapN = parseNum(r.gap);
         var gapCls = gapN < 0 ? "kh-val-neg" : "kh-val-pos";
@@ -4316,7 +4320,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
           '<td class="kh-cab" '+st+'>'+escHtml(r.cabang)+'</td>'+
           '<td '+st+'>'+escHtml(r.target)+'</td>'+
           '<td '+st+'>'+escHtml(r.aktual)+'</td>'+
-          '<td '+st+'>'+escHtml(r.persen)+'</td>'+
+          pctCell_(r.persen)+
           '<td class="'+proyCls+'" '+stNC+'>'+escHtml(r.proyeksi)+'</td>'+
           '<td class="'+gapCls+'" '+stNC+'>'+escHtml(r.gap)+'</td>'+
           '<td '+st+'>'+escHtml(khPerHari_(r.targetHarian != null ? r.targetHarian : r.butuhPerHari, r.target, r.aktual))+'</td>'+
@@ -4328,17 +4332,18 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
       var nTotP = parseNum(tot.proyeksi);
       var proyTotColor = (nTotP < nTotT) ? "#DC2626" : ((nTotP > nTotT) ? "#16A34A" : "#0F172A");
       body += '<tr class="kh-total-row">'+
-        '<td class="kh-cab" style="color:var(--kh-ink,#EAF0FF) !important;background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:800">TOTAL</td>'+
-        '<td style="color:var(--kh-ink,#EAF0FF) !important;background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:700">'+escHtml(tot.target||"-")+'</td>'+
-        '<td style="color:var(--kh-ink,#EAF0FF) !important;background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:700">'+escHtml(tot.aktual||"-")+'</td>'+
-        '<td style="color:var(--kh-ink,#EAF0FF) !important;background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:700">'+escHtml(tot.capaianPersen||"-")+'</td>'+
-        '<td class="'+((nTotP < nTotT) ? "kh-val-neg" : "kh-val-pos")+'" style="background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:700">'+escHtml(tot.proyeksi||"-")+'</td>'+
-        '<td class="'+((gapTotN < 0) ? "kh-val-neg" : "kh-val-pos")+'" style="background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:800">'+escHtml(tot.gap||"-")+'</td>'+
-        '<td style="color:var(--kh-ink,#EAF0FF) !important;background:var(--kh-tot,rgba(141,178,255,.10)) !important;font-weight:700">'+escHtml(khPerHari_(tot.targetHarian != null ? tot.targetHarian : tot.butuhPerHari, tot.target, tot.aktual))+'</td>'+
+        '<td class="kh-cab">TOTAL</td>'+
+        '<td>'+escHtml(tot.target||"-")+'</td>'+
+        '<td>'+escHtml(tot.aktual||"-")+'</td>'+
+        pctCell_(tot.capaianPersen||"-")+
+        '<td class="'+((nTotP < nTotT) ? "kh-val-neg" : "kh-val-pos")+'">'+escHtml(tot.proyeksi||"-")+'</td>'+
+        '<td class="'+((gapTotN < 0) ? "kh-val-neg" : "kh-val-pos")+'">'+escHtml(tot.gap||"-")+'</td>'+
+        '<td>'+escHtml(khPerHari_(tot.targetHarian != null ? tot.targetHarian : tot.butuhPerHari, tot.target, tot.aktual))+'</td>'+
       '</tr>';
       return '<div class="kh-detail-card" style="background:var(--kh-bg,#0F2150) !important;border:1px solid var(--kh-line,rgba(255,255,255,.09));border-radius:20px;overflow:hidden">'+
         '<div class="kh-detail-card-h" style="color:var(--kh-ink2,#fff) !important;background:var(--kh-hbg,rgba(255,255,255,.04)) !important;border-bottom:1px solid var(--kh-line,rgba(255,255,255,.08))">'+khCatIconSvg_(cat.key)+'<span style="color:var(--kh-ink2,#fff) !important">'+escHtml(cat.label||"")+'</span>'+(showBenchmark ? '<button type="button" class="kh-wa-btn" data-cat="'+escHtml(cat.key)+'" title="Teruskan ke WhatsApp" aria-label="Teruskan ke WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button>' : '')+'</div>'+
-        '<div class="kh-detail-table-wrap" style="background:transparent !important"><table class="kh-detail-table" style="color:var(--kh-ink,#EAF0FF) !important;background:transparent !important;width:100%">'+
+        '<div class="kh-detail-table-wrap" style="background:transparent !important"><table class="kh-detail-table" style="width:100%">'+
+          '<colgroup><col style="width:15%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:15%"><col style="width:14%"><col style="width:17%"></colgroup>'+
           '<thead><tr>'+
             '<th '+stH+'>Cabang</th><th '+stH+'>Target</th><th '+stH+'>Aktual</th><th '+stH+'>%</th><th '+stH+'>Proyeksi</th><th '+stH+'>Gap</th><th '+stH+' title="Sisa target ÷ sisa hari kerja">Target/Hari</th>'+
           '</tr></thead>'+
@@ -5362,7 +5367,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
                 tip = String(tip).replace(/"/g, "&quot;");
                 return '<tr class="'+(isCurrent ? "oh-w-current" : "")+'" title="'+tip+'">'+
                   '<td class="oh-w-num">P'+w.week+(isCurrent ? ' <span class="oh-w-now">berjalan</span>' : '')+'</td>'+
-                  '<td class="oh-w-range">'+pad2(w.start)+'–'+pad2(w.end)+'</td>'+
+                  '<td class="oh-w-range">'+pad2_(w.start)+'–'+pad2_(w.end)+'</td>'+
                   '<td class="num oh-w-total">'+fmt(w.total)+'</td>'+
                   '<td class="num">'+fmt(w.baseTarget)+'</td>'+
                   '<td class="oh-w-pct '+pctCls+'" ">'+
@@ -7477,13 +7482,14 @@ function applyRejectedAlasanFilter_(which){
   }
   function rejectedDetailTransaksiTableHtml_(rows){
     if(!rows.length) return '<div class="empty-log">Tidak ada data reject di rentang ini.</div>';
-    return '<div class="rejected-detail-table-wrap"><table class="rejected-detail-table"><thead><tr>'+
+    var PER_ = 10;
+    return '<div class="rej-pg" data-per="'+PER_+'" data-page="1" data-total="'+rows.length+'"><div class="rejected-detail-table-wrap"><table class="rejected-detail-table"><thead><tr>'+
       '<th>ID</th><th>Tanggal</th><th>Cabang</th><th>Nama Nasabah</th><th>No. HP</th><th>Barang</th><th>Alasan Reject</th><th>Pinjaman Max</th><th>Status Gadai</th>'+
       '</tr></thead><tbody>'+
-      rows.map(function(r){
+      rows.map(function(r, ri_){
         var namaFull = String(r.namaNasabah || "").trim();
         var namaDepan = namaFull && namaFull !== "-" ? namaFull.split(/\s+/)[0] : "-";
-        return '<tr>'+
+        return '<tr'+(ri_ >= PER_ ? ' hidden' : '')+'>'+
           '<td>'+r.id+'</td>'+
           '<td>'+(r.tanggal||"-")+(r.jam ? '<span class="sub">'+r.jam+'</span>' : '')+'</td>'+
           '<td>'+r.cabang+'</td>'+
@@ -7495,8 +7501,44 @@ function applyRejectedAlasanFilter_(which){
           '<td><span class="reject-status-badge'+(r.sudahGadai ? ' sudah' : '')+'">'+(r.sudahGadai ? 'Sudah Tergadai' : 'Belum Tergadai')+'</span></td>'+
         '</tr>';
       }).join("")+
-      '</tbody></table></div>';
+      '</tbody></table></div>'+rejPagerHtml_(1, rows.length, PER_)+'</div>';
   }
+  function rejPagerHtml_(page, total, per){
+    var pages = Math.max(1, Math.ceil(total / per));
+    if(pages <= 1) return '<div class="rej-pager"><span class="rej-pg-info">'+total+' data</span></div>';
+    var from = (page - 1) * per + 1, to = Math.min(total, page * per);
+    var nums = [], i;
+    function add(n){ nums.push('<button type="button" class="rej-pg-btn rej-pg-num'+(n === page ? ' is-on' : '')+'" data-pg="'+n+'" aria-label="Halaman '+n+'"'+(n === page ? ' aria-current="page"' : '')+'>'+n+'</button>'); }
+    var last = 0;
+    for(i = 1; i <= pages; i++){
+      if(i === 1 || i === pages || Math.abs(i - page) <= 1){
+        if(last && i - last > 1) nums.push('<span class="rej-pg-gap">…</span>');
+        add(i); last = i;
+      }
+    }
+    return '<div class="rej-pager"><span class="rej-pg-info">'+from+'–'+to+' dari '+total+' data</span><div class="rej-pg-ctl">'+
+      '<button type="button" class="rej-pg-btn rej-pg-nav" data-pg="prev" aria-label="Sebelumnya"'+(page <= 1 ? ' disabled' : '')+'>‹</button>'+nums.join("")+
+      '<button type="button" class="rej-pg-btn rej-pg-nav" data-pg="next" aria-label="Berikutnya"'+(page >= pages ? ' disabled' : '')+'>›</button></div></div>';
+  }
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".rej-pg-btn") : null;
+    if(!b || b.disabled) return;
+    var box = b.closest(".rej-pg"); if(!box) return;
+    var per = parseInt(box.getAttribute("data-per"), 10) || 10;
+    var total = parseInt(box.getAttribute("data-total"), 10) || 0;
+    var pages = Math.max(1, Math.ceil(total / per));
+    var cur = parseInt(box.getAttribute("data-page"), 10) || 1;
+    var t = b.getAttribute("data-pg");
+    var np = t === "prev" ? cur - 1 : t === "next" ? cur + 1 : parseInt(t, 10);
+    if(!(np >= 1 && np <= pages)) return;
+    box.setAttribute("data-page", np);
+    var trs = box.querySelectorAll("tbody tr");
+    for(var k = 0; k < trs.length; k++){ trs[k].hidden = !(k >= (np - 1) * per && k < np * per); }
+    var old = box.querySelector(".rej-pager");
+    var tmp = document.createElement("div"); tmp.innerHTML = rejPagerHtml_(np, total, per);
+    if(old && tmp.firstChild) old.parentNode.replaceChild(tmp.firstChild, old);
+    var wr = box.querySelector(".rejected-detail-table-wrap"); if(wr) wr.scrollTop = 0;
+  });
 
   // Tabel "Detail Transaksi" SAJA -- dipakai Admin supaya langsung muncul
   // begitu klik "Tampilkan", tanpa perlu klik "Analisa" lagi.
@@ -10152,7 +10194,7 @@ function applyRejectedAlasanFilter_(which){
   // ---------------- Reclaim (KC) ----------------
   (function reclaimModule_(){
     var STATUS_FLOW = ["Proses Reclaim", "Pengiriman", "Diterima Cabang"];
-    var rcState = { filterStatus: "Proses Reclaim", loaded: false, busy: false, transaksi: "Perpanjang", items: [], editId: null, inlineId: null };
+    var rcState = { filterStatus: "AKTIF", loaded: false, busy: false, transaksi: "Perpanjang", items: [], editId: null, inlineId: null };
 
     function $(id){ return document.getElementById(id); }
     function pin_(){ return session.adminPin || session.sessionToken || ""; }
@@ -10184,7 +10226,9 @@ function applyRejectedAlasanFilter_(which){
       $("rcNKirim").textContent = sum["Pengiriman"] || 0;
       $("rcNTerima").textContent = sum["Diterima Cabang"] || 0;
       document.querySelectorAll("#rcCards .rc-card").forEach(function(c){
-        c.classList.toggle("active", c.getAttribute("data-rc-filter") === rcState.filterStatus);
+        var fv = c.getAttribute("data-rc-filter");
+        var on = fv === rcState.filterStatus || (rcState.filterStatus === "AKTIF" && (fv === "Proses Reclaim" || fv === "Pengiriman"));
+        c.classList.toggle("active", on);
       });
     }
 
@@ -10321,14 +10365,14 @@ function applyRejectedAlasanFilter_(which){
         var nextStatus = (idx >= 0 && idx < STATUS_FLOW.length - 1) ? STATUS_FLOW[idx + 1] : "";
         var editBtn = '<button type="button" class="rc-edit" data-rc-edit="'+escHtml(it.id)+'" aria-label="Edit reclaim '+escHtml(it.nf)+'" title="Edit">'+RC_ICON_EDIT+'</button>';
         var aksi = nextStatus
-          ? '<button type="button" class="rc-act" data-rc-id="'+escHtml(it.id)+'" data-rc-next="'+escHtml(nextStatus)+'" aria-label="'+escHtml(RC_NEXT_LABEL[nextStatus] || nextStatus)+'" title="'+escHtml(RC_NEXT_LABEL[nextStatus] || nextStatus)+'">'+(nextStatus === "Pengiriman" ? RC_ICON_SHIP : RC_ICON_OK)+'</button>'
+          ? '<button type="button" class="rc-act" data-rc-id="'+escHtml(it.id)+'" data-rc-next="'+escHtml(nextStatus)+'" aria-label="'+escHtml(RC_NEXT_LABEL[nextStatus] || nextStatus)+'" title="'+escHtml(RC_NEXT_LABEL[nextStatus] || nextStatus)+'">'+(nextStatus === "Pengiriman" ? RC_ICON_SHIP : RC_ICON_OK)+'<span class="rc-act-lbl">'+(nextStatus === "Pengiriman" ? "Kirim" : "Terima")+'</span></button>'
           : '<span class="rc-done">'+RC_ICON_OK+'Selesai</span>';
         if(it.status === "Request Reclaim"){
           aksi = '<button type="button" class="rc-approve" data-rc-approve="'+escHtml(it.id)+'" title="Setujui request reclaim">'+RC_ICON_OK+'Setujui</button>';
         }
         var hasFoto = !!(it.fotoKwitansi || it.fotoForm || it.fotoSimulasi || it.fotoSS);
-        var viewBtn = hasFoto ? '<button type="button" class="rc-view" data-rc-view="'+escHtml(it.id)+'" aria-label="Lihat foto dan detail" title="Lihat foto &amp; detail">'+RC_ICON_EYE+'</button>' : '<span class="rc-ph" aria-hidden="true"></span>';
-        aksi = '<div class="rc-act-wrap rc-aw-flex">'+editBtn+viewBtn+aksi+'</div>';
+        var viewBtn = hasFoto ? '<button type="button" class="rc-view" data-rc-view="'+escHtml(it.id)+'" aria-label="Lihat foto dan detail" title="Lihat foto &amp; detail">'+RC_ICON_EYE+'</button>' : '';
+        aksi = '<div class="rc-act-wrap rc-aw-flex">'+aksi+viewBtn+editBtn+'</div>';
         var tgls = "";
         if(it.tglPengiriman) tgls += '<div class="rc-sub">Dikirim ' + escHtml(fmtTgl_(it.tglPengiriman)) + '</div>';
         if(it.tglDiterima) tgls += '<div class="rc-sub">Diterima ' + escHtml(fmtTgl_(it.tglDiterima)) + '</div>';
@@ -10361,7 +10405,7 @@ function applyRejectedAlasanFilter_(which){
       if(!silent && (!rcState.loaded || force)) wrap.innerHTML = '<div class="empty-log">Memuat...</div>';
       var filters = {
         cabang: $("rcFilterCabang").value || "SEMUA",
-        status: rcState.filterStatus,
+        status: "SEMUA",
         q: ($("rcFilterQ").value || "").trim(),
         start: rcState.autoInit ? ($("rcFilterStart").value || "") : "",
         end: rcState.autoInit ? ($("rcFilterEnd").value || "") : ""
@@ -10384,12 +10428,17 @@ function applyRejectedAlasanFilter_(which){
             try{ moAuto_(r.items || []); }catch(eA){}
           }
           if(rcState.months && rcState.months.length){
-            its_ = (r.items || []).filter(function(it){ return rcState.months.indexOf(String(it.tanggal || "").slice(0, 7)) >= 0; });
-            sum_ = { total: its_.length };
-            its_.forEach(function(it){ sum_[it.status] = (sum_[it.status] || 0) + 1; });
-            if(rcState.filterStatus && rcState.filterStatus !== "SEMUA"){
-              its_ = its_.filter(function(it){ return it.status === rcState.filterStatus; });
-            }
+            // yang belum selesai (bukan "Diterima Cabang") selalu tampil, walau di luar bulan terpilih
+            its_ = (r.items || []).filter(function(it){ return it.status !== "Diterima Cabang" || rcState.months.indexOf(String(it.tanggal || "").slice(0, 7)) >= 0; });
+          }
+          // hitungan kartu = data asli semua status; daftar baru disaring sesuai kartu yang dipilih
+          sum_ = { total: its_.length };
+          its_.forEach(function(it){ sum_[it.status] = (sum_[it.status] || 0) + 1; });
+          var fs_ = rcState.filterStatus;
+          if(fs_ === "AKTIF"){
+            its_ = its_.filter(function(it){ return it.status === "Proses Reclaim" || it.status === "Pengiriman"; });
+          } else if(fs_ && fs_ !== "SEMUA"){
+            its_ = its_.filter(function(it){ return it.status === fs_; });
           }
           setCounts_(sum_);
           renderList_(its_);
@@ -10506,7 +10555,7 @@ function applyRejectedAlasanFilter_(which){
               renderList_(arr);
             }
           }catch(e){}
-          rcState.filterStatus = "Proses Reclaim";
+          rcState.filterStatus = "AKTIF";
           load_(true, true);
         })
         .withFailureHandler(function(err){
@@ -17587,8 +17636,63 @@ function loadAdminBertugas(){
       .getUserWorkspace(nik, pin, sessionRole_());
   }
 
+  /* ---- TODO WAJIB BULANAN (otomatis muncul tiap awal bulan) ---- */
+  var WAJIB_MARK="gue_todo_wajib_month_v1";
+  var BLN_=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  function pad2_(n){ return (n<10?"0":"")+n; }
+  function wajibDefs_(y,m){
+    var secondSunday=(function(){ var d=new Date(y,m,1), off=(7-d.getDay())%7; return 1+off+7; })();
+    var last=new Date(y,m+1,0).getDate();
+    return [
+      {k:1,text:"Report Kost",day:9,ket:"tgl 9"},
+      {k:2,text:"Report Gopay",day:9,ket:"tgl 9"},
+      {k:3,text:"Meeting Kanit",day:secondSunday,ket:"Minggu ke-2"},
+      {k:4,text:"Pengajuan Atribut Kerja atau Seragam",day:10,ket:"tgl 10"},
+      {k:5,text:"Feedback Audit",day:last,ket:"akhir bulan"}
+    ].map(function(w){
+      return {id:"wajib_"+y+"-"+pad2_(m+1)+"_"+w.k, text:w.text, done:false, wajib:true,
+        due:y+"-"+pad2_(m+1)+"-"+pad2_(w.day), ket:w.ket, at:new Date(y,m,1,0,0,w.k).getTime()};
+    });
+  }
+  function ensureWajib_(){
+    try{
+      var now=new Date(), y=now.getFullYear(), m=now.getMonth();
+      var key=y+"-"+pad2_(m+1);
+      var list=loadLocalTodos();
+      var has={}; list.forEach(function(x){ if(x&&x.id) has[x.id]=1; });
+      if(localStorage.getItem(WAJIB_MARK)===key){
+        // sudah dibuat bulan ini; hanya lengkapi bila ada yang belum ada di perangkat baru
+        var anyThisMonth=list.some(function(x){ return x&&x.wajib&&String(x.id).indexOf("wajib_"+key)===0; });
+        if(anyThisMonth) return;
+      }
+      var defs=wajibDefs_(y,m), added=false;
+      // bersihkan yang sudah selesai dari bulan lalu
+      var before=list.length;
+      list=list.filter(function(x){ return !(x&&x.wajib&&x.done&&String(x.id).indexOf("wajib_"+key)!==0); });
+      if(list.length!==before) added=true;
+      defs.forEach(function(d){ if(!has[d.id]){ list.push(d); added=true; } });
+      localStorage.setItem(WAJIB_MARK,key);
+      if(added){ saveLocalTodos(list); try{ scheduleTodoSync(); }catch(e){} }
+    }catch(e){ console.error('wajib ERR '+e.message); }
+  }
+  function dueChip_(item){
+    if(!item||!item.due) return "";
+    var p=String(item.due).split("-"); if(p.length<3) return "";
+    var d=new Date(+p[0],+p[1]-1,+p[2]);
+    var t=new Date(); t.setHours(0,0,0,0);
+    var diff=Math.round((d-t)/86400000);
+    var cls="todo-due", note="";
+    if(!item.done){
+      if(diff<0){ cls+=" is-late"; note=" · lewat "+(-diff)+" hari"; }
+      else if(diff===0){ cls+=" is-soon"; note=" · hari ini"; }
+      else if(diff<=2){ cls+=" is-soon"; note=" · "+diff+" hari lagi"; }
+    }
+    return '<span class="'+cls+'">Deadline '+d.getDate()+' '+BLN_[d.getMonth()]+note+'</span>';
+  }
+
   /* ---- TODO UI ---- */
   function renderTodos(){
+    ensureWajib_();
     var list=loadLocalTodos();
     var pending=list.filter(function(x){return !x.done;});
     var done=list.filter(function(x){return !!x.done;});
@@ -17597,7 +17701,7 @@ function loadAdminBertugas(){
     function row(item){
       return '<div class="todo-item'+(item.done?" done":"")+'">'+
         '<input type="checkbox" '+(item.done?"checked":"")+' onchange="window.__todoToggle(\''+item.id+'\', this.checked)">'+
-        '<span class="todo-text">'+esc(item.text)+'</span>'+
+        '<span class="todo-text">'+esc(item.text)+'</span>'+dueChip_(item)+
         '<button type="button" class="todo-del-btn" onclick="window.__todoDelete(\''+item.id+'\')">×</button>'+
       '</div>';
     }
@@ -19514,6 +19618,25 @@ html[data-mode="dark"] :is(#adminSidebar,#kanitSidebar) .admin-nav-btn.active::a
     var b=document.querySelector('.sb-mini-btn'); var mini=root.classList.contains('sb-mini');
     document.querySelectorAll('.sb-mini-btn').forEach(function(b){ b.setAttribute('aria-label',mini?'Lebarkan menu':'Ciutkan menu'); b.setAttribute('aria-pressed',mini?'true':'false'); });
   }
+  /* nama di kartu profil: kecilkan huruf dulu; kalau masih panjang, singkat jadi "Syahrul Z" */
+  function fitName(b,name){
+    if(!b) return;
+    var w=b.clientWidth; if(!w) return;               // menu sedang menciut
+    var key=name+'|'+w; if(b.getAttribute('data-fit')===key) return;
+    function tryText(t){
+      b.textContent=t;
+      var sizes=[13.5,12.5,11.5,10.5];
+      for(var i=0;i<sizes.length;i++){
+        b.style.setProperty('font-size',sizes[i]+'px','important');
+        if(b.scrollWidth<=b.clientWidth) return true;
+      }
+      return false;
+    }
+    var parts=name.trim().split(/\s+/);
+    var abbr=parts.length>1?(parts[0]+' '+parts[1].charAt(0).toUpperCase()):parts[0];
+    if(!tryText(name)){ if(!tryText(abbr)){ b.style.setProperty('font-size','11.5px','important'); } }
+    b.setAttribute('data-fit',key);
+  }
   [['adminSidebar','adminHamburgerBtn','adminProfileBtn','#adminAvatarName','Kepala Cabang'],['kanitSidebar','kanitHamburgerBtn','kanitProfileBtn','#kanitMiniName','Kepala Unit']].forEach(function(c){
     var side=document.getElementById(c[0]); if(!side) return;
     var brand=side.querySelector('.admin-sidebar-brand'), nav=side.querySelector('.admin-sidebar-nav'); if(!brand||!nav) return;
@@ -19541,8 +19664,14 @@ html[data-mode="dark"] :is(#adminSidebar,#kanitSidebar) .admin-nav-btn.active::a
       var s=sess(), name=txt(c[3])||s.nama||c[4];
       var cab=c[0]==='adminSidebar'?'Semua cabang':(s.cabang||'');
       set(role.querySelector('span'), c[4]+(cab?' · '+cab:''));
-      set(foot.querySelector('b'), name); set(foot.querySelector('small'), 'Lihat profil');
-      set(foot.querySelector('.av'), name.charAt(0).toUpperCase());
+      var isA=c[0]==='adminSidebar';
+      var roleTxt=(isA?txt('.admin-avatar-role'):txt('#kanitMiniRole'))||c[4];
+      var im=document.querySelector(isA?'#adminAvatarInitial img':'#kanitMiniAv img');
+      var photo=im?im.getAttribute('src'):'';
+      fitName(foot.querySelector('b'), name); set(foot.querySelector('small'), roleTxt);
+      var av=foot.querySelector('.av');
+      if(photo){ var cur=av.querySelector('img'); if(!cur||cur.getAttribute('src')!==photo){ av.textContent=''; var ni=document.createElement('img'); ni.src=photo; ni.alt=''; ni.style.cssText='width:100%;height:100%;object-fit:cover;border-radius:50%;display:block'; av.appendChild(ni); } }
+      else if(av.querySelector('img')||av.textContent!==name.charAt(0).toUpperCase()){ av.textContent=name.charAt(0).toUpperCase(); }
     }
     fill(); setInterval(fill,1500);
     function show(e){
@@ -19895,5 +20024,281 @@ html[data-mode="dark"] :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisn
 </script>
 <style id="bkj-doc-css">@layer uipolish{#docFormBKJ .bkj-sec{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:18px 0 8px;opacity:.7}#docFormBKJ #docBkjCabang + .bkj-sec{margin-top:6px;padding-top:4px}#docFormBKJ .doc-form-card{padding-top:18px}#docBuatHub .doc-hub-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;max-width:740px}@media(max-width:700px){#docBuatHub .doc-hub-grid{grid-template-columns:1fr !important}}:root[data-mode="dark"] #tab-dokumen#tab-dokumen #docBuatHub .dc-head .admin-section-title{color:#F1F5FF !important;-webkit-text-fill-color:#F1F5FF !important}:root[data-mode="dark"] #tab-dokumen#tab-dokumen #docBuatHub .dc-sub{color:#9DB1DB !important;-webkit-text-fill-color:#9DB1DB !important}:root[data-mode="light"] #tab-dokumen#tab-dokumen #docBuatHub .dc-head .admin-section-title{color:#0F172A !important;-webkit-text-fill-color:#0F172A !important}#docFormBKJ .field.full{grid-column:1/-1}#docFormBKJ .field small{font-weight:400;opacity:.65}#docFormBKJ .field em{color:#DC2626;font-style:normal}#docFormBKJ .bkj-total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(99,102,241,.1);font-size:14px}#docFormBKJ .bkj-total b{font-size:18px}}</style>
 
+<style id="rc-aksi-20261207">@layer uipolish{#tab-reclaim .rc-act-wrap.rc-aw-flex{display:flex !important;align-items:center !important;justify-content:flex-start !important;gap:6px !important;flex-wrap:nowrap !important}#tab-reclaim .rc-act-wrap .rc-act{flex:0 0 auto !important;width:auto !important;min-width:0 !important;height:34px !important;padding:0 12px 0 10px !important;gap:6px !important;display:inline-flex !important;align-items:center !important;border-radius:10px !important;font-size:12.5px !important;font-weight:700 !important}#tab-reclaim .rc-act-wrap .rc-act .rc-act-lbl{display:inline !important}#tab-reclaim .rc-act-wrap .rc-act svg{width:15px !important;height:15px !important}}</style>
+<style id="dash-head-20261208">@layer uipolish{
+:root:root:root[data-mode] #tab-dashboard .admin-hero{min-height:0 !important;padding:0 !important;margin:0 0 14px !important;background:none !important;border:0 !important;box-shadow:none !important;display:flex !important;align-items:center !important}
+:root:root:root[data-mode] #tab-dashboard .admin-hero-text{padding:0 !important;margin:0 !important}
+:root:root:root[data-mode] #tab-dashboard #adminGreeting{margin:0 !important;font-size:15px !important;font-weight:500 !important;line-height:1.3 !important;letter-spacing:0 !important}
+:root:root:root[data-mode] #tab-dashboard #adminGreeting b{font-weight:800 !important}
+:root:root:root[data-mode] #tab-dashboard .dash-title-row{display:flex !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;margin:0 0 12px !important;padding:0 !important;min-height:34px !important}
+:root:root:root[data-mode] #tab-dashboard .dash-title-row>span:first-child{font-size:16px !important;font-weight:800 !important;letter-spacing:-.01em !important;line-height:1.2 !important}
+:root:root:root[data-mode] #tab-dashboard .dash-fresh-wrap{display:inline-flex !important;align-items:center !important;gap:10px !important;margin:0 !important}
+:root:root:root[data-mode] #tab-dashboard .dash-fresh{font-size:12px !important;font-weight:500 !important;opacity:.75 !important;white-space:nowrap !important}
+:root:root:root[data-mode] #tab-dashboard .dash-refresh{height:34px !important;padding:0 14px !important;display:inline-flex !important;align-items:center !important;gap:7px !important;font-size:12.5px !important;font-weight:700 !important;border-radius:10px !important;margin:0 !important}
+}</style>
+<style id="rej-polish-20261208">@layer uipolish{
+#tab-rejected .rejected-filter-compact,#tab-kanitrejected .rejected-filter-compact{display:flex !important;flex-wrap:wrap !important;align-items:flex-end !important;gap:12px !important;margin:0 0 14px !important;padding:14px 16px !important;border-radius:16px !important;background:var(--m-surface,#fff) !important;border:1px solid var(--m-line,#E6EAF2) !important}
+#tab-rejected .rejected-filter-compact .field{margin:0 !important}
+#tab-rejected .rejected-filter-compact .field label{font-size:11.5px !important;font-weight:700 !important;margin-bottom:5px !important}
+#tab-rejected .rejected-filter-compact input,#tab-rejected .rejected-filter-compact select{height:38px !important;min-height:38px !important;padding:0 12px !important;font-size:13px !important;border-radius:10px !important}
+#tab-rejected #rejectedAnalysisLoadBtn{height:38px !important;padding:0 20px !important;border-radius:10px !important;font-size:13px !important;font-weight:700 !important;background:#0F2A6B !important;color:#fff !important;-webkit-text-fill-color:#fff !important;box-shadow:0 6px 14px -8px rgba(15,42,107,.7) !important}
+#rejectedDetailWrap,#kanitRejectedWrap{margin-top:0 !important}#rejectedDetailWrap:not(:empty){padding:16px 18px 14px !important}.rej-pg{display:block !important}.rej-pager{min-height:0 !important;height:auto !important;margin:8px 0 0 !important}.rej-pg>.rejected-detail-table-wrap{margin-bottom:0 !important;padding-bottom:0 !important}
+#rejectedDetailWrap>.rejected-top3-title,#kanitRejectedWrap>.rejected-top3-title{margin:2px 0 10px !important;font-size:12px !important;letter-spacing:.08em !important}
+.rej-pg .rejected-detail-table-wrap{overflow-x:auto !important;border-radius:12px !important}
+.rej-pg .rejected-detail-table thead th{position:sticky;top:0}
+.rej-pg .rejected-detail-table tbody tr:nth-child(even){background:rgba(100,116,139,.045)}
+.rej-pager{display:flex !important;align-items:center !important;justify-content:space-between !important;flex-wrap:wrap !important;gap:10px !important;margin:12px 0 2px !important;padding:0 !important}
+.rej-pg-info{font-size:12.5px !important;font-weight:600 !important;opacity:.75 !important}
+.rej-pg-ctl{display:inline-flex !important;align-items:center !important;gap:6px !important}
+.rej-pg-btn{min-width:34px !important;height:34px !important;padding:0 10px !important;border-radius:10px !important;border:1px solid var(--m-line,#E3E8F1) !important;background:var(--m-surface,#fff) !important;color:inherit !important;font-size:13px !important;font-weight:700 !important;cursor:pointer !important;line-height:1 !important;display:inline-flex !important;align-items:center !important;justify-content:center !important;box-shadow:none !important}
+.rej-pg-btn:hover:not(:disabled){background:var(--m-soft,#EAF0FD) !important}
+.rej-pg-btn.is-on{background:#0F2A6B !important;border-color:#0F2A6B !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+.rej-pg-btn:disabled{opacity:.4 !important;cursor:default !important}
+.rej-pg-gap{padding:0 2px !important;opacity:.55 !important}:root[data-mode="dark"] .rej-pg-btn.is-on{background:#3B6BFF !important;border-color:#3B6BFF !important}:root[data-mode="dark"] #tab-rejected #rejectedAnalysisLoadBtn{background:#3B6BFF !important}
+#tab-rejected .rej-actions-row{gap:10px !important;margin-top:14px !important}
+#tab-rejected #rejectedAnalysisWrap{margin-top:14px !important}
+#tab-rejected #rejectedAnalysisWrap:not(:empty){padding:16px 18px 18px !important;box-sizing:border-box !important;overflow:hidden !important}
+#tab-rejected .rej-analisa-title{margin:0 0 14px !important;font-size:14px !important;font-weight:600 !important;line-height:1.4 !important;display:flex !important;flex-wrap:wrap !important;gap:4px !important;align-items:baseline !important}
+#tab-rejected .rej-analisa-title b{font-weight:800 !important}
+#tab-rejected #rejectedAnalysisWrap .rej-kpi-row,#tab-rejected #rejectedAnalysisWrap .rej-top3-grid{width:100% !important;max-width:100% !important;box-sizing:border-box !important;margin-left:0 !important;margin-right:0 !important}
+#tab-rejected #rejectedAnalysisWrap .rej-top3-grid{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:12px !important;margin-top:14px !important}
+#tab-rejected #rejectedAnalysisWrap .rej-top3-grid>*{min-width:0 !important;box-sizing:border-box !important}
+#tab-rejected #rejectedCompareSection{margin-top:16px !important;padding:16px 18px !important;border:1px solid var(--m-line,#E6EAF2) !important;border-top:1px solid var(--m-line,#E6EAF2) !important;border-radius:16px !important;background:var(--m-surface,#fff) !important}
+}</style>
+<style id="kh-detail-20261208">@layer uipolish{
+#kinerjaHarianWrap .kh-detail-grid,#kanitKinerjaHarianWrap .kh-detail-grid{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px !important}
+@media(max-width:900px){#kinerjaHarianWrap .kh-detail-grid,#kanitKinerjaHarianWrap .kh-detail-grid{grid-template-columns:1fr !important}}
+.kh-detail-card{border-radius:16px !important;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 22px -14px rgba(15,23,42,.18) !important}
+.kh-detail-card-h{padding:12px 16px !important;font-size:13px !important;font-weight:800 !important;letter-spacing:.06em !important;text-transform:uppercase !important}
+.kh-detail-table-wrap{padding:4px 8px 8px !important;overflow-x:auto !important}
+table.kh-detail-table{table-layout:fixed !important;border-collapse:separate !important;border-spacing:0 !important;width:100% !important;font-variant-numeric:tabular-nums !important}
+table.kh-detail-table th{padding:9px 6px !important;font-size:10px !important;font-weight:700 !important;letter-spacing:.04em !important;text-transform:uppercase !important;text-align:right !important;white-space:nowrap !important;background:transparent !important;border-bottom:1px solid var(--kh-line,rgba(100,116,139,.22)) !important}
+table.kh-detail-table td{padding:7px 6px !important;font-size:13px !important;text-align:right !important;white-space:nowrap !important;background:transparent !important;border-bottom:1px solid var(--kh-line,rgba(100,116,139,.14)) !important}
+table.kh-detail-table th:first-child,table.kh-detail-table td:first-child{text-align:left !important;padding-left:10px !important}
+table.kh-detail-table td.kh-cab{font-weight:800 !important;letter-spacing:.01em !important}
+table.kh-detail-table td.kh-val-neg{color:#DC2626 !important;font-weight:700 !important}
+table.kh-detail-table td.kh-val-pos{color:#16A34A !important;font-weight:700 !important}
+:root[data-mode="dark"] table.kh-detail-table td.kh-val-neg{color:#FB7185 !important}
+:root[data-mode="dark"] table.kh-detail-table td.kh-val-pos{color:#4ADE80 !important}
+table.kh-detail-table td.khd-pct{padding-right:10px !important}
+.khd-pn{display:block;font-weight:700;line-height:1.1}
+.khd-pb{display:block;height:4px;margin:5px 0 0 auto;width:100%;max-width:46px;border-radius:99px;background:rgba(100,116,139,.2);overflow:hidden}
+.khd-pb i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#38BDF8,#2563EB)}
+table.kh-detail-table tbody tr:last-child td{border-bottom:0 !important}
+table.kh-detail-table tr.kh-total-row td{background:rgba(37,99,235,.08) !important;font-weight:800 !important;border-top:1px solid var(--kh-line,rgba(100,116,139,.25)) !important;border-bottom:0 !important}
+table.kh-detail-table tr.kh-total-row td:first-child{border-radius:10px 0 0 10px !important}
+table.kh-detail-table tr.kh-total-row td:last-child{border-radius:0 10px 10px 0 !important}
+table.kh-detail-table tbody tr:not(.kh-total-row):hover td{background:rgba(100,116,139,.07) !important}
+}</style>
+<style id="theme-in-profile-20261208">@layer uipolish{
+body:has(#screen-admin-dashboard.active) #themeToggle#themeToggle,body:has(#screen-omset-form.active) #themeToggle#themeToggle{display:none !important}
+.pf-theme-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:var(--pm-ro,#F1F4FA);border:1px solid var(--pm-line,#E2E8F4)}
+.pf-theme-seg button{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;color:var(--pm-mute,#5B6B8C);transition:background .15s,color .15s}
+.pf-theme-seg button:hover{color:var(--pm-ink,#0B1F4B)}
+.pf-theme-seg button.on{background:var(--pm-surface,#fff);color:var(--pm-ink,#0B1F4B);box-shadow:0 1px 3px rgba(15,23,42,.18)}
+.pf-theme-seg button:focus-visible{outline:2px solid #2563EB;outline-offset:1px}:is(#adminProfileModal,#kanitProfileModal) .pf-theme-seg{align-items:stretch !important;align-self:center !important;height:auto !important;margin:0 !important}
+:is(#adminProfileModal,#kanitProfileModal) .pf-theme-seg button{border:0 !important;background:transparent !important;box-shadow:none !important;height:34px !important;min-height:0 !important;width:auto !important;margin:0 !important;padding:0 8px !important;border-radius:9px !important;color:var(--pm-mute,#5B6B8C) !important}
+:is(#adminProfileModal,#kanitProfileModal) .pf-theme-seg button.on{background:var(--pm-surface,#fff) !important;color:var(--pm-ink,#0B1F4B) !important;-webkit-text-fill-color:currentColor !important;box-shadow:0 1px 3px rgba(15,23,42,.2) !important}
+:is(#adminProfileModal,#kanitProfileModal) .pf-theme-seg button:not(.on){-webkit-text-fill-color:currentColor !important}
+
+}</style>
+<script id="theme-in-profile">
+(function(){
+  function cur(){return document.documentElement.getAttribute("data-mode")==="light"?"light":"dark";}
+  function sync(){var m=cur();document.querySelectorAll(".pf-theme-seg button").forEach(function(b){var on=b.getAttribute("data-set-theme")===m;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});}
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest(".pf-theme-seg button"):null; if(!b) return;
+    e.preventDefault(); var m=b.getAttribute("data-set-theme");
+    if(window.setAppTheme) window.setAppTheme(m); sync();
+  });
+  try{new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["data-mode"]});}catch(e){}
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",sync); else sync();
+})();
+</script>
+<style id="update-data-20261208">@layer uipolish{
+#tab-updatedata .ud-intro{font-size:14px;line-height:1.5;margin:2px 0 14px;opacity:.78}
+#tab-updatedata .ud-grid{display:grid !important;grid-template-columns:repeat(auto-fill,minmax(280px,1fr)) !important;gap:14px !important;max-width:980px}
+#tab-updatedata .ud-grid .admin-menu-card{min-height:92px !important;padding:16px 18px !important;display:flex !important;align-items:center !important;gap:14px !important;border-radius:16px !important;text-align:left !important}
+#tab-updatedata .ud-grid .admin-menu-icon{flex:0 0 46px !important;width:46px !important;height:46px !important;border-radius:14px !important;display:grid !important;place-items:center !important}
+#tab-updatedata .ud-grid .admin-menu-card-body{flex:1 !important;min-width:0 !important}
+#tab-updatedata .ud-grid .admin-menu-card-title{font-size:15px !important;font-weight:800 !important}
+#tab-updatedata .ud-grid .admin-menu-card-desc{font-size:12.5px !important;margin-top:3px !important;opacity:.7 !important;font-weight:500 !important}
+#tab-updatedata .ud-head{display:flex;align-items:center;gap:14px;margin:0 0 16px}
+#tab-updatedata .ud-head .hub-back-btn{flex:0 0 auto;margin:0 !important}
+#tab-updatedata .ud-title{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+#tab-updatedata .ud-sub{font-size:12.5px;margin-top:3px;opacity:.7}
+#tab-updatedata .ud-note{font-size:12.5px;line-height:1.45;padding:10px 14px;border-radius:12px;margin:0 0 12px;background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.18)}
+#tab-updatedata .ud-box{border:1px solid var(--m-line,#E3E8F1);border-radius:16px;background:var(--m-surface,#fff);overflow:hidden;transition:border-color .15s,box-shadow .15s}
+#tab-updatedata .ud-box:focus-within{border-color:#2563EB;box-shadow:0 0 0 3px rgba(37,99,235,.14)}
+#tab-updatedata .ud-box textarea{display:block !important;width:100% !important;min-height:210px !important;border:0 !important;outline:0 !important;box-shadow:none !important;border-radius:0 !important;background:transparent !important;padding:14px 16px !important;font-size:12.5px !important;line-height:1.55 !important;font-family:"JetBrains Mono",ui-monospace,Menlo,monospace !important;resize:vertical !important;margin:0 !important}
+#tab-updatedata .ud-box-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--m-line,#E3E8F1);font-size:12px;background:rgba(100,116,139,.06)}
+#tab-updatedata .ud-count{font-weight:600;opacity:.75}
+#tab-updatedata .ud-count.has{opacity:1;color:#16A34A;font-weight:700}
+#tab-updatedata .ud-clear{all:unset;cursor:pointer;font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px;opacity:.7}
+#tab-updatedata .ud-box-foot{min-height:0 !important;height:auto !important;padding:8px 14px !important}
+#tab-updatedata .ud-box .ud-clear{display:inline-block !important;height:auto !important;min-height:0 !important;width:auto !important;padding:4px 10px !important;margin:0 !important;line-height:1.3 !important;background:transparent !important;border:0 !important;box-shadow:none !important}
+:root[data-mode="dark"] #tab-updatedata .ud-box,:root[data-mode="dark"] #tab-updatedata .import-history-box{border-color:rgba(148,163,184,.25) !important;background:rgba(255,255,255,.03) !important}
+:root[data-mode="dark"] #tab-updatedata .ud-box-foot{border-top-color:rgba(148,163,184,.2)}
+#tab-updatedata .ud-clear:hover{opacity:1;background:rgba(100,116,139,.14)}
+#tab-updatedata #omsetImportBtn,#tab-updatedata #rejectedImportBtn,#tab-updatedata #acpImportBtn{height:42px !important;padding:0 22px !important;width:auto !important;border-radius:12px !important;font-size:13.5px !important;font-weight:700 !important;margin-top:14px !important;background:#0F2A6B !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:0 !important;box-shadow:0 8px 18px -10px rgba(15,42,107,.8) !important;cursor:pointer !important}
+#tab-updatedata #omsetImportBtn:disabled,#tab-updatedata #rejectedImportBtn:disabled,#tab-updatedata #acpImportBtn:disabled{opacity:.55 !important;cursor:default !important;box-shadow:none !important}
+:root[data-mode="dark"] #tab-updatedata #omsetImportBtn,:root[data-mode="dark"] #tab-updatedata #rejectedImportBtn,:root[data-mode="dark"] #tab-updatedata #acpImportBtn{background:#3B6BFF !important}
+#tab-updatedata #acpImportBtn+*{display:none}
+#tab-updatedata .import-history-box{margin-top:20px !important;padding:16px 18px !important;border-radius:16px !important;border:1px solid var(--m-line,#E3E8F1) !important;background:var(--m-surface,#fff) !important}
+#tab-updatedata .import-history-title{font-size:12px !important;font-weight:800 !important;letter-spacing:.08em !important;text-transform:uppercase !important;margin:0 0 10px !important}
+#tab-updatedata .import-history-box [id$="ImportHistory"]{max-height:280px;overflow:auto}
+#tab-updatedata .progress-bar-wrap{height:8px !important;border-radius:99px !important;margin-top:12px !important}
+}</style>
+<script id="update-data-ui">
+(function(){
+  function cnt(t){var v=(t.value||"").replace(/\s+$/,"");if(!v)return 0;return v.split(/\r?\n/).length;}
+  function upd(t){var el=document.querySelector('.ud-count[data-for="'+t.id+'"]');if(!el)return;var n=cnt(t);el.textContent=n?(n+" baris ditempel"):"Belum ada data ditempel";el.classList.toggle("has",n>0);}
+  document.addEventListener("input",function(e){var t=e.target;if(t&&t.tagName==="TEXTAREA"&&t.closest&&t.closest(".ud-box"))upd(t);});
+  document.addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".ud-clear"):null;if(!b)return;var t=document.getElementById(b.getAttribute("data-for"));if(t){t.value="";upd(t);t.focus();}});
+  setInterval(function(){document.querySelectorAll(".ud-box textarea").forEach(upd);},1500);
+})();
+</script>
+<style id="todo-polish-20261208">
+#todoModal#todoModal #todoModalPanel#todoModalPanel{width:min(940px,calc(100vw - 32px)) !important;max-width:940px !important;padding:22px 24px !important;border-radius:22px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-modal-head{margin:0 0 18px !important;padding-bottom:14px !important;border-bottom:1px solid #E6ECF6 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add{padding:6px !important;border:1.5px solid #E1E8F4 !important;border-radius:16px !important;background:#F6F8FC !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add input{border:0 !important;background:transparent !important;box-shadow:none !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add input:focus{background:transparent !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add:focus-within{border-color:#2A5BD7 !important;box-shadow:0 0 0 3px rgba(42,91,215,.14) !important;background:#fff !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-sec-title{display:flex !important;align-items:center !important;gap:8px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-sec-title::after{content:"";flex:1;height:1px;background:#E6ECF6}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item{border:1px solid #E9EEF7 !important;background:#fff !important;transition:background .12s,border-color .12s,transform .12s}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item:hover{background:#F6F9FF !important;border-color:#C9D8FA !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item input[type=checkbox]{width:18px !important;height:18px !important;accent-color:#2A5BD7 !important;flex:0 0 auto !important;margin:0 !important;cursor:pointer}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item.done{background:#FAFBFD !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-del-btn{width:28px !important;height:28px !important;border:0 !important;border-radius:8px !important;background:transparent !important;color:#94A3B8 !important;-webkit-text-fill-color:#94A3B8 !important;font-size:18px !important;line-height:1 !important;cursor:pointer !important;padding:0 !important;opacity:.7}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-del-btn:hover{background:#FDE2E2 !important;color:#DC2626 !important;-webkit-text-fill-color:#DC2626 !important;opacity:1}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-empty{padding:14px 12px !important;font:500 13px Inter,system-ui,sans-serif !important;color:#8A97B3 !important;-webkit-text-fill-color:#8A97B3 !important;text-align:center !important;border:1.5px dashed #E1E8F4 !important;border-radius:12px !important;margin:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-foot{border-top:1px solid #E6ECF6 !important;padding-top:12px !important;margin-top:4px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #todoClearDone{width:auto !important;height:34px !important;padding:0 16px !important;border-radius:10px !important;border:1px solid #F3C9C9 !important;background:#FFF5F5 !important;color:#B91C1C !important;-webkit-text-fill-color:#B91C1C !important;font:700 12px Inter,system-ui,sans-serif !important;cursor:pointer !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #todoClearDone:hover{background:#FDE2E2 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-sidebar{gap:10px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-list{gap:8px !important;padding:2px 6px 2px 0 !important;justify-content:flex-start !important;align-content:flex-start !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item{display:block !important;height:auto !important;min-height:0 !important;padding:11px 14px !important;border-radius:12px !important;margin:0 !important;overflow:visible !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item-title,#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item-preview{display:block !important;line-height:1.45 !important;padding:1px 0 !important;overflow:hidden !important;text-overflow:ellipsis !important;white-space:nowrap !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item-title{margin:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item-preview{margin-top:2px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .note-title-input{font-size:20px !important;line-height:1.4 !important;height:auto !important;padding:6px 2px 10px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .note-body-input{line-height:1.7 !important;padding:16px 18px !important;border-radius:14px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-editor-foot{padding-top:12px !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-modal-head{border-bottom-color:rgba(255,255,255,.1) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add{background:rgba(255,255,255,.05) !important;border-color:rgba(255,255,255,.14) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add:focus-within{background:rgba(255,255,255,.08) !important;border-color:#8DB2FF !important;box-shadow:0 0 0 3px rgba(141,178,255,.18) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-sec-title::after{background:rgba(255,255,255,.1)}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item{background:rgba(255,255,255,.05) !important;border-color:rgba(255,255,255,.08) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item:hover{background:rgba(255,255,255,.09) !important;border-color:rgba(141,178,255,.4) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item.done{background:rgba(255,255,255,.03) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-del-btn{color:#9FB0D6 !important;-webkit-text-fill-color:#9FB0D6 !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-del-btn:hover{background:rgba(220,38,38,.2) !important;color:#FCA5A5 !important;-webkit-text-fill-color:#FCA5A5 !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-empty{border-color:rgba(255,255,255,.14) !important;color:#9FB0D6 !important;-webkit-text-fill-color:#9FB0D6 !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-foot{border-top-color:rgba(255,255,255,.1) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel #todoClearDone{background:rgba(220,38,38,.14) !important;border-color:rgba(248,113,113,.35) !important;color:#FCA5A5 !important;-webkit-text-fill-color:#FCA5A5 !important}
+</style>
+<style id="todo-polish2-20261208">
+#todoModal#todoModal #todoModalPanel#todoModalPanel{display:flex !important;flex-direction:column !important;overflow:hidden !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-modal-head{flex:0 0 auto !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #todoPaneTodo:not([style*="display: none"]):not([style*="display:none"]){flex:1 1 auto !important;min-height:0 !important;max-height:none !important;overflow-y:auto !important;padding-right:4px}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #todoPaneNotes:not([style*="display: none"]):not([style*="display:none"]){flex:1 1 auto !important;min-height:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-section,#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-add,#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-foot{flex:0 0 auto !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item{flex:0 0 auto !important;flex-shrink:0 !important;max-height:none !important;min-height:62px !important;height:auto !important;box-sizing:border-box !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item-title,#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-item-preview{max-width:100% !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-layout{height:clamp(260px,calc(100dvh - 230px),460px) !important}
+</style>
+<style id="todo-polish3-20261208">
+#todoModal#todoModal #todoModalPanel#todoModalPanel #todoPaneTodo{gap:10px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-section{margin:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item{margin-bottom:5px !important;padding:8px 12px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-foot{position:sticky !important;bottom:0 !important;background:#fff !important;margin-top:auto !important;padding-bottom:2px !important;z-index:2}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-foot{background:#0F2150 !important}
+</style>
+<style id="todo-wajib-20261208">
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-due{flex:0 0 auto !important;font:700 11px Inter,system-ui,sans-serif !important;padding:4px 10px !important;border-radius:99px !important;background:#EEF2F8 !important;color:#51607F !important;-webkit-text-fill-color:#51607F !important;white-space:nowrap !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-due.is-soon{background:#FFF4DB !important;color:#92600A !important;-webkit-text-fill-color:#92600A !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-due.is-late{background:#FDE2E2 !important;color:#B91C1C !important;-webkit-text-fill-color:#B91C1C !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .todo-item.done .todo-due{opacity:.6}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-due{background:rgba(255,255,255,.08) !important;color:#B7C5E8 !important;-webkit-text-fill-color:#B7C5E8 !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-due.is-soon{background:rgba(245,158,11,.18) !important;color:#FCD34D !important;-webkit-text-fill-color:#FCD34D !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel .todo-due.is-late{background:rgba(220,38,38,.22) !important;color:#FCA5A5 !important;-webkit-text-fill-color:#FCA5A5 !important}
+</style>
+<style id="profile-sidebar-20261208">@layer uipolish{
+@media (min-width:900px){
+  :root[data-mode] .topbar-user-group,:root .topbar-user-group{display:none !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{display:flex !important;align-items:center !important;gap:10px !important;width:100% !important;height:auto !important;min-height:52px !important;margin:0 0 6px !important;padding:8px 10px !important;border-radius:14px !important;background:rgba(255,255,255,.09) !important;color:#fff !important;text-align:left !important;transition:background .15s !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user:hover{background:rgba(255,255,255,.16) !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-user .av{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#60A5FA,#1D4ED8);color:#fff !important;-webkit-text-fill-color:#fff !important;font-weight:800;font-size:15px}
+  :is(#adminSidebar,#kanitSidebar) .sb-user .tx{flex:1;min-width:0}
+  :is(#adminSidebar,#kanitSidebar) .sb-user b{display:block;font-size:13.5px;color:#fff !important;-webkit-text-fill-color:#fff !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :is(#adminSidebar,#kanitSidebar) .sb-user small{display:block;font-size:11.5px;color:#9DB1DE !important;-webkit-text-fill-color:#9DB1DE !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-user .go{color:#9DB1DE !important;font-size:20px}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{justify-content:center !important;padding:8px 0 !important;min-height:48px !important;background:transparent !important}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar) .sb-user .tx,html.sb-mini :is(#adminSidebar,#kanitSidebar) .sb-user .go{display:none !important}
+}
+}</style>
+<style id="profile-sidebar2-20261208">@layer uipolish{
+@media (min-width:900px){
+  :is(#adminSidebar,#kanitSidebar) .sb-foot{display:flex !important;align-items:center !important;gap:6px !important;margin-top:4px !important;padding-top:7px !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{flex:1 1 auto !important;min-width:0 !important;width:auto !important;margin:0 !important;min-height:46px !important;padding:5px 8px !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-user .av{flex-basis:32px !important;width:32px !important;height:32px !important;font-size:14px !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-user .go{display:none !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-mini-btn{flex:0 0 38px !important;width:38px !important;height:46px !important;min-height:46px !important;padding:0 !important;justify-content:center !important;border-radius:12px !important;background:rgba(255,255,255,.06) !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-mini-btn span{display:none !important}
+  :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-mini-btn svg{margin:0 !important}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar) .sb-foot{flex-direction:column !important}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-mini-btn{flex:0 0 36px !important;width:100% !important;height:36px !important;min-height:36px !important}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{flex:0 0 auto !important;width:100% !important}
+}
+}</style>
+<style id="sidebar-theme-20261208">@layer uipolish{
+@media (min-width:900px){
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar){background:radial-gradient(140% 38% at 0% 0%,rgba(92,146,255,.34),transparent 68%),radial-gradient(80% 30% at 100% 62%,rgba(56,189,248,.10),transparent 70%),radial-gradient(100% 34% at 0% 100%,rgba(99,102,241,.22),transparent 70%),linear-gradient(185deg,#12306F 0%,#0C2050 48%,#081538 100%) !important;box-shadow:10px 0 30px -18px rgba(8,19,51,.65),inset -1px 0 0 rgba(255,255,255,.06) !important;z-index:5}
+  html[data-mode="dark"] :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar){background:radial-gradient(140% 36% at 0% 0%,rgba(59,107,255,.26),transparent 68%),radial-gradient(100% 30% at 0% 100%,rgba(99,102,241,.16),transparent 70%),linear-gradient(185deg,#0A1636 0%,#060E27 55%,#040A1C 100%) !important;box-shadow:10px 0 30px -18px rgba(0,0,0,.8),inset -1px 0 0 rgba(255,255,255,.07) !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-role{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05)) !important;border:1px solid rgba(255,255,255,.16) !important;box-shadow:0 6px 14px -10px rgba(0,0,0,.6) !important;letter-spacing:.01em}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-sidebar-section{color:#8FA8DD !important;letter-spacing:.16em !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-sidebar-section::before{content:"";flex:0 0 5px;height:5px;border-radius:50%;background:#5B8DFF;box-shadow:0 0 8px rgba(91,141,255,.9)}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn{border-radius:12px !important;font-weight:600 !important;letter-spacing:.005em;transition:background .16s,color .16s,transform .16s !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn:not(.active):hover{transform:translateX(2px) !important;background:linear-gradient(90deg,rgba(255,255,255,.12),rgba(255,255,255,.04)) !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn .admin-nav-icon{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05)) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08) !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn.active{background:linear-gradient(180deg,#FFFFFF,#EAF1FF) !important;box-shadow:0 10px 22px -10px rgba(2,8,28,.85),0 0 0 1px rgba(255,255,255,.6) inset !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn.active::before{content:"" !important;position:absolute !important;left:-12px !important;top:7px !important;bottom:7px !important;width:4px !important;border-radius:0 4px 4px 0 !important;background:linear-gradient(180deg,#7DB0FF,#3B82F6) !important;box-shadow:0 0 12px rgba(96,165,250,.9) !important}
+  html[data-mode="dark"] :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn.active{background:linear-gradient(100deg,#3B74FF,#1F49CC) !important;box-shadow:0 10px 22px -10px rgba(37,99,235,.9),0 0 0 1px rgba(255,255,255,.14) inset !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-sidebar-nav{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8px,#000 calc(100% - 3px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8px,#000 calc(100% - 3px),transparent 100%)}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot{border-top:1px solid rgba(255,255,255,.12) !important;background:linear-gradient(180deg,transparent,rgba(0,0,0,.14))}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06)) !important;border:1px solid rgba(255,255,255,.14) !important;box-shadow:0 8px 18px -12px rgba(0,0,0,.7) !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user:hover{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.09)) !important;transform:translateY(-1px)}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av{position:relative;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 6px 12px -4px rgba(29,78,216,.8)}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#34D399;border:2px solid #0C2050}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot .sb-mini-btn{border:1px solid rgba(255,255,255,.12) !important;background:rgba(255,255,255,.06) !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot .sb-mini-btn:hover{background:rgba(255,255,255,.14) !important}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot .sb-user{background:transparent !important;border:0 !important;box-shadow:none !important}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn.active::before{left:-10px !important}
+}
+}</style>
+<style id="sidebar-theme2-20261208">@layer uipolish{
+@media (min-width:900px){
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn.active .admin-nav-icon{background:linear-gradient(135deg,#3B82F6,#1D4ED8) !important;color:#fff !important;box-shadow:0 4px 10px -3px rgba(37,99,235,.8) !important}
+  html[data-mode="dark"] :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn.active .admin-nav-icon{background:rgba(255,255,255,.22) !important;box-shadow:none !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-foot{padding-top:6px !important;margin-top:2px !important}
+}
+}</style>
+<style id="sidebar-theme3-20261208">@layer uipolish{
+@media (min-width:900px){
+  html.sb-mini :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-sidebar-section::before{display:none !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .brand-logo-img{filter:drop-shadow(0 4px 14px rgba(96,165,250,.45))}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av{overflow:visible}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user .av img{box-shadow:0 0 0 0 transparent}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-user small{letter-spacing:.01em}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn{font-size:13.5px !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .admin-nav-btn.admin-nav-btn:not(.active):active{transform:scale(.98) !important}
+  :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-mini-btn:hover svg{transform:translateX(-2px)}
+  html.sb-mini :is(#adminSidebar,#kanitSidebar):is(#adminSidebar,#kanitSidebar) .sb-mini-btn:hover svg{transform:rotate(180deg) translateX(-2px)}
+  #sbTip{background:linear-gradient(180deg,#14307A,#0B1B45) !important;border:1px solid rgba(255,255,255,.16);border-radius:10px !important;box-shadow:0 12px 26px -10px rgba(0,0,0,.7) !important}
+  #sbTip::before{content:"";position:absolute;left:-5px;top:50%;width:8px;height:8px;margin-top:-4px;background:#14307A;border-left:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);transform:rotate(45deg)}
+}
+}</style>
 </body>
 </html>
