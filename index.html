@@ -3962,7 +3962,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
   });
 
   // ---------------- Admin dashboard ----------------
-  var JABATAN_LIST = ["Kepala Unit", "Kasir", "Gudang", "Pramuniaga Terbang", "Pramuniaga", "Training"];
+  var JABATAN_LIST = ["Kepala Unit", "Kasir", "Gudang", "Pramuniaga Terbang", "Pramuniaga Senior", "Pramuniaga", "Training"];
 
   function refreshAllCabangSelects(){
     var riwayatSel = document.getElementById("riwayatCabang");
@@ -9318,9 +9318,10 @@ function applyRejectedAlasanFilter_(which){
       if(j.indexOf("kasir") === 0) return 2;
       if(j.indexOf("gudang") === 0) return 3;
       if(j.indexOf("pramuniaga terbang") === 0) return 4;
-      if(j.indexOf("pramuniaga") === 0) return 5;
-      if(j.indexOf("training") === 0) return 6;
-      return 7;
+      if(j.indexOf("pramuniaga senior") === 0) return 5;
+      if(j.indexOf("pramuniaga") === 0) return 6;
+      if(j.indexOf("training") === 0) return 7;
+      return 8;
     }
     hasil.sort(function(a, b){
       var c = String(a.cabang||"").localeCompare(String(b.cabang||""), "id", { numeric:true, sensitivity:"base" });
