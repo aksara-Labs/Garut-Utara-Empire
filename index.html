@@ -4546,34 +4546,137 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
           document.body.appendChild(a); a.click(); document.body.removeChild(a);
         });
       }
+      // Gambar laporan: digambar langsung (4 kategori jadi satu gambar), bukan foto layar kartu
+      function khPoster_(){
+        var W = 1100, PAD = 28, S = 2;
+        var F = "Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif";
+        var ORDER = ["gadai","pp","nasabah","gaol"];
+        var ACC = { gadai:"#F59E0B", pp:"#8B5CF6", nasabah:"#10B981", gaol:"#3B82F6" };
+        var cats = ORDER.map(function(k){ return (details || []).filter(function(c){ return c.key === k; })[0]; }).filter(Boolean);
+        var withRows = cats.filter(function(c){ return c.rows && c.rows.length; });
+        if (!withRows.length) return Promise.reject(new Error("norows"));
+        var COLS = [
+          { h:"CABANG", w:150, al:"l" }, { h:"TARGET", w:120, al:"r" }, { h:"AKTUAL", w:120, al:"r" },
+          { h:"PENCAPAIAN", w:200, al:"p" }, { h:"PROYEKSI", w:150, al:"r" }, { h:"GAP", w:150, al:"r" },
+          { h:"TARGET/HARI", w:154, al:"r" }
+        ];
+        var BANNER = 128, CH = 58, TH = 44, RH = 50, TOT = 58, GAP = 22, FOOT = 56;
+        var H = BANNER + 20;
+        cats.forEach(function(c){ H += CH + TH + (c.rows || []).length * RH + TOT + GAP; });
+        H += FOOT - GAP + 8;
+        var cv = document.createElement("canvas");
+        cv.width = W * S; cv.height = H * S;
+        var g = cv.getContext("2d");
+        g.scale(S, S);
+        function rr(x, y, w, h, r){
+          g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+          g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+        }
+        function tx(s, x, y, font, color, al){ g.font = font; g.fillStyle = color; g.textAlign = al || "left"; g.textBaseline = "middle"; g.fillText(String(s == null ? "-" : s), x, y); }
+        var selB = document.getElementById("kinerjaHarianBulan"), bulan = "";
+        try { bulan = (selB && selB.selectedIndex >= 0 && selB.options[selB.selectedIndex].text) || ""; } catch(e0){}
+        if (!bulan) bulan = String(data.monitoringBulan || "");
+        var now = new Date(), MN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+        function p2(n){ return (n < 10 ? "0" : "") + n; }
+        var stamp = "Update " + p2(now.getDate()) + " " + MN[now.getMonth()] + " " + now.getFullYear() + ", " + p2(now.getHours()) + "." + p2(now.getMinutes());
+        var sisaHk = parseNum(data.sisaHariKerja);
+
+        return Promise.all([
+          document.fonts.load("800 24px Inter"), document.fonts.load("700 18px Inter"), document.fonts.load("500 18px Inter")
+        ].map(function(p){ return p.catch(function(){}); })).then(function(){
+          // latar
+          g.fillStyle = "#EEF2F9"; g.fillRect(0, 0, W, H);
+          // banner
+          var gr = g.createLinearGradient(0, 0, W, BANNER);
+          gr.addColorStop(0, "#0B1B45"); gr.addColorStop(1, "#1D4ED8");
+          g.fillStyle = gr; g.fillRect(0, 0, W, BANNER);
+          g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.arc(W - 70, 20, 130, 0, 7); g.fill();
+          tx("LAPORAN PENCAPAIAN OMSET", PAD, 44, "800 30px " + F, "#FFFFFF");
+          tx(bulan, PAD, 86, "600 20px " + F, "#BFD3FF");
+          tx(stamp, W - PAD, 46, "600 17px " + F, "#DCE7FF", "right");
+          if (sisaHk > 0) tx("Sisa " + sisaHk + " hari kerja", W - PAD, 84, "600 17px " + F, "#9DB9F5", "right");
+
+          var y = BANNER + 20, x0 = PAD, tw = W - PAD * 2;
+          cats.forEach(function(cat){
+            var rows = cat.rows || [], tot = kpiByKey[cat.key] || {};
+            var ch = CH + TH + rows.length * RH + TOT;
+            // kartu
+            g.save(); g.shadowColor = "rgba(15,23,42,.10)"; g.shadowBlur = 18; g.shadowOffsetY = 6;
+            g.fillStyle = "#FFFFFF"; rr(x0, y, tw, ch, 18); g.fill(); g.restore();
+            g.save(); rr(x0, y, tw, ch, 18); g.clip();
+            // header kategori
+            g.fillStyle = "#F4F7FC"; g.fillRect(x0, y, tw, CH);
+            g.fillStyle = ACC[cat.key] || "#2563EB"; g.fillRect(x0, y, 8, CH);
+            g.beginPath(); g.arc(x0 + 38, y + CH / 2, 8, 0, 7); g.fill();
+            tx(String(cat.label || cat.key).toUpperCase(), x0 + 58, y + CH / 2 + 1, "800 23px " + F, "#0F172A");
+            // judul kolom
+            var cy = y + CH, cx;
+            g.fillStyle = "#FFFFFF"; g.fillRect(x0, cy, tw, TH);
+            cx = x0;
+            COLS.forEach(function(c){
+              var al = c.al === "l" ? "left" : (c.al === "r" ? "right" : "left");
+              var px = c.al === "l" ? cx + 24 : (c.al === "r" ? cx + c.w - 20 : cx + 16);
+              tx(c.h, px, cy + TH / 2, "700 14px " + F, "#64748B", al);
+              cx += c.w;
+            });
+            g.fillStyle = "#E3E8F1"; g.fillRect(x0, cy + TH - 1, tw, 1);
+            // baris
+            function row(r, ry, isTot){
+              var tg = parseNum(r.target), pj = parseNum(r.proyeksi), gp = parseNum(r.gap);
+              var pct = r.persen != null ? r.persen : r.capaianPersen;
+              var ph = khPerHari_(r.targetHarian != null ? r.targetHarian : r.butuhPerHari, r.target, r.aktual);
+              var mid = ry + (isTot ? TOT : RH) / 2;
+              var fw = isTot ? "800 " : "700 ";
+              var fs = (isTot ? 21 : 20) + "px ";
+              var vals = [isTot ? "TOTAL" : r.cabang, r.target, r.aktual, pct, r.proyeksi, r.gap, ph];
+              var okc = "#16A34A", badc = "#DC2626", ink = "#0F172A";
+              var cx2 = x0;
+              COLS.forEach(function(c, i){
+                var v = vals[i]; if (v == null || v === "") v = "-";
+                if (c.al === "l") tx(v, cx2 + 24, mid + 1, "800 " + fs + F, ink);
+                else if (c.al === "r") {
+                  var col = ink;
+                  if (i === 4) col = pj < tg ? badc : okc;
+                  if (i === 5) col = gp < 0 ? badc : okc;
+                  tx(v, cx2 + c.w - 20, mid + 1, (i >= 4 && i <= 5 ? fw : (isTot ? "800 " : "600 ")) + fs + F, col, "right");
+                } else {
+                  var n = Math.max(0, Math.min(100, parseNum(v) || 0));
+                  tx(v, cx2 + 16, mid + 1, "800 " + fs + F, ink);
+                  var bx = cx2 + 78, bw = c.w - 78 - 16;
+                  g.fillStyle = "#E2E8F0"; rr(bx, mid - 4, bw, 9, 4.5); g.fill();
+                  if (n > 0) { g.fillStyle = n >= 100 ? "#16A34A" : "#2563EB"; rr(bx, mid - 4, Math.max(9, bw * n / 100), 9, 4.5); g.fill(); }
+                }
+                cx2 += c.w;
+              });
+            }
+            var ry = cy + TH;
+            rows.forEach(function(r, i){
+              if (i % 2 === 1) { g.fillStyle = "#F9FBFE"; g.fillRect(x0, ry, tw, RH); }
+              row(r, ry, false);
+              g.fillStyle = "#EDF1F7"; g.fillRect(x0 + 18, ry + RH - 1, tw - 36, 1);
+              ry += RH;
+            });
+            g.fillStyle = "#EAF1FF"; g.fillRect(x0, ry, tw, TOT);
+            g.fillStyle = ACC[cat.key] || "#2563EB"; g.fillRect(x0, ry, tw, 2);
+            row(tot, ry, true);
+            g.restore();
+            y += ch + GAP;
+          });
+          tx("MYdashboard  •  Garut Utara", W / 2, H - 28, "600 15px " + F, "#8A97AF", "center");
+          return new Promise(function(res, rej){ cv.toBlob(function(b){ b ? res(b) : rej(new Error("blob")); }, "image/png"); });
+        });
+      }
       function khWaSend_(btn){
-        var key = btn.getAttribute("data-cat");
-        var cat = (details || []).filter(function(c){ return c.key === key; })[0];
-        var card = btn.closest ? btn.closest(".kh-detail-card") : null;
-        if (!cat || !card) return;
-        if (typeof html2canvas === "undefined") { khToast_("Modul gambar belum termuat. Coba lagi sebentar lagi."); return; }
+        var key = "omset";
+        var cat = (details || []).filter(function(c){ return c.key === "gadai"; })[0] || (details || [])[0];
+        if (!cat) return;
         var text = khWaMessage_(cat);
         var waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
-        var bg = "";
-        try { bg = getComputedStyle(card).backgroundColor; } catch(e1){}
-        if (!bg || bg === "transparent" || bg === "rgba(0, 0, 0, 0)") bg = "#0F2150";
         btn.disabled = true; btn.classList.add("is-busy");
         function done_(){ btn.disabled = false; btn.classList.remove("is-busy"); }
         var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-        var blobP = html2canvas(card, {
-          backgroundColor: bg, scale: 2, useCORS: true, scrollX: 0, scrollY: 0,
-          ignoreElements: function(el){ return !!(el.classList && el.classList.contains("kh-wa-btn")); },
-          onclone: function(doc){
-            var st = doc.createElement("style");
-            st.textContent = ".kh-detail-card, .kh-detail-card *{letter-spacing:normal !important;font-kerning:none !important;font-variant-ligatures:none !important;font-feature-settings:normal !important;text-rendering:auto !important;}";
-            doc.head.appendChild(st);
-          }
-        }).then(function(canvas){
-          return new Promise(function(res, rej){
-            canvas.toBlob(function(b){ b ? res(b) : rej(new Error("blob")); }, "image/png");
-          });
-        });
+        var blobP = khPoster_();
 
         // Salin ke clipboard dimulai saat klik (pakai Promise) supaya izin gesture tidak hilang.
         var copyP = (!isMobile && navigator.clipboard && window.ClipboardItem)
@@ -4582,7 +4685,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
 
         Promise.all([blobP.then(function(b){ return b; }, function(){ return null; }), copyP]).then(function(r){
           var blob = r[0], copied = r[1];
-          if (!blob) { done_(); khToast_("Gagal membuat gambar tabel."); return; }
+          if (!blob) { done_(); khToast_("Gagal membuat gambar. Buka Lihat detail dulu sampai tabel semua kategori muncul, lalu coba lagi."); return; }
           if (isMobile) {
             try {
               var file = new File([blob], "omset-" + key + ".png", { type: "image/png" });
