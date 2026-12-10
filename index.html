@@ -1488,7 +1488,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
             <div class="field"><label>Nota Kwitansi Pelunasan Manual <em>*</em></label><input type="file" id="docBkjNota" accept="image/*"><div class="bkj-ex kdx" role="button" tabindex="0" data-ex="nota"><img alt=""><span><b>Lihat contoh foto</b><small>Nota terisi lengkap + tanda tangan petugas.</small></span></div></div>
             <div class="field"><label>Form Complain Nasabah <em>*</em></label><input type="file" id="docBkjComplain" accept="image/*"><div class="bkj-ex kdx" role="button" tabindex="0" data-ex="complain"><img alt=""><span><b>Lihat contoh foto</b><small>Form terisi + tanda tangan nasabah.</small></span></div></div>
             <div class="field"><label>Tabel Keringanan <em>*</em></label><input type="file" id="docBkjTabel" accept="image/*"><div class="bkj-ex kdx" role="button" tabindex="0" data-ex="tabel"><img alt=""><span><b>Lihat contoh foto</b><small>Screenshot tabel keringanan.</small></span></div></div>
-            <div class="field"><label>Kas Keluar Program <em>*</em></label><input type="file" id="docBkjKas" accept="image/*"><div class="bkj-ex kdx" role="button" tabindex="0" data-ex="kas"><img alt=""><span><b>Lihat contoh foto</b><small>Screenshot aplikasi: ajuan diproses.</small></span></div></div>
+            <div class="field"><label>Screenshot Pengajuan Keringanan di Program <em>*</em></label><input type="file" id="docBkjKas" accept="image/*"><div class="bkj-ex kdx" role="button" tabindex="0" data-ex="kas"><img alt=""><span><b>Lihat contoh foto</b><small>Screenshot pengajuan keringanan di program.</small></span></div></div>
           </div>
           <button type="button" id="docBkjSubmit" class="btn-xs" style="margin-top:16px;">Buat Berita Acara</button>
           <div class="hint" id="docBkjWaitHint" style="display:none;margin-top:10px;">Sedang membuat dokumen…</div>
@@ -20067,13 +20067,13 @@ html[data-mode="dark"] :is(#tab-omsetbulanan,#tab-kanitomsetbulanan,#tab-kpibisn
     if(!d.nasabah)miss.push("Nama nasabah");if(!d.faktur)miss.push("No faktur");if(!d.jenis)miss.push("Jenis barang");if(!d.tglGadai)miss.push("Tanggal gadai");if(!d.tglJt)miss.push("Tanggal jatuh tempo");
     if(!d.pinjaman)miss.push("Nominal pinjaman");if(!d.pelunasan)miss.push("Nominal pelunasan awal");if(!d.keringanan)miss.push("Nominal keringanan");
     var fSBG=$("docBkjSBG").files[0],fNota=$("docBkjNota").files[0],fCom=$("docBkjComplain").files[0],fKas=$("docBkjKas").files[0];
-    var fTab=$("docBkjTabel").files[0];if(!fTab)miss.push("Foto Tabel Keringanan");if(!fKas)miss.push("Foto Kas Keluar Program");if(!fSBG)miss.push("Foto SBG");if(!fNota)miss.push("Foto Nota Kwitansi");if(!fCom)miss.push("Foto Form Complain");
+    var fTab=$("docBkjTabel").files[0];if(!fTab)miss.push("Foto Tabel Keringanan");if(!fKas)miss.push("Screenshot Pengajuan Keringanan di Program");if(!fSBG)miss.push("Foto SBG");if(!fNota)miss.push("Foto Nota Kwitansi");if(!fCom)miss.push("Foto Form Complain");
     if(miss.length){msg("Belum diisi: "+miss.join(", ")+".",false);return;}
     var noTtd=false;
     var btn=$("docBkjSubmit"),hint=$("docBkjWaitHint");btn.disabled=true;hint.style.display="";$("docBkjResult").innerHTML="";
     function fail(t){btn.disabled=false;hint.style.display="none";msg(t,false);}
     ensureZip(function(){
-      var list=[["SBG",fSBG],["Nota Kwitansi pelunasan manual",fNota],["Form Complain nasabah",fCom],["Tabel Keringanan",fTab],["Kas keluar program",fKas]];
+      var list=[["SBG",fSBG],["Nota Kwitansi pelunasan manual",fNota],["Form Complain nasabah",fCom],["Tabel Keringanan",fTab],["Pengajuan keringanan di program",fKas]];
       var imgs=[],i=0;
       (function nx(){
         if(i>=list.length) return build();
@@ -21384,7 +21384,7 @@ html .bkj-exn{margin:0;padding:8px 14px 12px;font-size:11.5px;color:#6b7690 !imp
     nota: ["Nota Kwitansi Pelunasan Manual", "Nota Transaksi Pembayaran Manual terisi lengkap dan ada tanda tangan petugas."],
     complain: ["Form Complain Nasabah", "Form Complain terisi lengkap dan ada tanda tangan nasabah."],
     tabel: ["Tabel Keringanan", "Screenshot tabel keringanan: Nominal pelunasan, Titip uang, Diskon, dan Total bayar."],
-    kas: ["Kas Keluar Program", "Screenshot aplikasi Pusat Gadai, halaman yang menampilkan 'Ajuan keringanan sedang diproses'."]
+    kas: ["Pengajuan Keringanan di Program", "Screenshot pengajuan keringanan di aplikasi Pusat Gadai, yang menampilkan 'Ajuan keringanan sedang diproses'."]
   };
   function $(id){ return document.getElementById(id); }
   function src(k){ return "data:image/jpeg;base64," + EX[k]; }
