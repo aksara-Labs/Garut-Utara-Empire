@@ -552,6 +552,8 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
           <button class="tab-btn admin-nav-btn" data-tab="kanitkinerjaharian"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M12 19V5M20 19v-7"/></svg></span><span class="admin-nav-label">Dashboard Harian</span></button>
           <button class="tab-btn admin-nav-btn" data-tab="kanitmenuharian"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M12 19V5M20 19v-7"/></svg></span><span class="admin-nav-label">Omset Harian</span></button>
           <button class="tab-btn admin-nav-btn" data-tab="kanitomsetbulanan"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="admin-nav-label">Omset Bulanan</span></button>
+          <div class="admin-sidebar-section">Monitoring</div>
+          <button class="tab-btn admin-nav-btn" data-tab="kanitmarketing"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span><span class="admin-nav-label">Marketing</span></button>
           <div class="admin-sidebar-section">Operasional</div>
           <button class="tab-btn admin-nav-btn" data-tab="kanitrejected"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span class="admin-nav-label">Rejected</span></button>
           <button class="tab-btn admin-nav-btn" data-tab="kanitaudit"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a1 1 0 0 1 1-1h9l6 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg></span><span class="admin-nav-label">Dashboard Audit</span></button>
@@ -723,6 +725,9 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
 
 
     <!-- Tab: Request Reclaim (Kepala Unit) -->
+    <!-- Marketing (Kanit) -->
+    <div class="panel subpanel mk-scope" id="tab-kanitmarketing"><div class="mk-page kdx" id="mkKanitRoot"></div></div>
+
     <div class="panel subpanel" id="tab-kanitreclaim">
       <div class="rcx-page">
         <div class="rcx-head">
@@ -943,6 +948,8 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
           <button class="tab-btn admin-nav-btn" data-tab="menuharian"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M12 19V5M20 19v-7"/></svg></span><span class="admin-nav-label">Omset Harian</span></button>
 <button class="tab-btn admin-nav-btn" data-tab="omsetbulanan"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg></span><span class="admin-nav-label">Omset Bulanan</span></button>
           <button class="tab-btn admin-nav-btn" data-tab="kpibisnis"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="admin-nav-label">KPI Bisnis</span></button>
+          <div class="admin-sidebar-section">Monitoring</div>
+          <button class="tab-btn admin-nav-btn" data-tab="marketing"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span><span class="admin-nav-label">Marketing</span></button>
           <div class="admin-sidebar-section">Operasional</div>
           <button class="tab-btn admin-nav-btn" data-tab="rejected"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span class="admin-nav-label">Rejected</span></button>
           <button class="tab-btn admin-nav-btn" data-tab="audit"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a1 1 0 0 1 1-1h9l6 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg></span><span class="admin-nav-label">Dashboard Audit</span></button>
@@ -1532,6 +1539,9 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
     </div>
 
     
+
+    <!-- Marketing (KC) -->
+    <div class="panel subpanel mk-scope" id="tab-marketing"><div class="mk-page kdx" id="mkAdminRoot"></div></div>
 
     <!-- Reclaim (KC) -->
     <div class="panel subpanel" id="tab-reclaim">
@@ -2208,7 +2218,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
         var isKa = String(action || "") === "getKasAreaData";
         var isUpload = /^(upload(SuratAcp|AuditSummary)|importAuditAcpText)/.test(String(action || ""));
         var isRc = /^(getReclaimList|addReclaim|updateReclaim)/.test(String(action || ""));
-        var isRcUp = /^(addReclaimRequest|updateReclaimApprove|getReclaimPhotos)/.test(String(action || ""));
+        var isRcUp = /^(addReclaimRequest|updateReclaimApprove|getReclaimPhotos|addMarketingReport)/.test(String(action || ""));
         var timeoutMs = (isDoc || isUpload || isRcUp) ? 180000 : ((isKa || isRc || String(action || "") === "sendKinerjaWa" || String(action || "") === "docKeperluanList") ? 60000 : 25000);
         var timer = setTimeout(function(){ try{ if(ctrl) ctrl.abort(); }catch(e){} }, timeoutMs);
 
@@ -6391,11 +6401,8 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
     wrap.innerHTML =
       briefHtml +
       '<div class="dash-kpi-grid">'+
-        '<div class="admin-stat-card">'+
-          kcHead('Cabang sudah input', KC.check)+
-          '<div class="admin-stat-value">'+sudah+'<span class="kc-of">/'+total+'</span></div>'+
-          (total>0 ? '<div class="kc-bar-row kc-solo"><div class="kc-bar"><i class="'+(belum>0?'warn':'ok')+'" style="width:'+Math.round(sudah/total*100)+'%"></i></div></div>' : '')+
-          '<div class="admin-stat-trend"><span class="muted">'+(total>0 ? (belum>0 ? (belum+' cabang belum input') : 'Semua cabang sudah input') : 'Belum ada data')+'</span></div>'+
+        '<div class="admin-stat-card dash-card-click" id="dashMarketingCard" title="Klik untuk buka Monitoring Marketing" role="button" tabindex="0">'+
+          (window.__mkDashInner ? window.__mkDashInner() : '')+
         '</div>'+
         '<div class="admin-stat-card">'+
           kcHead('Pencapaian target bulan', KC.target)+
@@ -20590,6 +20597,640 @@ html[data-mode="dark"] #ohTip .oht-t{color:#8DB2FF}
     if(tip){tip.classList.remove("on");tip.style.display="none";} curDay=-1;
   });
   window.addEventListener("scroll",function(){ if(tip){tip.classList.remove("on");tip.style.display="none";} curDay=-1; },true);
+})();
+</script>
+<style id="marketing-20261209">.mk-scope{--mk-surface:#FFFFFF;--mk-tint:#F4F7FB;--mk-line:#E3E9F4;--mk-ink:#0B1530;--mk-mute:#5B667A;--mk-brand:#2563EB;--mk-brand-bg:#E8F0FF;--mk-ok:#15803D;--mk-ok-bg:#DCFCE7;--mk-bad:#DC2626;--mk-bad-bg:#FEE2E2;--mk-idle:#94A3B8;--mk-idle-bg:#EEF2F7;--mk-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 26px -16px rgba(15,23,42,.20)}
+:root[data-mode="dark"] .mk-scope,:root[data-theme="dark"] .mk-scope,html[data-mode="dark"] .mk-scope{--mk-surface:#0F2150;--mk-tint:rgba(255,255,255,.055);--mk-line:rgba(255,255,255,.13);--mk-ink:#EAF0FF;--mk-mute:#9DB1DB;--mk-brand:#8DB2FF;--mk-brand-bg:rgba(141,178,255,.16);--mk-ok:#4ADE80;--mk-ok-bg:rgba(74,222,128,.15);--mk-bad:#FCA5A5;--mk-bad-bg:rgba(248,113,113,.16);--mk-idle:#7F93BD;--mk-idle-bg:rgba(255,255,255,.07);--mk-shadow:0 12px 30px -16px rgba(0,0,0,.6)}
+html .mk-scope.mk-page,html .mk-scope .mk-page{display:flex !important;flex-direction:column;gap:14px;color:var(--mk-ink) !important;font-family:Inter,system-ui,sans-serif}
+html .mk-scope *{box-sizing:border-box}
+html .mk-scope .mk-head{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap}
+html .mk-scope .mk-sub{margin:0;font-size:13.5px;line-height:1.45;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;max-width:640px}
+html .mk-scope .mk-ctl{display:flex;gap:8px;align-items:center}
+html .mk-scope select.mk-sel,html .mk-scope input.mk-inp,html .mk-scope textarea.mk-inp{height:40px;padding:0 12px;border:1px solid var(--mk-line) !important;border-radius:11px;background:var(--mk-surface) !important;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;font:600 13.5px Inter,system-ui,sans-serif;outline:none;width:auto}
+html .mk-scope textarea.mk-inp{height:auto;min-height:70px;padding:10px 12px;font-weight:500;resize:vertical;width:100%}
+html .mk-scope input.mk-inp{width:100%}
+html .mk-scope .mk-inp:focus,html .mk-scope .mk-sel:focus{border-color:var(--mk-brand) !important;box-shadow:0 0 0 3px var(--mk-brand-bg)}
+html .mk-scope a.mk-btn,html .mk-ov a.mk-btn{text-decoration:none}
+html .mk-scope .mk-btn{user-select:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 15px;border-radius:11px;border:1px solid var(--mk-line) !important;background:var(--mk-surface) !important;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;font:700 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .12s,box-shadow .12s}
+html .mk-scope .mk-btn:hover{transform:translateY(-1px);box-shadow:var(--mk-shadow)}
+html .mk-scope .mk-btn svg{width:16px;height:16px}
+html .mk-scope .mk-btn.pri{background:var(--mk-brand) !important;border-color:var(--mk-brand) !important;color:#fff !important;-webkit-text-fill-color:#fff !important}
+:root[data-mode="dark"] .mk-scope .mk-btn.pri{color:#0B1530 !important;-webkit-text-fill-color:#0B1530 !important}
+html .mk-scope .mk-btn.is-off{opacity:.55;cursor:default;transform:none;box-shadow:none}
+html .mk-scope .mk-flash{padding:11px 14px;border-radius:12px;background:var(--mk-ok-bg) !important;color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important;font-weight:700;font-size:13px;display:none}
+html .mk-scope .mk-flash.on{display:block}
+html .mk-scope .mk-flash.err{background:var(--mk-bad-bg) !important;color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
+html .mk-scope .mk-weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+html .mk-scope .mk-wk{display:flex;flex-direction:column;gap:7px;text-align:left;padding:12px 13px;border-radius:14px;border:1.5px solid var(--mk-line) !important;background:var(--mk-surface) !important;color:var(--mk-ink) !important;cursor:pointer;font-family:inherit;box-shadow:var(--mk-shadow);transition:transform .12s,border-color .12s}
+html .mk-scope .mk-wk:hover{transform:translateY(-1px)}
+html .mk-scope .mk-wk.sel{border-color:var(--mk-brand) !important;box-shadow:0 0 0 3px var(--mk-brand-bg),var(--mk-shadow)}
+html .mk-scope .mk-wk-t{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px}
+html .mk-scope .mk-wk b{font-size:14.5px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-wk small{font-size:12px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-weight:600}
+html .mk-scope .mk-bar{height:7px;border-radius:99px;background:var(--mk-idle-bg) !important;overflow:hidden}
+html .mk-scope .mk-bar i{display:block;height:100%;border-radius:99px;background:var(--mk-brand) !important}
+html .mk-scope .mk-bar.ok i{background:var(--mk-ok) !important}
+html .mk-scope .mk-bar.late i{background:var(--mk-bad) !important}
+html .mk-scope .mk-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;line-height:1.3;white-space:nowrap}
+html .mk-scope .mk-chip.ok{background:var(--mk-ok-bg) !important;color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
+html .mk-scope .mk-chip.run{background:var(--mk-brand-bg) !important;color:var(--mk-brand) !important;-webkit-text-fill-color:var(--mk-brand) !important}
+html .mk-scope .mk-chip.late{background:var(--mk-bad-bg) !important;color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
+html .mk-scope .mk-chip.next{background:var(--mk-idle-bg) !important;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+html .mk-scope .mk-card{border:1px solid var(--mk-line) !important;border-radius:16px;background:var(--mk-surface) !important;box-shadow:var(--mk-shadow);overflow:hidden}
+html .mk-scope .mk-card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--mk-line);background:var(--mk-tint) !important;flex-wrap:wrap}
+html .mk-scope .mk-card-h h3{margin:0;font-size:15.5px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-card-h span.mk-rng{font-size:12.5px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-weight:600;margin-left:8px}
+html .mk-scope .mk-row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--mk-line)}
+html .mk-scope .mk-row:last-child{border-bottom:0}
+html .mk-scope .mk-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--mk-brand-bg) !important;color:var(--mk-brand) !important}
+html .mk-scope .mk-ic svg{width:20px;height:20px}
+html .mk-scope .mk-row.done .mk-ic{background:var(--mk-ok-bg) !important;color:var(--mk-ok) !important}
+html .mk-scope .mk-row.miss .mk-ic{background:var(--mk-bad-bg) !important;color:var(--mk-bad) !important}
+html .mk-scope .mk-rt{font-size:14.5px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;line-height:1.3}
+html .mk-scope .mk-rd{font-size:12.5px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;margin-top:2px;line-height:1.4}
+html .mk-scope .mk-rep{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--mk-tint) !important;border:1px solid var(--mk-line)}
+html .mk-scope .mk-rep-top{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-weight:600}
+html .mk-scope .mk-rep-date{color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;font-weight:800}
+html .mk-scope .mk-rep-by{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .mk-scope .mk-rep-note{margin-top:6px;font-size:13px;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;line-height:1.45;white-space:pre-wrap;word-break:break-word}
+html .mk-scope .mk-photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+html .mk-scope a.mk-ph{width:96px;height:96px;cursor:zoom-in;border-radius:10px;overflow:hidden;border:1px solid var(--mk-line);display:block;background:var(--mk-idle-bg) !important}
+html .mk-scope a.mk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+html .mk-scope .mk-del{all:unset;cursor:pointer;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:var(--mk-bad) !important}
+html .mk-scope .mk-del:hover{background:var(--mk-bad-bg) !important}
+html .mk-scope .mk-del svg{width:15px;height:15px}
+html .mk-scope .mk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+html .mk-scope .mk-tile{padding:14px 16px;border-radius:16px;border:1px solid var(--mk-line) !important;background:var(--mk-surface) !important;box-shadow:var(--mk-shadow)}
+html .mk-scope .mk-tile small{display:block;font-size:12px;font-weight:700;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;letter-spacing:.02em}
+html .mk-scope .mk-tile b{display:block;margin-top:4px;font-size:26px;font-weight:800;line-height:1.1;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-tile b.ok{color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
+html .mk-scope .mk-tile b.bad{color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
+html .mk-scope .mk-tile em{display:block;margin-top:3px;font-style:normal;font-size:12px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+html .mk-scope .mk-cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px}
+html .mk-scope .mk-cab{padding:14px 16px 16px;border-radius:16px;border:1px solid var(--mk-line) !important;background:var(--mk-surface) !important;box-shadow:var(--mk-shadow)}
+html .mk-scope .mk-cab-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+html .mk-scope .mk-cab-h b{font-size:16px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-cab-h span{font-size:12.5px;font-weight:700;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+html .mk-scope .mk-wkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+html .mk-scope .mk-wc{display:flex;flex-direction:column;align-items:center;gap:7px;padding:10px 4px 9px;border-radius:12px;border:1.5px solid var(--mk-line) !important;background:var(--mk-tint) !important;cursor:pointer;font-family:inherit;color:var(--mk-ink) !important;transition:transform .12s}
+html .mk-scope .mk-wc:hover{transform:translateY(-1px)}
+html .mk-scope .mk-wc.ok{border-color:var(--mk-ok) !important;background:var(--mk-ok-bg) !important}
+html .mk-scope .mk-wc.late{border-color:var(--mk-bad) !important;background:var(--mk-bad-bg) !important}
+html .mk-scope .mk-wc.run{border-color:var(--mk-brand) !important;background:var(--mk-brand-bg) !important}
+html .mk-scope .mk-wc.next{opacity:.7}
+html .mk-scope .mk-wc b{font-size:12.5px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-wc i{font-style:normal;font-size:12px;font-weight:800;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+html .mk-scope .mk-wc.ok i{color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
+html .mk-scope .mk-wc.late i{color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
+html .mk-scope .mk-dots{display:flex;gap:4px}
+html .mk-scope .mk-dot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--mk-idle);background:transparent !important;display:block}
+html .mk-scope .mk-dot.on{background:var(--mk-ok) !important;border-color:var(--mk-ok)}
+html .mk-scope .mk-dot.late{border-color:var(--mk-bad);background:var(--mk-bad-bg) !important}
+html .mk-scope .mk-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;align-items:center}
+html .mk-scope .mk-legend span{display:inline-flex;align-items:center;gap:6px}
+html .mk-scope .mk-empty{padding:26px 16px;text-align:center;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-size:13.5px}
+.mk-ov{position:fixed;inset:0;background:rgba(8,15,35,.58);z-index:99990;display:none;align-items:center;justify-content:center;padding:14px}
+.mk-ov.on{display:flex}
+.mk-ov .mk-modal{background:var(--mk-surface) !important;color:var(--mk-ink) !important;border-radius:20px;max-width:540px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 16px;box-shadow:0 24px 70px rgba(0,0,0,.45);border:1px solid var(--mk-line)}
+.mk-ov .mk-mh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mk-ov .mk-mh h3{margin:0;font-size:17px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+.mk-ov .mk-mh p{margin:3px 0 0;font-size:12.5px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+.mk-ov .mk-x{all:unset;cursor:pointer;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--mk-mute) !important}
+.mk-ov .mk-x:hover{background:var(--mk-tint) !important}
+.mk-ov .mk-fl{display:block;margin:12px 0 6px;font-size:12.5px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+.mk-ov .mk-fl em{font-style:normal;font-weight:600;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+.mk-ov .mk-pv{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.mk-ov .mk-pvi{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--mk-line)}
+.mk-ov .mk-pvi img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-ov .mk-pvi [data-rm]{display:grid;place-items:center;position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(15,23,42,.78);color:#fff;font-size:13px;line-height:1;cursor:pointer}
+.mk-ov .mk-addph{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1.5px dashed var(--mk-brand);color:var(--mk-brand) !important;-webkit-text-fill-color:var(--mk-brand) !important;font-weight:800;font-size:13px;cursor:pointer;background:var(--mk-brand-bg) !important}
+.mk-ov .mk-addph svg{width:18px;height:18px}
+.mk-ov .mk-mf{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.mk-ov .mk-msg{margin-top:10px;font-size:13px;font-weight:700;color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
+.mk-ov .mk-seg{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:var(--mk-tint) !important;border:1px solid var(--mk-line);font-weight:800;font-size:14px;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+.mk-ov .mk-seg svg{width:20px;height:20px;color:var(--mk-brand)}
+@media (max-width:720px){
+ html .mk-scope .mk-dot{width:8px;height:8px}
+ html .mk-scope .mk-dots{gap:3px}
+ html .mk-scope .mk-wk-t{flex-wrap:wrap}
+ html .mk-scope select.mk-sel{min-width:190px}
+ html .mk-scope .mk-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html .mk-scope .mk-cabs{grid-template-columns:1fr}
+ html .mk-scope .mk-row{grid-template-columns:36px minmax(0,1fr);}
+ html .mk-scope .mk-row .mk-act{grid-column:1 / -1}
+ html .mk-scope .mk-ic{width:36px;height:36px}
+}
+
+html .mk-scope .mk-rep{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start}
+html .mk-scope .mk-rep .mk-photos{margin:0;flex:0 0 auto}
+html .mk-scope .mk-rep-main{flex:1 1 150px;min-width:0}
+html .mk-scope .mk-rep-note.mk-none{color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-style:italic}
+html .mk-scope .mk-att-i{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--mk-line);cursor:pointer;flex-wrap:wrap}
+html .mk-scope .mk-att-i:last-child{border-bottom:0}
+html .mk-scope .mk-att-i:hover{background:var(--mk-tint) !important}
+html .mk-scope .mk-att-w{display:flex;flex-direction:column;min-width:130px}
+html .mk-scope .mk-att-w b{font-size:14px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-att-w small{font-size:12px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-weight:600}
+html .mk-scope .mk-att-m{display:flex;gap:6px;flex-wrap:wrap}
+html .mk-scope .mk-mx{display:grid;grid-template-columns:minmax(92px,1.3fr) repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;align-items:stretch}
+html .mk-scope .mk-mxh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 2px;border-radius:11px;border:1.5px solid var(--mk-line) !important;background:var(--mk-tint) !important;cursor:pointer;text-align:center}
+html .mk-scope .mk-mxh b{font-size:12px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-scope .mk-mxh small{font-size:10.5px;font-weight:600;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;white-space:nowrap}
+html .mk-scope .mk-mxh em{font-style:normal;font-size:11.5px;font-weight:800;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+html .mk-scope .mk-mxh.ok{border-color:var(--mk-ok) !important;background:var(--mk-ok-bg) !important}
+html .mk-scope .mk-mxh.ok em{color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
+html .mk-scope .mk-mxh.late{border-color:var(--mk-bad) !important;background:var(--mk-bad-bg) !important}
+html .mk-scope .mk-mxh.late em{color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
+html .mk-scope .mk-mxh.run{border-color:var(--mk-brand) !important;background:var(--mk-brand-bg) !important}
+html .mk-scope .mk-mxh.run em{color:var(--mk-brand) !important;-webkit-text-fill-color:var(--mk-brand) !important}
+html .mk-scope .mk-mxh.next{opacity:.7}
+html .mk-scope .mk-mxl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;min-width:0}
+html .mk-scope .mk-mxl svg{width:16px;height:16px;flex:0 0 16px;color:var(--mk-mute)}
+html .mk-scope .mk-mxl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .mk-scope .mk-mxc{position:relative;display:grid;place-items:center;height:36px;border-radius:10px;cursor:pointer;border:1.5px solid var(--mk-line) !important;background:transparent !important;transition:transform .1s}
+html .mk-scope .mk-mxc:hover{transform:scale(1.05)}
+html .mk-scope .mk-mxc svg{width:17px;height:17px}
+html .mk-scope .mk-mxc u{display:block;width:6px;height:6px;border-radius:50%;background:var(--mk-idle) !important;text-decoration:none}
+html .mk-scope .mk-mxc.yes{background:var(--mk-ok-bg) !important;border-color:var(--mk-ok) !important;color:var(--mk-ok) !important}
+html .mk-scope .mk-mxc.yes sup{position:absolute;top:1px;right:3px;font-size:9.5px;font-weight:800;color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
+html .mk-scope .mk-mxc.no{background:var(--mk-bad-bg) !important;border-color:var(--mk-bad) !important;color:var(--mk-bad) !important}
+html .mk-scope .mk-mxc.wait{border-color:var(--mk-brand) !important;border-style:dashed !important}
+html .mk-scope .mk-mxc.wait u{background:var(--mk-brand) !important}
+html .mk-scope .mk-mxc.off{opacity:.55}
+html .mk-scope .mk-mxc.mini{display:inline-grid;width:22px;height:22px;border-radius:7px;vertical-align:middle;cursor:default}
+html .mk-scope .mk-mxc.mini svg{width:13px;height:13px}
+html .mk-scope .mk-mxc.mini:hover{transform:none}
+html .mk-scope .mk-legend span{white-space:nowrap}
+@media (max-width:720px){
+ html .mk-scope a.mk-ph{width:72px;height:72px}
+ html .mk-scope .mk-row .mk-act .mk-btn{width:100%}
+ html .mk-scope .mk-mx{grid-template-columns:minmax(80px,1.2fr) repeat(4,minmax(0,1fr));gap:5px}
+ html .mk-scope .mk-mxl span{font-size:11px}
+ html .mk-scope .mk-mxl svg{display:none}
+ html .mk-scope .mk-mxh small{display:none}
+}
+</style>
+<script id="marketing-ui">
+(function(){
+  if(window.__mkInit) return; window.__mkInit = 1;
+  var KEG = [
+    {k:"brosur",  t:"Sebar brosur",                 s:"Brosur",   d:"Bagikan brosur ke calon nasabah di sekitar cabang.",
+     ic:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'},
+    {k:"smm",     t:"SMM (media sosial)",           s:"SMM",      d:"Posting promo atau konten di media sosial cabang.",
+     ic:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>'},
+    {k:"lunas",   t:"Follow Up nasabah lunas",  s:"FU Lunas",   d:"Follow Up nasabah yang sudah melunasi pinjaman.",
+     ic:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>'},
+    {k:"lama",    t:"Follow Up nasabah lama",   s:"FU Lama", d:"Follow Up nasabah lama yang sudah lama tidak bertransaksi.",
+     ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a5.5 5.5 0 0 1 3.5 5.1v.7"/>'},
+    {k:"rejected",t:"Follow Up nasabah rejected",s:"FU Rejected", d:"Follow Up nasabah yang pengajuannya ditolak (rejected).",
+     ic:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'}
+  ];
+  var BLN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  var BLNS = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  var TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>';
+  var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+  var REFRESH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4"/><path d="M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg>';
+
+  var _ihd = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  function setH(el, h){ _ihd.set.call(el, String(h).replace(/class="(mk-[^"]*)"/g, 'class="$1 kdx"')); }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  function sess_(){ try{ return (typeof session !== "undefined" && session) ? session : {}; }catch(e){ return {}; } }
+  function todayLocal(){ var d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+  function daysIn(b){ return new Date(+b.slice(0,4), +b.slice(5,7), 0).getDate(); }
+  function pk(b, n){ var s = (n-1)*7 + 1, e = n === 4 ? daysIn(b) : n*7; return { s:s, e:e, sd:b+"-"+p2(s), ed:b+"-"+p2(e) }; }
+  function pkLabel(b, n){ var r = pk(b, n); return r.s + "–" + r.e + " " + BLNS[+b.slice(5,7)-1]; }
+  function monthLabel(b){ return BLN[+b.slice(5,7)-1] + " " + b.slice(0,4); }
+  function fmtDate(d){ d = String(d || ""); return d.length >= 10 ? (+d.slice(8,10) + " " + BLNS[+d.slice(5,7)-1] + " " + d.slice(0,4)) : d; }
+  function monthOptions(){
+    var d = new Date(), out = [];
+    for(var i = 0; i < 4; i++){ var y = d.getFullYear(), m = d.getMonth() + 1 - i; while(m < 1){ m += 12; y--; } out.push(y + "-" + p2(m)); }
+    return out;
+  }
+  function pekanOfToday(b, today){
+    if(today.slice(0,7) !== b) return today.slice(0,7) > b ? 5 : 0;   // 5 = bulan sudah lewat, 0 = belum mulai
+    var d = +today.slice(8,10); return d <= 7 ? 1 : (d <= 14 ? 2 : (d <= 21 ? 3 : 4));
+  }
+  function weekState(b, n, done, today){
+    var r = pk(b, n);
+    if(done >= KEG.length) return "ok";
+    if(today < r.sd) return "next";
+    if(today <= r.ed) return "run";
+    return "late";
+  }
+  var STATE_TXT = { ok:"Lengkap", run:"Berjalan", late:"Terlewat", next:"Belum mulai" };
+  function chip(st){ return '<span class="mk-chip ' + st + '">' + STATE_TXT[st] + '</span>'; }
+  function index(items){
+    var o = {};
+    (items || []).forEach(function(it){
+      var c = o[it.cabang] = o[it.cabang] || {};
+      var w = c[it.pekan] = c[it.pekan] || {};
+      (w[it.kegiatan] = w[it.kegiatan] || []).push(it);
+    });
+    return o;
+  }
+  function wkOf(ix, cab, n){ return ((ix[cab] || {})[n]) || {}; }
+  function doneCount(ix, cab, n){ var w = wkOf(ix, cab, n), c = 0; KEG.forEach(function(k){ if(w[k.k] && w[k.k].length) c++; }); return c; }
+  function thumb(id){ return "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w400"; }
+  function full(id){ return "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view"; }
+  function photosHtml(arr){
+    if(!arr || !arr.length) return "";
+    return '<div class="mk-photos">' + arr.map(function(id, i){
+      return '<a class="mk-ph" data-pid="' + esc(id) + '" href="' + full(id) + '" target="_blank" rel="noopener" title="Buka foto ' + (i+1) + '"><img loading="lazy" referrerpolicy="no-referrer" alt="Foto bukti ' + (i+1) + '" src="' + thumb(id) + '"></a>';
+    }).join("") + '</div>';
+  }
+  function repHtml(it, canDel){
+    return '<div class="mk-rep">' + photosHtml(it.foto) + '<div class="mk-rep-main"><div class="mk-rep-top"><span class="mk-rep-date">' + esc(fmtDate(it.tanggal)) + '</span><span class="mk-rep-by">' + esc(it.oleh || "") + '</span>' +
+      (canDel ? '<div role="button" tabindex="0" class="mk-del" data-id="' + esc(it.id) + '" title="Hapus laporan" aria-label="Hapus laporan">' + TRASH + '</div>' : '') + '</div>' +
+      (it.catatan ? '<div class="mk-rep-note">' + esc(it.catatan) + '</div>' : '<div class="mk-rep-note mk-none">Tanpa catatan</div>') + '</div></div>';
+  }
+  var XICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+  function daysLeft(b, n, today){
+    var e = pk(b, n).ed; return Math.round((Date.UTC(+e.slice(0,4), +e.slice(5,7)-1, +e.slice(8,10)) - Date.UTC(+today.slice(0,4), +today.slice(5,7)-1, +today.slice(8,10))) / 864e5);
+  }
+  function missingNames(w){ return KEG.filter(function(k){ return !(w[k.k] && w[k.k].length); }).map(function(k){ return k.s; }); }
+  function ovEnsure(id){
+    var ov = $(id);
+    if(ov) return ov;
+    ov = document.createElement("div"); ov.id = id; ov.className = "mk-ov mk-scope kdx";
+    ov.addEventListener("click", function(e){ if(e.target === ov) ov.classList.remove("on"); });
+    document.body.appendChild(ov);
+    return ov;
+  }
+  function call_(name, args, ok, bad){
+    try{
+      var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || function(){});
+      r[name].apply(r, args);
+    }catch(e){ (bad || function(){})(e); }
+  }
+
+  /* ===================== KEPALA UNIT ===================== */
+  var K = { bulan:"", pekan:0, items:[], today:"", busy:false, loaded:false, inited:false };
+  function kCab(){ return sess_().cabang || ""; }
+  function kPin(){ var s = sess_(); return s.cabangPin || s.sessionToken || ""; }
+  function kRoot(){ return $("mkKanitRoot"); }
+  function kShell(){
+    var root = kRoot(); if(!root || K.inited) return;
+    K.inited = true;
+    var opts = monthOptions().map(function(b){ return '<option value="' + b + '">' + monthLabel(b) + '</option>'; }).join("");
+    setH(root, '<div class="mk-head"><p class="mk-sub">Tiap pekan, 5 kegiatan marketing masing-masing dilakukan <b>1 kali</b>. Isi laporan dan unggah foto buktinya di sini.</p>' +
+      '<div class="mk-ctl"><select class="mk-sel" id="mkKBulan" aria-label="Bulan">' + opts + '</select><div role="button" tabindex="0" class="mk-btn" id="mkKRefresh" title="Muat ulang">' + REFRESH + '</div></div></div>' +
+      '<div class="mk-flash" id="mkKFlash"></div>' +
+      '<div class="mk-tiles" id="mkKTiles"></div>' +
+      '<div class="mk-weeks" id="mkKWeeks"></div>' +
+      '<div class="mk-card" id="mkKList"></div>');
+    $("mkKBulan").addEventListener("change", function(){ K.bulan = this.value; K.pekan = 0; kLoad(true); });
+    $("mkKRefresh").addEventListener("click", function(){ kLoad(true); });
+    root.addEventListener("click", function(e){
+      var w = e.target.closest && e.target.closest(".mk-wk"); if(w){ K.pekan = +w.getAttribute("data-n"); kRender(); return; }
+      var a = e.target.closest && e.target.closest("[data-lapor]"); if(a){ kOpenForm(a.getAttribute("data-lapor")); return; }
+      var d = e.target.closest && e.target.closest(".mk-del"); if(d){ kDelete(d.getAttribute("data-id")); return; }
+    });
+    K.bulan = todayLocal().slice(0,7); $("mkKBulan").value = K.bulan;
+  }
+  function kFlash(msg, err){
+    var f = $("mkKFlash"); if(!f) return;
+    f.textContent = msg; f.className = "mk-flash kdx on" + (err ? " err" : "");
+    clearTimeout(kFlash._t); kFlash._t = setTimeout(function(){ f.className = "mk-flash kdx"; }, 6000);
+  }
+  function kLoad(force){
+    kShell();
+    if(K.busy) return;
+    if(K.loaded && !force) { kRender(); return; }
+    K.busy = true;
+    if(!K.items.length) setH($("mkKList"), '<div class="mk-empty">Memuat laporan marketing...</div>');
+    call_("getMarketingKanit", [kCab(), kPin(), K.bulan], function(r){
+      K.busy = false;
+      if(!r || r.status !== "OK"){ setH($("mkKList"), '<div class="mk-empty">' + esc((r && r.reason) || "Gagal memuat data marketing.") + '</div>'); return; }
+      K.items = r.items || []; K.today = r.today || todayLocal(); K.loaded = true;
+      if(!K.pekan){ var t = pekanOfToday(K.bulan, K.today); K.pekan = (t >= 1 && t <= 4) ? t : (t === 5 ? 4 : 1); }
+      kRender();
+    }, function(err){
+      K.busy = false;
+      setH($("mkKList"), '<div class="mk-empty">Kesalahan koneksi: ' + esc((err && err.message) || err) + ' <div role="button" tabindex="0" class="mk-btn" onclick="window.__mkKanitReload()">Coba lagi</div></div>');
+    });
+  }
+  window.__mkKanitReload = function(){ kLoad(true); };
+  function kRender(){
+    kShell();
+    var today = K.today || todayLocal(), ix = index(K.items), cab = kCab();
+    var wk = "";
+    for(var n = 1; n <= 4; n++){
+      var dn = doneCount(ix, cab, n), st = weekState(K.bulan, n, dn, today);
+      wk += '<div role="button" tabindex="0" class="mk-wk' + (K.pekan === n ? ' sel' : '') + '" data-n="' + n + '"><div class="mk-wk-t"><b>Pekan ' + n + '</b>' + chip(st) + '</div>' +
+        '<small>' + pkLabel(K.bulan, n) + '</small><div class="mk-bar ' + (st === "ok" ? "ok" : (st === "late" ? "late" : "")) + '"><i style="width:' + Math.round(dn / KEG.length * 100) + '%"></i></div>' +
+        '<small>' + dn + ' dari ' + KEG.length + ' kegiatan</small></div>';
+    }
+    setH($("mkKWeeks"), wk);
+    var cur = pekanOfToday(K.bulan, today), pek = (cur >= 1 && cur <= 4) ? cur : (K.pekan || 1), pw = wkOf(ix, cab, pek), pd = doneCount(ix, cab, pek), mon = 0;
+    for(var q = 1; q <= 4; q++) mon += doneCount(ix, cab, q);
+    var miss = missingNames(pw), sisa = (cur >= 1 && cur <= 4) ? daysLeft(K.bulan, cur, today) : -1;
+    setH($("mkKTiles"),
+      '<div class="mk-tile"><small>PEKAN BERJALAN</small><b>' + ((cur >= 1 && cur <= 4) ? ('Pekan ' + cur) : (cur === 5 ? 'Sudah lewat' : 'Belum mulai')) + '</b><em>' + ((cur >= 1 && cur <= 4) ? (pkLabel(K.bulan, cur) + ' · ' + (sisa <= 0 ? 'berakhir hari ini' : 'sisa ' + sisa + ' hari')) : monthLabel(K.bulan)) + '</em></div>' +
+      '<div class="mk-tile"><small>' + ((cur >= 1 && cur <= 4) ? 'PEKAN INI' : ('PEKAN ' + pek)) + '</small><b class="' + (pd >= KEG.length ? "ok" : "") + '">' + pd + ' / ' + KEG.length + '</b><em>' + (miss.length ? ('Belum: ' + esc(miss.join(", "))) : 'Semua kegiatan terlaksana') + '</em></div>' +
+      '<div class="mk-tile"><small>BULAN INI</small><b>' + mon + ' / ' + (4 * KEG.length) + '</b><div class="mk-bar ' + (mon >= 4 * KEG.length ? "ok" : "") + '" style="margin-top:8px"><i style="width:' + Math.round(mon / (4 * KEG.length) * 100) + '%"></i></div></div>');
+    var n2 = K.pekan || 1, w = wkOf(ix, cab, n2), dn2 = doneCount(ix, cab, n2), st2 = weekState(K.bulan, n2, dn2, today);
+    var rows = KEG.map(function(k){
+      var list = w[k.k] || [], done = list.length > 0;
+      var cls = done ? "done" : (st2 === "late" ? "miss" : "");
+      var act = "";
+      if(st2 !== "next") act = '<div role="button" tabindex="0" class="mk-btn' + (done ? "" : " pri") + '" data-lapor="' + k.k + '">' + (done ? PLUS + 'Tambah lagi' : PLUS + 'Isi laporan') + '</div>';
+      return '<div class="mk-row ' + cls + '"><div class="mk-ic">' + (done ? CHECK : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + k.ic + '</svg>') + '</div>' +
+        '<div><div class="mk-rt">' + esc(k.t) + ' <span class="mk-chip ' + (done ? "ok" : (st2 === "late" ? "late" : "next")) + '" style="margin-left:6px">' + (done ? ("Terlaksana" + (list.length > 1 ? " · " + list.length + "x" : "")) : (st2 === "late" ? "Belum dilaporkan" : (st2 === "next" ? "Belum mulai" : "Belum"))) + '</span></div>' +
+        '<div class="mk-rd">Target 1 kali per pekan · ' + esc(k.d) + '</div>' + list.map(function(it){ return repHtml(it, true); }).join("") + '</div>' +
+        '<div class="mk-act">' + act + '</div></div>';
+    }).join("");
+    setH($("mkKList"), '<div class="mk-card-h"><div><h3 style="display:inline">Pekan ' + n2 + '</h3><span class="mk-rng">' + pkLabel(K.bulan, n2) + '</span></div>' + chip(st2) + '</div>' + rows);
+  }
+  /* --- form laporan --- */
+  var F = { kegiatan:"", fotos:[], busy:false };
+  function kOpenForm(kode){
+    var k = KEG.filter(function(x){ return x.k === kode; })[0]; if(!k) return;
+    var n = K.pekan || 1, r = pk(K.bulan, n), today = K.today || todayLocal();
+    var maxD = today < r.ed ? today : r.ed; if(maxD < r.sd) maxD = r.sd;
+    var def = maxD;
+    F.kegiatan = kode; F.fotos = []; F.busy = false;
+    var ov = ovEnsure("mkFormOv");
+    setH(ov, '<div class="mk-modal" role="dialog" aria-modal="true" aria-label="Laporan marketing"><div class="mk-mh"><div><h3>Laporan kegiatan</h3><p>' + esc(kCab()) + ' · Pekan ' + n + ' (' + pkLabel(K.bulan, n) + ')</p></div><div role="button" tabindex="0" class="mk-x" id="mkFClose" aria-label="Tutup">✕</div></div>' +
+      '<div class="mk-seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + k.ic + '</svg>' + esc(k.t) + '</div>' +
+      '<label class="mk-fl" for="mkFDate">Tanggal kegiatan</label><input class="mk-inp" id="mkFDate" type="date" min="' + r.sd + '" max="' + maxD + '" value="' + def + '">' +
+      '<label class="mk-fl" for="mkFNote">Catatan <em>(boleh dikosongkan)</em></label><textarea class="mk-inp" id="mkFNote" maxlength="500" placeholder="Contoh: sebar 50 brosur di pasar dan sekolah sekitar cabang"></textarea>' +
+      '<label class="mk-fl">Foto bukti <em>(wajib, 1 foto)</em></label>' +
+      '<label class="mk-addph" id="mkFAddLbl">' + CAM + 'Ambil / pilih foto<input id="mkFFile" type="file" accept="image/*" hidden></label>' +
+      '<div class="mk-pv" id="mkFPv"></div><div class="mk-msg" id="mkFMsg"></div>' +
+      '<div class="mk-mf"><div role="button" tabindex="0" class="mk-btn" id="mkFCancel">Batal</div><div role="button" tabindex="0" class="mk-btn pri" id="mkFSend">Kirim laporan</div></div></div>');
+    ov.classList.add("on");
+    $("mkFClose").onclick = $("mkFCancel").onclick = function(){ ov.classList.remove("on"); };
+    $("mkFFile").onchange = function(){ fAddFiles(this.files); this.value = ""; };
+    $("mkFSend").onclick = fSend;
+  }
+  function compress(file, cb){
+    var rd = new FileReader();
+    rd.onerror = function(){ cb(null); };
+    rd.onload = function(){
+      var img = new Image();
+      img.onerror = function(){ cb(null); };
+      img.onload = function(){
+        var sc = Math.min(1, 1280 / Math.max(img.width, img.height));
+        var c = document.createElement("canvas"); c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        cb(c.toDataURL("image/jpeg", 0.72));
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+  function fAddFiles(files){
+    var arr = Array.prototype.slice.call(files || []);
+    var room = 1 - F.fotos.length;
+    if(arr.length > room){ fMsg("Cukup 1 foto sebagai bukti."); arr = arr.slice(0, Math.max(0, room)); }
+    arr.forEach(function(f){
+      if(!/^image\//.test(f.type)){ fMsg("File harus berupa gambar."); return; }
+      compress(f, function(u){ if(!u){ fMsg("Foto tidak bisa dibaca."); return; } F.fotos.push({ name:f.name || "foto.jpg", dataUrl:u }); fPreview(); });
+    });
+  }
+  function fMsg(m){ var e = $("mkFMsg"); if(e) e.textContent = m || ""; }
+  function fPreview(){
+    var pv = $("mkFPv"); if(!pv) return;
+    setH(pv, F.fotos.map(function(f, i){ return '<div class="mk-pvi"><img alt="Foto ' + (i+1) + '" src="' + f.dataUrl + '"><div role="button" tabindex="0" data-rm="' + i + '" aria-label="Hapus foto">×</div></div>'; }).join(""));
+    pv.querySelectorAll("[data-rm]").forEach(function(b){ b.onclick = function(){ F.fotos.splice(+b.getAttribute("data-rm"), 1); fPreview(); }; });
+    var lbl = $("mkFAddLbl"); if(lbl) lbl.style.display = F.fotos.length >= 1 ? "none" : "inline-flex";
+  }
+  function fSend(){
+    if(F.busy) return;
+    var date = ($("mkFDate") || {}).value || "";
+    if(!date){ fMsg("Tanggal kegiatan wajib diisi."); return; }
+    if(!F.fotos.length){ fMsg("Foto bukti wajib diunggah (minimal 1)."); return; }
+    F.busy = true; fMsg("");
+    var btn = $("mkFSend"); btn.classList.add("is-off"); btn.textContent = "Mengirim...";
+    var payload = {
+      cabang: kCab(), tanggal: date, kegiatan: F.kegiatan, catatan: ($("mkFNote") || {}).value || "",
+      pin: kPin(),
+      fotos: F.fotos.map(function(f, i){ return { name:"bukti" + (i+1) + ".jpg", mime:"image/jpeg", base64:f.dataUrl }; })
+    };
+    call_("addMarketingReport", [payload], function(r){
+      F.busy = false; btn.classList.remove("is-off"); btn.textContent = "Kirim laporan";
+      if(!r || r.status !== "OK"){ fMsg((r && r.reason) || "Gagal mengirim laporan."); return; }
+      $("mkFormOv").classList.remove("on");
+      K.pekan = r.pekan || K.pekan;
+      kFlash("Laporan terkirim. Terima kasih!");
+      kLoad(true);
+    }, function(err){
+      F.busy = false; btn.classList.remove("is-off"); btn.textContent = "Kirim laporan";
+      fMsg("Kesalahan koneksi: " + ((err && err.message) || err) + ". Coba lagi.");
+    });
+  }
+  function kDelete(id){
+    if(!id) return;
+    if(!window.confirm("Hapus laporan ini? Foto buktinya juga ikut terhapus.")) return;
+    call_("cancelMarketingReport", [{ id:id, cabang:kCab(), pin:kPin() }], function(r){
+      if(!r || r.status !== "OK"){ kFlash((r && r.reason) || "Gagal menghapus laporan.", true); return; }
+      kFlash("Laporan dihapus."); kLoad(true);
+    }, function(err){ kFlash("Kesalahan koneksi: " + ((err && err.message) || err), true); });
+  }
+
+  /* ===================== KEPALA CABANG ===================== */
+  var A = { bulan:"", items:[], cabs:[], today:"", busy:false, loaded:false, inited:false };
+  function aPin(){ var s = sess_(); return s.adminPin || s.sessionToken || ""; }
+  function aRoot(){ return $("mkAdminRoot"); }
+  function aShell(){
+    var root = aRoot(); if(!root || A.inited) return;
+    A.inited = true;
+    var opts = monthOptions().map(function(b){ return '<option value="' + b + '">' + monthLabel(b) + '</option>'; }).join("");
+    setH(root, '<div class="mk-head"><p class="mk-sub">Pantau apakah 5 kegiatan marketing terlaksana setiap pekan di tiap cabang. Klik sebuah pekan untuk melihat laporan dan foto buktinya.</p>' +
+      '<div class="mk-ctl"><select class="mk-sel" id="mkABulan" aria-label="Bulan">' + opts + '</select><div role="button" tabindex="0" class="mk-btn" id="mkARefresh" title="Muat ulang">' + REFRESH + '</div></div></div>' +
+      '<div class="mk-tiles" id="mkATiles"></div>' +
+      '<div class="mk-card" id="mkAAttn"></div>' +
+      '<div class="mk-legend" id="mkALegend"></div>' +
+      '<div class="mk-cabs" id="mkACabs"></div>');
+    $("mkABulan").addEventListener("change", function(){ A.bulan = this.value; aLoad(true); });
+    $("mkARefresh").addEventListener("click", function(){ aLoad(true); });
+    root.addEventListener("click", function(e){
+      var c = e.target.closest && e.target.closest("[data-cab][data-n]"); if(c) aDetail(c.getAttribute("data-cab"), +c.getAttribute("data-n"));
+    });
+    A.bulan = todayLocal().slice(0,7); $("mkABulan").value = A.bulan;
+  }
+  function aLoad(force){
+    aShell();
+    if(A.busy) return;
+    if(A.loaded && !force){ aRender(); return; }
+    A.busy = true;
+    if(!A.items.length) setH($("mkACabs"), '<div class="mk-empty" style="grid-column:1/-1">Memuat data marketing...</div>');
+    call_("getMarketingAdmin", [aPin(), A.bulan], function(r){
+      A.busy = false;
+      if(!r || r.status !== "OK"){ setH($("mkACabs"), '<div class="mk-empty" style="grid-column:1/-1">' + esc((r && r.reason) || "Gagal memuat data marketing.") + '</div>'); return; }
+      A.items = r.items || []; A.cabs = r.cabangList || []; A.today = r.today || todayLocal(); A.loaded = true;
+      aRender();
+    }, function(err){
+      A.busy = false;
+      setH($("mkACabs"), '<div class="mk-empty" style="grid-column:1/-1">Kesalahan koneksi: ' + esc((err && err.message) || err) + ' <div role="button" tabindex="0" class="mk-btn" onclick="window.__mkAdminReload()">Coba lagi</div></div>');
+    });
+  }
+  window.__mkAdminReload = function(){ aLoad(true); };
+  function aRender(){
+    aShell();
+    var today = A.today || todayLocal(), ix = index(A.items), cabs = A.cabs, b = A.bulan;
+    var cur = pekanOfToday(b, today);                    // 0 belum mulai, 1-4 berjalan, 5 bulan lewat
+    var started = 0, doneStarted = 0, late = 0, curDone = 0, curFull = 0;
+    cabs.forEach(function(c){
+      for(var n = 1; n <= 4; n++){
+        var dn = doneCount(ix, c, n), st = weekState(b, n, dn, today);
+        if(st !== "next"){ started += KEG.length; doneStarted += dn; }
+        if(st === "late") late += KEG.length - dn;
+        if(n === cur){ curDone += dn; if(dn >= KEG.length) curFull++; }
+      }
+    });
+    var pct = started ? Math.round(doneStarted / started * 100) : 0;
+    var curTxt = (cur >= 1 && cur <= 4) ? ('Pekan ' + cur) : (cur === 5 ? 'Bulan sudah lewat' : 'Belum mulai');
+    var tiles =
+      '<div class="mk-tile"><small>KELENGKAPAN BULAN INI</small><b class="' + (pct >= 100 ? "ok" : "") + '">' + pct + '%</b><em>' + doneStarted + ' dari ' + started + ' kegiatan yang sudah jatuh tempo</em></div>' +
+      '<div class="mk-tile"><small>PEKAN BERJALAN</small><b>' + curTxt + '</b><em>' + ((cur >= 1 && cur <= 4) ? (curDone + ' dari ' + (cabs.length * KEG.length) + ' kegiatan terlaksana') : '&nbsp;') + '</em></div>' +
+      '<div class="mk-tile"><small>CABANG LENGKAP PEKAN INI</small><b class="' + ((cur >= 1 && cur <= 4 && curFull === cabs.length && cabs.length) ? "ok" : "") + '">' + ((cur >= 1 && cur <= 4) ? (curFull + ' / ' + cabs.length) : '-') + '</b><em>5 dari 5 kegiatan selesai</em></div>' +
+      '<div class="mk-tile"><small>KEGIATAN TERLEWAT</small><b class="' + (late ? "bad" : "ok") + '">' + late + '</b><em>' + (late ? 'dari pekan yang sudah lewat' : 'tidak ada yang terlewat') + '</em></div>';
+    setH($("mkATiles"), tiles);
+    var att = [];
+    cabs.forEach(function(c){
+      for(var n = 1; n <= 4; n++){
+        var w0 = wkOf(ix, c, n), dn0 = doneCount(ix, c, n);
+        if(weekState(b, n, dn0, today) === "late") att.push({ c:c, n:n, miss:missingNames(w0) });
+      }
+    });
+    setH($("mkAAttn"), '<div class="mk-card-h"><div><h3 style="display:inline">Perlu perhatian</h3><span class="mk-rng">' + (att.length ? (late + ' kegiatan terlewat di pekan yang sudah lewat') : 'semua aman') + '</span></div>' +
+      (att.length ? '<span class="mk-chip late">' + att.length + ' pekan</span>' : '<span class="mk-chip ok">Aman</span>') + '</div>' +
+      (att.length ? att.map(function(a){
+        return '<div role="button" tabindex="0" class="mk-att-i" data-cab="' + esc(a.c) + '" data-n="' + a.n + '"><div class="mk-att-w"><b>' + esc(a.c) + '</b><small>Pekan ' + a.n + ' · ' + pkLabel(b, a.n) + '</small></div>' +
+          '<div class="mk-att-m">' + a.miss.map(function(m){ return '<span class="mk-chip late">' + esc(m) + '</span>'; }).join("") + '</div></div>';
+      }).join("") : '<div class="mk-empty" style="padding:16px">Tidak ada kegiatan yang terlewat di pekan yang sudah lewat.</div>'));
+    setH($("mkALegend"), '<span><i class="mk-mxc yes mini">' + CHECK + '</i> terlaksana</span><span><i class="mk-mxc no mini">' + XICO + '</i> terlewat</span><span><i class="mk-mxc wait mini"><u></u></i> belum (pekan berjalan)</span><span><i class="mk-mxc off mini"><u></u></i> belum mulai</span>');
+    if(!cabs.length){ setH($("mkACabs"), '<div class="mk-empty" style="grid-column:1/-1">Belum ada data cabang.</div>'); return; }
+    setH($("mkACabs"), cabs.map(function(c){
+      var totalDone = 0, head = '<div class="mk-mxh0"></div>', body = "";
+      var states = [], counts = {};
+      for(var n = 1; n <= 4; n++){
+        var dn = doneCount(ix, c, n), st = weekState(b, n, dn, today);
+        totalDone += dn; states[n] = st;
+        head += '<div role="button" tabindex="0" class="mk-mxh ' + st + '" data-cab="' + esc(c) + '" data-n="' + n + '" title="' + STATE_TXT[st] + ' · ' + pkLabel(b, n) + '"><b>Pekan ' + n + '</b><small>' + pkLabel(b, n) + '</small><em>' + dn + '/' + KEG.length + '</em></div>';
+      }
+      KEG.forEach(function(k){
+        body += '<div class="mk-mxl" title="' + esc(k.t) + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + k.ic + '</svg><span>' + esc(k.s) + '</span></div>';
+        for(var n2 = 1; n2 <= 4; n2++){
+          var lst = (wkOf(ix, c, n2)[k.k]) || [], st2 = states[n2], cls, inner;
+          if(lst.length){ cls = "yes"; inner = CHECK + (lst.length > 1 ? '<sup>' + lst.length + 'x</sup>' : ''); }
+          else if(st2 === "late"){ cls = "no"; inner = XICO; }
+          else if(st2 === "next"){ cls = "off"; inner = '<u></u>'; }
+          else { cls = "wait"; inner = '<u></u>'; }
+          body += '<div role="button" tabindex="0" class="mk-mxc ' + cls + '" data-cab="' + esc(c) + '" data-n="' + n2 + '" title="' + esc(k.t) + ' · Pekan ' + n2 + (lst.length ? ' · ' + lst.length + ' laporan' : '') + '">' + inner + '</div>';
+        }
+      });
+      var allPct = Math.round(totalDone / (4 * KEG.length) * 100);
+      return '<div class="mk-cab"><div class="mk-cab-h"><b>' + esc(c) + '</b><span>' + totalDone + ' dari ' + (4 * KEG.length) + ' kegiatan</span></div>' +
+        '<div class="mk-bar ' + (allPct >= 100 ? "ok" : "") + '"><i style="width:' + allPct + '%"></i></div><div class="mk-mx">' + head + body + '</div></div>';
+    }).join(""));
+  }
+  function aDetail(cab, n){
+    var today = A.today || todayLocal(), ix = index(A.items), w = wkOf(ix, cab, n), b = A.bulan;
+    var dn = doneCount(ix, cab, n), st = weekState(b, n, dn, today);
+    var ov = ovEnsure("mkDetailOv");
+    var rows = KEG.map(function(k){
+      var list = w[k.k] || [], done = list.length > 0;
+      return '<div class="mk-row ' + (done ? "done" : (st === "late" ? "miss" : "")) + '" style="padding:12px 0"><div class="mk-ic">' + (done ? CHECK : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + k.ic + '</svg>') + '</div>' +
+        '<div><div class="mk-rt">' + esc(k.t) + ' <span class="mk-chip ' + (done ? "ok" : (st === "late" ? "late" : "next")) + '" style="margin-left:6px">' + (done ? ("Terlaksana" + (list.length > 1 ? " · " + list.length + "x" : "")) : (st === "late" ? "Terlewat" : "Belum")) + '</span></div>' +
+        list.map(function(it){ return repHtml(it, false); }).join("") + '</div></div>';
+    }).join("");
+    setH(ov, '<div class="mk-modal" role="dialog" aria-modal="true"><div class="mk-mh"><div><h3>' + esc(cab) + ' · Pekan ' + n + '</h3><p>' + pkLabel(b, n) + ' · ' + dn + ' dari ' + KEG.length + ' kegiatan terlaksana</p></div><div role="button" tabindex="0" class="mk-x" id="mkDClose" aria-label="Tutup">✕</div></div>' + rows + '</div>');
+    ov.classList.add("on");
+    $("mkDClose").onclick = function(){ ov.classList.remove("on"); };
+  }
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("a.mk-ph"); if(!a) return;
+    e.preventDefault();
+    var id = a.getAttribute("data-pid"), ov = ovEnsure("mkPhotoOv");
+    setH(ov, '<div class="mk-modal" style="max-width:760px;text-align:center"><div class="mk-mh"><div><h3>Foto bukti</h3></div><div role="button" tabindex="0" class="mk-x" id="mkPClose" aria-label="Tutup">✕</div></div>' +
+      '<img alt="Foto bukti" referrerpolicy="no-referrer" style="max-width:100%;max-height:70vh;border-radius:12px;display:block;margin:0 auto" src="https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1400">' +
+      '<div class="mk-mf" style="justify-content:center"><a class="mk-btn" href="' + full(id) + '" target="_blank" rel="noopener">Buka di Google Drive</a></div></div>');
+    ov.classList.add("on");
+    $("mkPClose").onclick = function(){ ov.classList.remove("on"); };
+  });
+  /* ===================== KARTU DI DASHBOARD KC ===================== */
+  var D = { data:null, ts:0, busy:false, err:"" };
+  var MEGA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg>';
+  function dHead(){ return '<div class="kc-head"><div class="admin-stat-label">Monitoring Marketing</div><span class="kc-ico" aria-hidden="true">' + MEGA + '</span></div>'; }
+  function dCompute(){
+    var d = D.data, today = d.today || todayLocal(), b = d.bulan || today.slice(0,7), ix = index(d.items), cabs = d.cabangList || [];
+    var cur = pekanOfToday(b, today), curDone = 0, full = 0, late = 0, notFull = [];
+    cabs.forEach(function(c){
+      for(var n = 1; n <= 4; n++){
+        var dn = doneCount(ix, c, n), st = weekState(b, n, dn, today);
+        if(st === "late") late += KEG.length - dn;
+        if(n === cur){ curDone += dn; if(dn >= KEG.length) full++; else notFull.push(c); }
+      }
+    });
+    return { cur:cur, curDone:curDone, total:cabs.length * KEG.length, full:full, cabsN:cabs.length, late:late, notFull:notFull };
+  }
+  function dBuild(){
+    if(!D.data){
+      return dHead() + '<div class="admin-stat-value">' + (D.err ? '\u2013' : '\u2026') + '</div>' +
+        '<div class="admin-stat-trend"><span class="muted">' + (D.err ? 'Gagal memuat · klik untuk buka' : 'Memuat data marketing...') + '</span></div>';
+    }
+    var s = dCompute(), pct = s.total ? Math.round(s.curDone / s.total * 100) : 0;
+    var pill = s.late ? '<span class="kc-pill kc-push bad">' + s.late + ' terlewat</span>' : '';
+    var sub = (s.cur >= 1 && s.cur <= 4)
+      ? ('Pekan ' + s.cur + ' · ' + (s.full >= s.cabsN && s.cabsN ? 'semua lengkap' : ((s.cabsN - s.full) + ' cabang belum')))
+      : 'Klik untuk detail';
+    return dHead() + '<div class="admin-stat-value">' + s.curDone + '<span class="kc-of">/' + s.total + '</span>' + pill + '</div>' +
+      '<div class="kc-bar-row kc-solo"><div class="kc-bar"><i class="' + (s.late ? 'bad' : (s.full >= s.cabsN && s.cabsN ? 'ok' : '')) + '" style="width:' + pct + '%"></i></div></div>' +
+      '<div class="admin-stat-trend"><span class="muted">' + esc(sub) + '</span></div>';
+  }
+  function dPaint(){
+    var c = $("dashMarketingCard"); if(c) _ihd.set.call(c, dBuild());
+    if(!D.data) return;
+    var s = dCompute(), box = document.querySelector(".dash-attn");
+    if(!box) return;
+    var old = box.querySelector(".mk-attn"); if(old) old.remove();
+    if(s.late > 0){
+      var h = box.querySelector(".dash-attn-h");
+      var btn = document.createElement("button"); btn.type = "button"; btn.className = "dash-attn-i r mk-attn"; btn.setAttribute("data-go", "marketing");
+      btn.innerHTML = '<span>' + s.late + ' kegiatan marketing terlewat</span><span aria-hidden="true">\u203A</span>';
+      if(h && h.nextSibling) box.insertBefore(btn, h.nextSibling); else box.appendChild(btn);
+      var n = box.querySelector(".dash-attn-n");
+      if(n && !box.getAttribute("data-mk-n")){
+        var base = parseInt(n.textContent, 10); base = isNaN(base) ? 0 : base;
+        n.textContent = String(base + 1); n.classList.remove("ok"); box.setAttribute("data-mk-n", "1");
+      }
+    }
+  }
+  function dRefresh(){
+    if(D.busy) return;
+    if(D.data && Date.now() - D.ts < 60000) return;
+    D.busy = true;
+    call_("getMarketingAdmin", [aPin(), todayLocal().slice(0,7)], function(r){
+      D.busy = false;
+      if(!r || r.status !== "OK"){ D.err = (r && r.reason) || "gagal"; dPaint(); return; }
+      D.data = r; D.ts = Date.now(); D.err = ""; dPaint();
+    }, function(err){ D.busy = false; D.err = String((err && err.message) || err || "gagal"); dPaint(); });
+  }
+  window.__mkDashInner = function(){
+    setTimeout(dPaint, 30); setTimeout(dPaint, 600);
+    dRefresh();
+    return dBuild();
+  };
+  function dGo(){ var b = document.querySelector('.admin-nav-btn[data-tab="marketing"]'); if(b) b.click(); }
+  document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#dashMarketingCard")) dGo(); });
+  document.addEventListener("keydown", function(e){
+    if((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "dashMarketingCard"){ e.preventDefault(); dGo(); }
+  });
+
+  /* ===================== pemasangan ===================== */
+  function wire(){
+    document.querySelectorAll('.tab-btn[data-tab="kanitmarketing"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ kLoad(true); }, 0); }); });
+    document.querySelectorAll('.tab-btn[data-tab="marketing"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ aLoad(true); }, 0); }); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
+  document.addEventListener("keydown", function(e){ if((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("role") === "button" && e.target.closest && e.target.closest(".mk-scope")){ e.preventDefault(); e.target.click(); } if(e.key === "Escape"){ ["mkFormOv","mkDetailOv","mkPhotoOv"].forEach(function(id){ var o = $(id); if(o) o.classList.remove("on"); }); } });
 })();
 </script>
 </body>
