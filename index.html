@@ -3412,6 +3412,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
               '<div class="kd-sub">Jumlah transaksi reject · '+curLabel+'</div>'+
             '</div>'+
           '</div>'+
+          '<div class="kd-card kd-mk mk-scope" id="dashKanitMk" role="button" tabindex="0" title="Buka Marketing">'+(window.__mkKanitDashInner ? window.__mkKanitDashInner() : '')+'</div>'+
           '<div class="kdx-chart">'+
             '<div class="kdx-chart-head"><span class="kdx-title">Omset harian · '+curLabel+'</span>'+
               '<span class="kdx-legend"><span><i class="l-ok"></i>Capai target</span><span><i class="l-low"></i>Di bawah</span><span><i class="l-today"></i>Hari ini</span><span><i class="l-tg"></i>Target harian</span></span></div>'+
@@ -20666,7 +20667,7 @@ html .mk-scope .mk-tile b{display:block;margin-top:4px;font-size:26px;font-weigh
 html .mk-scope .mk-tile b.ok{color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
 html .mk-scope .mk-tile b.bad{color:var(--mk-bad) !important;-webkit-text-fill-color:var(--mk-bad) !important}
 html .mk-scope .mk-tile em{display:block;margin-top:3px;font-style:normal;font-size:12px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
-html .mk-scope .mk-cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px}
+html .mk-scope .mk-cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(470px,1fr));gap:14px}
 html .mk-scope .mk-cab{padding:14px 16px 16px;border-radius:16px;border:1px solid var(--mk-line) !important;background:var(--mk-surface) !important;box-shadow:var(--mk-shadow)}
 html .mk-scope .mk-cab-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 html .mk-scope .mk-cab-h b{font-size:16px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
@@ -20716,6 +20717,12 @@ html .mk-scope .mk-empty{padding:26px 16px;text-align:center;color:var(--mk-mute
  html .mk-scope select.mk-sel{min-width:190px}
  html .mk-scope .mk-weeks{grid-template-columns:repeat(2,minmax(0,1fr))}
  html .mk-scope .mk-cabs{grid-template-columns:1fr}
+ html .mk-scope .mk-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ html .mk-scope .mk-tiles .mk-tile:last-child:nth-child(odd){grid-column:1 / -1}
+ html .mk-scope .mk-tile{padding:11px 12px;border-radius:14px}
+ html .mk-scope .mk-tile b{font-size:22px}
+ html .mk-scope .mk-tile small{font-size:11px}
+ html .mk-scope .mk-tile em{font-size:11.5px}
  html .mk-scope .mk-row{grid-template-columns:36px minmax(0,1fr);}
  html .mk-scope .mk-row .mk-act{grid-column:1 / -1}
  html .mk-scope .mk-ic{width:36px;height:36px}
@@ -20732,7 +20739,7 @@ html .mk-scope .mk-att-w{display:flex;flex-direction:column;min-width:130px}
 html .mk-scope .mk-att-w b{font-size:14px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
 html .mk-scope .mk-att-w small{font-size:12px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;font-weight:600}
 html .mk-scope .mk-att-m{display:flex;gap:6px;flex-wrap:wrap}
-html .mk-scope .mk-mx{display:grid;grid-template-columns:minmax(92px,1.3fr) repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;align-items:stretch}
+html .mk-scope .mk-mx{display:grid;grid-template-columns:minmax(128px,1.7fr) repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;align-items:stretch}
 html .mk-scope .mk-mxh{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 2px;border-radius:11px;border:1.5px solid var(--mk-line) !important;background:var(--mk-tint) !important;cursor:pointer;text-align:center}
 html .mk-scope .mk-mxh b{font-size:12px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
 html .mk-scope .mk-mxh small{font-size:10.5px;font-weight:600;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important;white-space:nowrap}
@@ -20746,7 +20753,7 @@ html .mk-scope .mk-mxh.run em{color:var(--mk-brand) !important;-webkit-text-fill
 html .mk-scope .mk-mxh.next{opacity:.7}
 html .mk-scope .mk-mxl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;min-width:0}
 html .mk-scope .mk-mxl svg{width:16px;height:16px;flex:0 0 16px;color:var(--mk-mute)}
-html .mk-scope .mk-mxl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html .mk-scope .mk-mxl span{line-height:1.2;white-space:normal;overflow-wrap:anywhere}
 html .mk-scope .mk-mxc{position:relative;display:grid;place-items:center;height:36px;border-radius:10px;cursor:pointer;border:1.5px solid var(--mk-line) !important;background:transparent !important;transition:transform .1s}
 html .mk-scope .mk-mxc:hover{transform:scale(1.05)}
 html .mk-scope .mk-mxc svg{width:17px;height:17px}
@@ -20764,11 +20771,39 @@ html .mk-scope .mk-legend span{white-space:nowrap}
 @media (max-width:720px){
  html .mk-scope a.mk-ph{width:72px;height:72px}
  html .mk-scope .mk-row .mk-act .mk-btn{width:100%}
- html .mk-scope .mk-mx{grid-template-columns:minmax(80px,1.2fr) repeat(4,minmax(0,1fr));gap:5px}
+ html .mk-scope .mk-mx{grid-template-columns:minmax(84px,1.3fr) repeat(4,minmax(0,1fr));gap:5px}
  html .mk-scope .mk-mxl span{font-size:11px}
  html .mk-scope .mk-mxl svg{display:none}
  html .mk-scope .mk-mxh small{display:none}
+ html .mk-scope .mk-mxh b{font-size:10.5px;white-space:nowrap}
+ html .mk-scope .mk-mxh{padding:7px 0}
 }
+
+html .kd-mk{cursor:pointer;display:flex !important;flex-direction:column;gap:10px;width:100% !important;max-width:none !important;grid-column:1/-1;flex:1 1 100%;align-self:stretch;box-sizing:border-box}
+html .kd-mk .mk-dkl{display:flex;flex-wrap:wrap;gap:7px}
+html .kd-mk .mk-dk{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font-size:12.5px;font-weight:700;border:1.5px solid var(--mk-line)}
+html .kd-mk .mk-dk svg{width:14px;height:14px}
+html .kd-mk .mk-dk i{display:block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mk-brand)}
+html .kd-mk .mk-dk.yes{background:var(--mk-ok-bg) !important;border-color:var(--mk-ok) !important;color:var(--mk-ok) !important;-webkit-text-fill-color:var(--mk-ok) !important}
+html .kd-mk .mk-dk.no{border-style:dashed !important;border-color:var(--mk-brand) !important;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important;background:transparent !important}
+html .kd-mk .mk-dkf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+html .kd-mk .mk-dkb{height:34px}
+
+html .mk-scope .mk-hint,html .mk-ov .mk-hint{font-size:12px;line-height:1.4;margin:-2px 0 8px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+#mkAnn{z-index:2147483000}
+html .mk-an{max-width:460px}
+html .mk-an .mk-anh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+html .mk-an .mk-ani{font-size:28px;line-height:1}
+html .mk-an .mk-anh h3{margin:0;font-size:18px;font-weight:800;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-an .mk-anh p{margin:2px 0 0;font-size:12.5px;color:var(--mk-mute) !important;-webkit-text-fill-color:var(--mk-mute) !important}
+html .mk-an .mk-ans{margin:10px 0 6px;font-size:13px;line-height:1.45;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-an .mk-anr{display:flex;flex-wrap:wrap;gap:6px}
+html .mk-an .mk-anc{padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;background:var(--mk-tint) !important;color:var(--mk-brand) !important;-webkit-text-fill-color:var(--mk-brand) !important;border:1px solid var(--mk-line)}
+html .mk-an .mk-anl{margin:0;padding-left:20px;font-size:12.8px;line-height:1.5;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-an .mk-anl li{margin:2px 0}
+html .mk-an .mk-anu{margin:12px 0 4px;padding:9px 12px;border-radius:12px;font-size:12.5px;background:var(--mk-tint) !important;color:var(--mk-ink) !important;-webkit-text-fill-color:var(--mk-ink) !important}
+html .mk-an .mk-mf{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+html .mk-an .mk-mf .mk-btn{flex:1}
 </style>
 <script id="marketing-ui">
 (function(){
@@ -20778,9 +20813,9 @@ html .mk-scope .mk-legend span{white-space:nowrap}
      ic:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'},
     {k:"smm",     t:"SMM (media sosial)",           s:"SMM",      d:"Posting promo atau konten di media sosial cabang.",
      ic:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/>'},
-    {k:"lunas",   t:"Follow Up nasabah lunas",  s:"FU Lunas",   d:"Follow Up nasabah yang sudah melunasi pinjaman.",
+    {k:"lunas",   t:"Follow Up nasabah lunas",  s:"FU Nasabah Lunas",   d:"Follow Up nasabah yang sudah melunasi pinjaman.",
      ic:'<circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/>'},
-    {k:"lama",    t:"Follow Up nasabah lama",   s:"FU Lama", d:"Follow Up nasabah lama yang sudah lama tidak bertransaksi.",
+    {k:"lama",    t:"Follow Up nasabah lama",   s:"FU Nasabah Lama", d:"Follow Up nasabah lama yang sudah lama tidak bertransaksi.",
      ic:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a5.5 5.5 0 0 1 3.5 5.1v.7"/>'},
     {k:"rejected",t:"Follow Up nasabah rejected",s:"FU Rejected", d:"Follow Up nasabah yang pengajuannya ditolak (rejected).",
      ic:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>'}
@@ -20958,7 +20993,7 @@ html .mk-scope .mk-legend span{white-space:nowrap}
       '<div class="mk-seg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + k.ic + '</svg>' + esc(k.t) + '</div>' +
       '<label class="mk-fl" for="mkFDate">Tanggal kegiatan</label><input class="mk-inp" id="mkFDate" type="date" min="' + r.sd + '" max="' + maxD + '" value="' + def + '">' +
       '<label class="mk-fl" for="mkFNote">Catatan <em>(boleh dikosongkan)</em></label><textarea class="mk-inp" id="mkFNote" maxlength="500" placeholder="Contoh: sebar 50 brosur di pasar dan sekolah sekitar cabang"></textarea>' +
-      '<label class="mk-fl">Foto bukti <em>(wajib, 1 foto)</em></label>' +
+      '<label class="mk-fl">Foto bukti <em>(wajib, 1 foto)</em></label><div class="mk-hint">Upload <b>screenshot chat</b> foto-foto kegiatan yang sudah dibagikan di grup <b>All Karyawan</b>.</div>' +
       '<label class="mk-addph" id="mkFAddLbl">' + CAM + 'Ambil / pilih foto<input id="mkFFile" type="file" accept="image/*" hidden></label>' +
       '<div class="mk-pv" id="mkFPv"></div><div class="mk-msg" id="mkFMsg"></div>' +
       '<div class="mk-mf"><div role="button" tabindex="0" class="mk-btn" id="mkFCancel">Batal</div><div role="button" tabindex="0" class="mk-btn pri" id="mkFSend">Kirim laporan</div></div></div>');
@@ -21017,6 +21052,7 @@ html .mk-scope .mk-legend span{white-space:nowrap}
       $("mkFormOv").classList.remove("on");
       K.pekan = r.pekan || K.pekan;
       kFlash("Laporan terkirim. Terima kasih!");
+      KD.ts = 0;
       kLoad(true);
     }, function(err){
       F.busy = false; btn.classList.remove("is-off"); btn.textContent = "Kirim laporan";
@@ -21223,6 +21259,78 @@ html .mk-scope .mk-legend span{white-space:nowrap}
   document.addEventListener("keydown", function(e){
     if((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "dashMarketingCard"){ e.preventDefault(); dGo(); }
   });
+
+  /* ===================== KARTU DI DASHBOARD KEPALA UNIT ===================== */
+  var KD = { data:null, ts:0, busy:false, err:"" };
+  function kp(h){ return String(h).replace(/class="(mk-[^"]*)"/g, 'class="$1 kdx"'); }
+  function kdBuild(){
+    var today = (KD.data && KD.data.today) || todayLocal(), b = (KD.data && KD.data.bulan) || today.slice(0,7), cur = pekanOfToday(b, today);
+    var n = (cur >= 1 && cur <= 4) ? cur : 0;
+    if(!KD.data){
+      return kp('<div class="kd-k-row"><span class="kd-k">Marketing · pekan ini</span></div><div class="kd-sub">' + (KD.err ? 'Gagal memuat · klik untuk buka' : 'Memuat data marketing...') + '</div>');
+    }
+    if(!n) return kp('<div class="kd-k-row"><span class="kd-k">Marketing</span></div><div class="kd-sub">Klik untuk melihat laporan marketing.</div>');
+    var ix = index(KD.data.items), cab = KD.data.cabang || kCab(), w = wkOf(ix, cab, n), dn = doneCount(ix, cab, n), left = daysLeft(b, n, today);
+    var pills = KEG.map(function(k){
+      var on = w[k.k] && w[k.k].length;
+      return '<span class="mk-dk ' + (on ? 'yes' : 'no') + '">' + (on ? CHECK : '<i></i>') + esc(k.s) + '</span>';
+    }).join("");
+    return kp('<div class="kd-k-row"><span class="kd-k">Marketing · Pekan ' + n + ' (' + pkLabel(b, n) + ')</span><span class="mk-chip ' + (dn >= KEG.length ? 'ok' : 'run') + '">' + (dn >= KEG.length ? 'Lengkap' : (left <= 0 ? 'berakhir hari ini' : 'sisa ' + left + ' hari')) + '</span></div>' +
+      '<div class="mk-dkl">' + pills + '</div>' +
+      '<div class="mk-dkf"><span class="kd-sub">' + dn + ' dari ' + KEG.length + ' kegiatan terlaksana</span>' + (dn >= KEG.length ? '' : '<span class="mk-btn pri mk-dkb" role="button" tabindex="0">' + PLUS + 'Isi laporan</span>') + '</div>');
+  }
+  function kdPaint(){ var c = $("dashKanitMk"); if(c) _ihd.set.call(c, kdBuild()); }
+  function kdRefresh(){
+    if(KD.busy) return;
+    if(KD.data && Date.now() - KD.ts < 60000) return;
+    KD.busy = true;
+    call_("getMarketingKanit", [kCab(), kPin(), todayLocal().slice(0,7)], function(r){
+      KD.busy = false;
+      if(!r || r.status !== "OK"){ KD.err = (r && r.reason) || "gagal"; kdPaint(); return; }
+      KD.data = r; KD.ts = Date.now(); KD.err = ""; kdPaint();
+    }, function(err){ KD.busy = false; KD.err = String((err && err.message) || err || "gagal"); kdPaint(); });
+  }
+  window.__mkKanitDashInner = function(){ setTimeout(kdPaint, 30); kdRefresh(); return kdBuild(); };
+  function kdGo(){ var b = document.querySelector('#kanitSidebar .tab-btn[data-tab="kanitmarketing"]') || document.querySelector('.tab-btn[data-tab="kanitmarketing"]'); if(b) b.click(); }
+  document.addEventListener("click", function(e){ if(e.target.closest && e.target.closest("#dashKanitMk")) kdGo(); });
+  document.addEventListener("keydown", function(e){ if((e.key === "Enter" || e.key === " ") && e.target && e.target.id === "dashKanitMk"){ e.preventDefault(); kdGo(); } });
+
+  /* ===================== pengumuman fitur baru (sebelum login) ===================== */
+  var AN_DAYS = ["2026-12-10", "2026-12-11"];
+  function anKey(){ return "mkAnn-" + todayLocal(); }
+  function anSeen(){ try{ return localStorage.getItem(anKey()) === "1"; }catch(e){ return false; } }
+  function anMark(){ try{ localStorage.setItem(anKey(), "1"); }catch(e){} }
+  function anClose(){ var o = $("mkAnn"); if(o) o.classList.remove("on"); anMark(); }
+  function anUpdate(){
+    var b = $("mkAnUpd"); if(b){ b.textContent = "Memperbarui…"; b.classList.add("is-off"); }
+    anMark();
+    var jobs = [];
+    try{ if(navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); })); }catch(e){}
+    try{ if(window.caches && caches.keys) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); })); }catch(e){}
+    Promise.all(jobs).catch(function(){}).then(function(){
+      location.replace(location.pathname + "?v=" + Date.now() + location.hash);
+    });
+  }
+  function anShow(){
+    if(AN_DAYS.indexOf(todayLocal()) < 0 || anSeen() || $("mkAnn")) return;
+    var ov = ovEnsure("mkAnn");
+    var chips = ["Sebar Brosur", "SMM", "FU Nasabah Lunas", "FU Nasabah Lama", "FU Rejected"].map(function(t){ return '<span class="mk-anc">' + t + '</span>'; }).join("");
+    setH(ov, '<div class="mk-modal mk-an" role="dialog" aria-modal="true" aria-label="Fitur baru Marketing">' +
+      '<div class="mk-anh"><span class="mk-ani">📢</span><div><h3>Fitur Baru: Marketing</h3><p>Menu <b>Marketing</b> ada di bagian <b>Monitoring</b> setelah login.</p></div></div>' +
+      '<div class="mk-ans"><b>Kepala Unit</b> melaporkan 5 kegiatan setiap pekan, masing-masing 1x:</div>' +
+      '<div class="mk-anr">' + chips + '</div>' +
+      '<div class="mk-ans"><b>Cara mengisi</b></div>' +
+      '<ol class="mk-anl"><li>Buka menu Marketing, tekan <b>Isi laporan</b> pada kegiatan yang sudah dilakukan.</li><li>Isi tanggal dan catatan singkat.</li><li>Upload <b>1 foto bukti</b>: screenshot chat foto-foto kegiatan yang sudah dibagikan di grup <b>All Karyawan</b>.</li></ol>' +
+      '<div class="mk-ans"><b>Aturan</b></div>' +
+      '<ul class="mk-anl"><li>Foto bukti wajib, 1 foto per laporan.</li><li>Tanggal kegiatan tidak boleh tanggal yang akan datang.</li><li>Lebih dari 1x dalam sepekan? Boleh ditambah lewat <b>Tambah lagi</b>.</li><li>Pekan 1 = tgl 1–7 · Pekan 2 = 8–14 · Pekan 3 = 15–21 · Pekan 4 = 22–akhir bulan.</li></ul>' +
+      '<div class="mk-ans"><b>Kepala Cabang</b> memantau lewat kartu Marketing di Dashboard dan menu Marketing, termasuk foto buktinya.</div>' +
+      '<div class="mk-anu">Menu Marketing belum muncul? Tekan <b>Update</b> untuk memuat versi terbaru.</div>' +
+      '<div class="mk-mf"><div role="button" tabindex="0" class="mk-btn" id="mkAnUpd">Update</div><div role="button" tabindex="0" class="mk-btn pri" id="mkAnOk">Mengerti</div></div></div>');
+    ov.classList.add("on");
+    $("mkAnOk").addEventListener("click", anClose);
+    $("mkAnUpd").addEventListener("click", anUpdate);
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(anShow, 500); }); else setTimeout(anShow, 500);
 
   /* ===================== pemasangan ===================== */
   function wire(){
