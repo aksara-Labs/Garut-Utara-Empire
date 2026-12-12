@@ -950,6 +950,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
           <button class="tab-btn admin-nav-btn" data-tab="kpibisnis"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="admin-nav-label">KPI Bisnis</span></button>
           <div class="admin-sidebar-section">Monitoring</div>
           <button class="tab-btn admin-nav-btn" data-tab="marketing"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a9 9 0 0 1 0 12"/></svg></span><span class="admin-nav-label">Marketing</span></button>
+          <button class="tab-btn admin-nav-btn" data-tab="koreksi"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.2v.1"/></svg></span><span class="admin-nav-label">Salah Input Omset</span></button>
           <div class="admin-sidebar-section">Operasional</div>
           <button class="tab-btn admin-nav-btn" data-tab="rejected"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg></span><span class="admin-nav-label">Rejected</span></button>
           <button class="tab-btn admin-nav-btn" data-tab="audit"><span class="admin-nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V5a1 1 0 0 1 1-1h9l6 6v9a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg></span><span class="admin-nav-label">Dashboard Audit</span></button>
@@ -1539,6 +1540,9 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
     </div>
 
     
+
+    <!-- Salah input omset (KC) -->
+    <div class="panel subpanel mk-scope" id="tab-koreksi"><div class="mk-page kdx" id="krAdminRoot"></div></div>
 
     <!-- Marketing (KC) -->
     <div class="panel subpanel mk-scope" id="tab-marketing"><div class="mk-page kdx" id="mkAdminRoot"></div></div>
@@ -3413,6 +3417,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
             '</div>'+
           '</div>'+
           '<div class="kd-card kd-mk mk-scope" id="dashKanitMk" role="button" tabindex="0" title="Buka Marketing">'+(window.__mkKanitDashInner ? window.__mkKanitDashInner() : '')+'</div>'+
+          '<div class="kd-card kd-kr mk-scope" id="dashKanitKr">'+(window.__krKanitDashInner ? window.__krKanitDashInner() : '')+'</div>'+
           '<div class="kdx-chart">'+
             '<div class="kdx-chart-head"><span class="kdx-title">Omset harian · '+curLabel+'</span>'+
               '<span class="kdx-legend"><span><i class="l-ok"></i>Capai target</span><span><i class="l-low"></i>Di bawah</span><span><i class="l-today"></i>Hari ini</span><span><i class="l-tg"></i>Target harian</span></span></div>'+
@@ -4005,6 +4010,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
     try{ setTimeout(function(){ loadAdminHomeBundle(false); }, 30); }catch(e){}
     try{ setTimeout(function(){ loadOnlineUsers(); }, 80); }catch(e){}
     try{ startAdminNotifPoll(); }catch(e){}
+    try{ adminNotifCache = ohRemMerge_(adminNotifCache); updateAdminNotifBadge_(); renderAdminNotifList(adminNotifCache); }catch(e){}
     try{
       var re = document.getElementById("rejectedAnalysisEnd");
       var ke = document.getElementById("kanitRejectedEnd");
@@ -5482,6 +5488,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
     }catch(eW){}
     var weeksData = buildWeeksHarian_(days, ymW.y, ymW.m, data.target || 0, skipSunWeeks, dayTargets);
     var pad2 = function(n){ return String(n).padStart(2, "0"); };
+    var canShareW_ = (wrapId !== "kanitMenuHarianWrap");
     var weekHtml = "";
     if(weeksData.length){
       var nowW = new Date();
@@ -5496,7 +5503,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
           '<div class="oh-week-table-wrap">'+
             '<table class="oh-week-table oh-week-table-compact">'+
               '<thead><tr>'+
-                '<th>Pekan</th><th>Periode</th><th>Total</th><th>Target</th><th>Pencapaian</th>'+
+                '<th>Pekan</th><th>Periode</th><th>Total</th><th>Target</th><th>Pencapaian</th>'+(canShareW_?'<th></th>':'')+
               '</tr></thead><tbody>'+
               weeksData.map(function(w){
                 var pctCls = w.pct >= 100 ? "oh-pct-ok" : "oh-pct-low";
@@ -5512,6 +5519,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
                     '<div class="oh-pct-bar"><span style="width:'+Math.min(100,Math.max(0,w.pct))+'%"></span></div>'+
                     '<b>'+w.pct+'%</b>'+
                   '</td>'+
+                  (canShareW_ ? ('<td class="oh-w-share-td">'+((isCurMonthW ? (curD > w.end) : (ymW.y*100+ymW.m < curY*100+curM)) ? '<div role="button" tabindex="0" class="oh-w-share" data-wk="'+w.week+'" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:5px 12px;border-radius:999px;background:#16A34A;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;user-select:none">Bagikan</div>' : '')+'</td>') : '')+
                 '</tr>';
               }).join("")+
             '</tbody>'+
@@ -5532,8 +5540,8 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
                 sisaTxt = 'Sisa ke goal: <b>'+fmt(sisaGoal)+'</b>';
                 if(isCurMonthW && remW > 0) sisaTxt += ' · Butuh <b>'+fmt(Math.ceil(sisaGoal / remW))+'</b> per hari ('+remW+' hari kerja tersisa)';
               }
-              return '<tfoot><tr style="font-weight:700"><td colspan="2">Total bulan</td><td class="num">'+fmt(sT)+'</td><td class="num">'+fmt(sB)+'</td><td class="oh-w-pct"><b>'+sP+'%</b></td></tr>'+
-                '<tr><td colspan="5" style="font-size:12.5px;padding:10px 14px">'+sisaTxt+'</td></tr></tfoot>';
+              return '<tfoot><tr style="font-weight:700"><td colspan="2">Total bulan</td><td class="num">'+fmt(sT)+'</td><td class="num">'+fmt(sB)+'</td><td class="oh-w-pct"><b>'+sP+'%</b></td>'+(canShareW_?'<td></td>':'')+'</tr>'+
+                '<tr><td colspan="'+(canShareW_?6:5)+'" style="font-size:12.5px;padding:10px 14px">'+sisaTxt+'</td></tr></tfoot>';
             })()+
             '</table>'+
           '</div>'+
@@ -5576,6 +5584,216 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
         });
       }catch(e){}
     })(wrap);
+    // ---- Bagikan pencapaian pekan (KC): gambar + teks WhatsApp ----
+    (function ohShareWeek_(){
+      if(!canShareW_) return;
+      var MN = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+      function toast(msg){
+        var t = document.createElement("div"); t.textContent = msg;
+        t.style.cssText = "position:fixed;left:50%;bottom:28px;transform:translateX(-50%);max-width:92vw;background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:13px;line-height:1.4;z-index:99999";
+        document.body.appendChild(t); setTimeout(function(){ if(t.parentNode) t.parentNode.removeChild(t); }, 6000);
+      }
+      function sum(a, k){ return a.reduce(function(x, r){ return x + (Number(r[k]) || 0); }, 0); }
+      function sgn(n){ return (n > 0 ? "+" : (n < 0 ? "-" : "")) + fmt(Math.abs(n)); }
+      function pctOf(a, b){ return b > 0 ? Math.round(a / b * 100) : 0; }
+      function ringkas(R){
+        var rows = R.rows || [], tot = sum(rows, "total"), tgt = sum(rows, "targetPekan"), sel = tot - tgt;
+        var sisaB = sum(rows, "sisaTargetBulan"), hr = R.sisaHariBulan || 0;
+        var mkD = sum(rows, "mkDone"), mkT = rows.length * 5;
+        var MKL = { brosur:"Brosur", smm:"SMM", lunas:"FU Nasabah Lunas", lama:"FU Nasabah Lama", rejected:"FU Rejected" };
+        var mkDet = rows.filter(function(r){ return r.mkDone < 5; }).map(function(r){
+          var ms = (r.mkMissing && r.mkMissing.length) ? r.mkMissing : [];
+          return { cabang: r.cabang, text: ms.map(function(x){ return MKL[x] || x; }).join(", ") || "semua kegiatan" };
+        });
+        var mkBelum = mkDet.map(function(x){ return x.cabang; });
+        return { rows: rows, tot: tot, tgt: tgt, sel: sel, pct: pctOf(tot, tgt), sisaB: sisaB, hr: hr, perHari: hr > 0 ? Math.ceil(sisaB / hr) : 0,
+          rejP: sum(rows, "rejPekan"), rejB: sum(rows, "rejBulan"), mkD: mkD, mkT: mkT, mkBelum: mkBelum, mkDet: mkDet };
+      }
+      function periode(R){ return R.start + "–" + R.end + " " + (String(R.monthLabel || "").split(" ")[0] || ""); }
+      function teks(R){
+        var k = ringkas(R), L = [];
+        L.push("*Pencapaian Pekan " + R.pekan + "* (" + periode(R) + ")", "");
+        L.push("Omset pekan ini: " + fmt(k.tot) + " dari target " + fmt(k.tgt) + " (" + k.pct + "%).");
+        if(k.sel >= 0) L.push("Target pekan ini tercapai, lebih " + fmt(k.sel) + ". Pertahankan dan tingkatkan di pekan depan.");
+        else L.push("Pekan ini masih kurang " + fmt(-k.sel) + " dari target.");
+        var bawah = k.rows.filter(function(r){ return r.selisih < 0; }).map(function(r){ return r.cabang; });
+        if(bawah.length) L.push("Cabang di bawah target: " + bawah.join(", ") + ".");
+        L.push("");
+        if(k.sisaB > 0){
+          L.push("Sisa target bulan ini: " + fmt(k.sisaB) + (k.hr > 0 ? (", " + k.hr + " hari kerja lagi, butuh sekitar " + fmt(k.perHari) + " per hari.") : "."));
+        } else L.push("Target bulan ini sudah tercapai.");
+        L.push("Reject: " + fmt(k.rejP) + " pekan ini, " + fmt(k.rejB) + " bulan ini.");
+        L.push("Marketing: " + k.mkD + " dari " + k.mkT + " kegiatan (" + pctOf(k.mkD, k.mkT) + "%).");
+        if(k.mkDet.length){ L.push("Belum lengkap:"); k.mkDet.forEach(function(x){ L.push("- " + x.cabang + ": " + x.text); }); }
+        L.push("Reject per cabang (pekan ini / bulan ini):");
+        k.rows.forEach(function(r){ L.push("- " + r.cabang + ": " + fmt(r.rejPekan) + " / " + fmt(r.rejBulan)); });
+        L.push("", k.sel >= 0 ? "Terima kasih, tetap semangat." : "Mari kejar di pekan depan, fokus ke cabang yang masih di bawah target.", "Terimakasih");
+        return L.join("\n");
+      }
+      function poster(R){
+        var W = 1100, PAD = 28, S = 2, F = "Inter,'Segoe UI',system-ui,-apple-system,Arial,sans-serif";
+        var k = ringkas(R), rows = k.rows;
+        var BANNER = 128, SUMH = 118, TH = 44, RH = 50, TOT = 58, BOXH = 116, FOOT = 56;
+        var H = BANNER + 20 + SUMH + 18 + (TH + rows.length * RH + TOT + 56) + 18 + BOXH + 18 + (k.mkDet.length ? 112 + k.mkDet.length * 34 : 116) + 18 + FOOT;
+        var cv = document.createElement("canvas"); cv.width = W * S; cv.height = H * S;
+        var g = cv.getContext("2d"); g.scale(S, S);
+        function rr(x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+        function tx(s2, x, y, font, color, al){ g.font = font; g.fillStyle = color; g.textAlign = al || "left"; g.textBaseline = "middle"; g.fillText(String(s2 == null ? "-" : s2), x, y); }
+        function card(x, y, w, h){ g.save(); g.shadowColor = "rgba(15,23,42,.10)"; g.shadowBlur = 18; g.shadowOffsetY = 6; g.fillStyle = "#FFFFFF"; rr(x, y, w, h, 18); g.fill(); g.restore(); }
+        var OK = "#16A34A", BAD = "#DC2626", INK = "#0F172A", MUTE = "#64748B";
+        var now = new Date();
+        function q2(n){ return (n < 10 ? "0" : "") + n; }
+        var stamp = "Dibuat " + q2(now.getDate()) + " " + MN[now.getMonth()] + " " + now.getFullYear() + ", " + q2(now.getHours()) + "." + q2(now.getMinutes());
+        return Promise.all([document.fonts.load("800 24px Inter"), document.fonts.load("700 18px Inter"), document.fonts.load("500 18px Inter")].map(function(p){ return p.catch(function(){}); })).then(function(){
+          g.fillStyle = "#EEF2F9"; g.fillRect(0, 0, W, H);
+          var gr = g.createLinearGradient(0, 0, W, BANNER); gr.addColorStop(0, "#0B1B45"); gr.addColorStop(1, "#1D4ED8");
+          g.fillStyle = gr; g.fillRect(0, 0, W, BANNER);
+          g.fillStyle = "rgba(255,255,255,.07)"; g.beginPath(); g.arc(W - 70, 20, 130, 0, 7); g.fill();
+          tx("PENCAPAIAN PEKAN " + R.pekan, PAD, 44, "800 30px " + F, "#FFFFFF");
+          tx(periode(R) + " " + (String(R.monthLabel || "").split(" ")[1] || ""), PAD, 86, "600 20px " + F, "#BFD3FF");
+          tx(stamp, W - PAD, 46, "600 17px " + F, "#DCE7FF", "right");
+          tx(rows.length + " cabang", W - PAD, 84, "600 17px " + F, "#9DB9F5", "right");
+          var y = BANNER + 20, tw = W - PAD * 2;
+          // ringkasan 3 kotak
+          var bw = (tw - 32) / 3, items = [
+            { l: "OMSET PEKAN INI", v: fmt(k.tot), c: INK, s: k.pct + "% dari target" },
+            { l: "TARGET PEKAN INI", v: fmt(k.tgt), c: INK, s: "jatah pekan" },
+            { l: k.sel >= 0 ? "LEBIH DARI TARGET" : "KURANG DARI TARGET", v: (k.sel >= 0 ? "+" : "-") + fmt(Math.abs(k.sel)), c: k.sel >= 0 ? OK : BAD, s: k.sel >= 0 ? "target tercapai" : "belum tercapai" }
+          ];
+          items.forEach(function(it, i){
+            var x = PAD + i * (bw + 16); card(x, y, bw, SUMH);
+            tx(it.l, x + 24, y + 30, "700 14px " + F, MUTE);
+            tx(it.v, x + 24, y + 68, "800 38px " + F, it.c);
+            tx(it.s, x + 24, y + 98, "600 15px " + F, MUTE);
+          });
+          y += SUMH + 18;
+          // tabel
+          var th = TH + rows.length * RH + TOT + 56; card(PAD, y, tw, th);
+          g.save(); rr(PAD, y, tw, th, 18); g.clip();
+          g.fillStyle = "#F4F7FC"; g.fillRect(PAD, y, tw, 56);
+          g.fillStyle = "#2563EB"; g.fillRect(PAD, y, 8, 56);
+          tx("OMSET PER CABANG", PAD + 28, y + 29, "800 22px " + F, INK);
+          var cols = [{h:"CABANG",w:140,a:"l"},{h:"OMSET",w:125,a:"r"},{h:"TARGET",w:125,a:"r"},{h:"SELISIH",w:125,a:"r"},{h:"PENCAPAIAN",w:219,a:"p"},{h:"REJECT PEKAN",w:155,a:"r"},{h:"REJECT BULAN",w:155,a:"r"}];
+          var cy = y + 56, cx = PAD; g.fillStyle = "#FFFFFF"; g.fillRect(PAD, cy, tw, TH);
+          cols.forEach(function(c){ tx(c.h, c.a === "l" ? cx + 24 : (c.a === "r" ? cx + c.w - 20 : cx + 16), cy + TH / 2, "700 14px " + F, MUTE, c.a === "r" ? "right" : "left"); cx += c.w; });
+          g.fillStyle = "#E3E8F1"; g.fillRect(PAD, cy + TH - 1, tw, 1);
+          function row(r, ry, isTot, h){
+            var mid = ry + h / 2, pc = pctOf(r.total, r.targetPekan), selC = r.selisih >= 0 ? OK : BAD, fs = (isTot ? 21 : 20) + "px ";
+            var cx2 = PAD;
+            tx(isTot ? "TOTAL" : r.cabang, cx2 + 24, mid + 1, "800 " + fs + F, INK); cx2 += cols[0].w;
+            tx(fmt(r.total), cx2 + cols[1].w - 20, mid + 1, "800 " + fs + F, INK, "right"); cx2 += cols[1].w;
+            tx(fmt(r.targetPekan), cx2 + cols[2].w - 20, mid + 1, "600 " + fs + F, INK, "right"); cx2 += cols[2].w;
+            tx(sgn(r.selisih), cx2 + cols[3].w - 20, mid + 1, "800 " + fs + F, selC, "right"); cx2 += cols[3].w;
+            tx(pc + "%", cx2 + 16, mid + 1, "800 " + fs + F, INK);
+            var bx = cx2 + 80, bww = cols[4].w - 80 - 16, n = Math.min(100, pc);
+            g.fillStyle = "#E2E8F0"; rr(bx, mid - 4, bww, 9, 4.5); g.fill();
+            if(n > 0){ g.fillStyle = pc >= 100 ? OK : "#2563EB"; rr(bx, mid - 4, Math.max(9, bww * n / 100), 9, 4.5); g.fill(); }
+            cx2 += cols[4].w;
+            tx(fmt(r.rejPekan), cx2 + cols[5].w - 20, mid + 1, "700 " + fs + F, r.rejPekan > 0 ? BAD : INK, "right"); cx2 += cols[5].w;
+            tx(fmt(r.rejBulan), cx2 + cols[6].w - 20, mid + 1, "700 " + fs + F, r.rejBulan > 0 ? BAD : INK, "right");
+          }
+          var ry = cy + TH;
+          rows.forEach(function(r, i){
+            if(i % 2 === 1){ g.fillStyle = "#F9FBFE"; g.fillRect(PAD, ry, tw, RH); }
+            row(r, ry, false, RH); g.fillStyle = "#EDF1F7"; g.fillRect(PAD + 18, ry + RH - 1, tw - 36, 1); ry += RH;
+          });
+          g.fillStyle = "#EAF1FF"; g.fillRect(PAD, ry, tw, TOT); g.fillStyle = "#2563EB"; g.fillRect(PAD, ry, tw, 2);
+          row({ total: k.tot, targetPekan: k.tgt, selisih: k.sel, rejPekan: k.rejP, rejBulan: k.rejB }, ry, true, TOT);
+          g.restore(); y += th + 18;
+          // sisa target bulan + reject bulan
+          card(PAD, y, tw, BOXH);
+          g.fillStyle = k.sisaB > 0 ? BAD : OK; g.fillRect(PAD, y + 18, 6, BOXH - 36);
+          tx("TARGET BULAN INI", PAD + 28, y + 30, "700 14px " + F, MUTE);
+          tx(k.sisaB > 0 ? "Sisa " + fmt(k.sisaB) : "Sudah tercapai", PAD + 28, y + 70, "800 32px " + F, k.sisaB > 0 ? BAD : OK);
+          tx(k.sisaB > 0 && k.hr > 0 ? (k.hr + " hari kerja lagi, butuh sekitar " + fmt(k.perHari) + " per hari") : " ", PAD + 28, y + 100, "600 16px " + F, MUTE);
+          tx("REJECT", PAD + tw - 330, y + 30, "700 14px " + F, MUTE);
+          tx(fmt(k.rejP), PAD + tw - 330, y + 70, "800 32px " + F, k.rejP > 0 ? BAD : INK);
+          tx("pekan ini", PAD + tw - 330, y + 100, "600 16px " + F, MUTE);
+          tx(fmt(k.rejB), PAD + tw - 150, y + 70, "800 32px " + F, k.rejB > 0 ? BAD : INK);
+          tx("bulan ini", PAD + tw - 150, y + 100, "600 16px " + F, MUTE);
+          y += BOXH + 18;
+          // marketing
+          var mh = k.mkDet.length ? 112 + k.mkDet.length * 34 : 116; card(PAD, y, tw, mh);
+          var mp = pctOf(k.mkD, k.mkT);
+          tx("PROGRES MARKETING PEKAN INI", PAD + 28, y + 30, "700 14px " + F, MUTE);
+          tx(k.mkD + " dari " + k.mkT + " kegiatan", PAD + 28, y + 68, "800 30px " + F, INK);
+          tx(mp + "%", PAD + tw - 28, y + 68, "800 30px " + F, mp >= 100 ? OK : "#2563EB", "right");
+          g.fillStyle = "#E2E8F0"; rr(PAD + 28, y + 90, tw - 56, 12, 6); g.fill();
+          if(mp > 0){ g.fillStyle = mp >= 100 ? OK : "#2563EB"; rr(PAD + 28, y + 90, Math.max(12, (tw - 56) * Math.min(100, mp) / 100), 12, 6); g.fill(); }
+          k.mkDet.forEach(function(x, i){
+            var yy = y + 128 + i * 34;
+            tx(x.cabang, PAD + 28, yy, "800 18px " + F, INK);
+            tx("belum: " + x.text, PAD + 150, yy, "600 17px " + F, BAD);
+          });
+          tx("MYdashboard  •  Garut Utara", W / 2, H - 28, "600 15px " + F, "#8A97AF", "center");
+          return new Promise(function(res, rej){ cv.toBlob(function(b){ b ? res(b) : rej(new Error("blob")); }, "image/png"); });
+        });
+      }
+      function modal(blob, text){
+        var old = document.getElementById("ohShareModal"); if(old && old.parentNode) old.parentNode.removeChild(old);
+        var url = URL.createObjectURL(blob), waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+        var ov = document.createElement("div"); ov.id = "ohShareModal";
+        ov.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99998;display:flex;align-items:center;justify-content:center;padding:16px;";
+        var bx = document.createElement("div");
+        bx.style.cssText = "background:#fff;color:#0F172A;border-radius:16px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:16px;font-family:inherit;box-shadow:0 20px 60px rgba(0,0,0,.4)";
+        function b(id, bg, fg, label, extra){ return '<div role="button" tabindex="0" id="'+id+'" style="cursor:pointer;padding:9px 14px;border-radius:10px;background:'+bg+';color:'+fg+';font-size:13px;font-weight:700;user-select:none;'+(extra||"")+'">'+label+'</div>'; }
+        bx.innerHTML = '<div style="font-weight:800;margin-bottom:6px">Bagikan pencapaian pekan</div>' +
+          '<div id="ohShSt" style="font-size:12.5px;margin-bottom:10px;color:#475569">Klik <b>Salin gambar</b>, lalu <b>Buka WhatsApp</b> dan tekan Ctrl+V di chat. Teks laporan sudah terisi otomatis.</div>' +
+          '<img src="'+url+'" alt="Pencapaian pekan" style="max-width:100%;border:1px solid #E2E8F0;border-radius:10px;display:block;margin-bottom:12px">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' + b("ohShCopy","#0F172A","#fff","Salin gambar") + b("ohShWa","#16A34A","#fff","Buka WhatsApp") + b("ohShDl","#E2E8F0","#0F172A","Unduh gambar") + b("ohShX","#E2E8F0","#0F172A","Tutup","margin-left:auto") + '</div>';
+        ov.appendChild(bx); document.body.appendChild(ov);
+        function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); try{ URL.revokeObjectURL(url); }catch(e){} }
+        function st(m){ var el = document.getElementById("ohShSt"); if(el) el.textContent = m; }
+        ov.addEventListener("click", function(ev){ if(ev.target === ov) close(); });
+        document.getElementById("ohShX").addEventListener("click", close);
+        document.getElementById("ohShCopy").addEventListener("click", function(){
+          if(!(navigator.clipboard && window.ClipboardItem)){ st("Browser tidak mendukung salin gambar. Pakai Unduh gambar lalu lampirkan manual."); return; }
+          navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]).then(function(){ st("Gambar tersalin. Klik Buka WhatsApp, pilih chat, lalu tekan Ctrl+V."); }, function(){ st("Gagal menyalin. Pakai Unduh gambar."); });
+        });
+        document.getElementById("ohShWa").addEventListener("click", function(){ window.open(waUrl, "_blank"); });
+        document.getElementById("ohShDl").addEventListener("click", function(){ var a = document.createElement("a"); a.href = url; a.download = "pencapaian-pekan.png"; document.body.appendChild(a); a.click(); document.body.removeChild(a); });
+      }
+      function go(btn){
+        if(btn.__busy) return; btn.__busy = true;
+        var old = btn.textContent; btn.textContent = "Menyiapkan...";
+        var wk = parseInt(btn.getAttribute("data-wk"), 10) || 1;
+        function fin(){ btn.__busy = false; btn.textContent = old; }
+        var isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+        var rP = new Promise(function(res, rej){
+          google.script.run.withSuccessHandler(function(r){ (r && r.status === "OK") ? res(r) : rej(new Error((r && r.reason) || "data")); })
+            .withFailureHandler(function(){ rej(new Error("net")); })
+            .getRekapPekanAdmin(session.adminPin, data.monthLabel, wk);
+        });
+        var blobP = rP.then(function(r){ return poster(r); });
+        // Salin dimulai saat klik (pakai Promise) supaya izin gesture tidak hilang -> tinggal paste di WhatsApp
+        var copyP = (!isMobile && navigator.clipboard && window.ClipboardItem)
+          ? navigator.clipboard.write([new ClipboardItem({ "image/png": blobP })]).then(function(){ return true; }, function(){ return false; })
+          : Promise.resolve(false);
+        Promise.all([rP.then(function(r){ return r; }, function(){ return null; }), blobP.then(function(x){ return x; }, function(){ return null; }), copyP]).then(function(x){
+          var r = x[0], blob = x[1], copied = x[2];
+          if(!r || !blob){ fin(); toast("Gagal menyiapkan gambar pekan. Coba lagi."); return; }
+          var text = teks(r), waUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(text);
+          if(isMobile){
+            try{
+              var file = new File([blob], "pencapaian-pekan.png", { type: "image/png" });
+              if(navigator.canShare && navigator.canShare({ files: [file] })){
+                navigator.share({ files: [file], text: text }).catch(function(){}).then(fin); return;
+              }
+            }catch(e2){}
+          }
+          if(copied){
+            var w = window.open(waUrl, "_blank");
+            if(w) toast("Gambar sudah tersalin. Di WhatsApp, klik kolom chat lalu tekan Ctrl+V untuk menempel gambarnya.");
+            else modal(blob, text);
+          } else modal(blob, text);
+          fin();
+        });
+      }
+      wrap.querySelectorAll(".oh-w-share").forEach(function(b){
+        b.addEventListener("click", function(ev){ ev.stopPropagation(); go(b); });
+        b.addEventListener("keydown", function(ev){ if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); go(b); } });
+      });
+    })();
     var srcSel = document.getElementById("menuHarianBulan") || document.getElementById("kanitMenuHarianBulan");
     if(srcSel){
       var opts = srcSel.innerHTML;
@@ -6844,11 +7062,13 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
         selisihValHtml = '<span class="v" style="color:#FCA5A5">'+sign+fmt(row.selisih)+'</span>';
         cardCls += " is-beda";
       }
-      return '<div class="'+cardCls+'">'+
+      var korAttr = (cardCls.indexOf("is-beda") >= 0) ? (' data-kor="'+escHtml(row.cabang)+'" data-kor-bln="'+escHtml(row.monthLabel||"")+'" role="button" tabindex="0" style="cursor:pointer" title="Klik untuk memperbaiki omset"') : '';
+      return '<div class="'+cardCls+'"'+korAttr+'>'+
         '<div class="dash-selisih-item-h"><span>'+escHtml(row.cabang)+' · '+escHtml(row.monthLabel||"")+'</span>'+badgeHtml+'</div>'+
         '<div class="dash-selisih-row"><span class="k">Input Kanit</span><span class="v">'+fmt(row.kanitTotal)+'</span></div>'+
         '<div class="dash-selisih-row"><span class="k">Data Program</span><span class="v">'+fmt(row.programAktual)+'</span></div>'+
         '<div class="dash-selisih-row diff"><span class="k">Selisih (Kanit − Program)</span>'+selisihValHtml+'</div>'+
+        (korAttr ? '<div style="margin-top:8px;text-align:right"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#2563EB;color:#fff;font-size:12px;font-weight:700">Perbaiki omset</span></div>' : '')+
       '</div>';
     }).join("");
   }
@@ -6876,6 +7096,12 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
     overlay.addEventListener("click", function(e){ if(e.target === overlay) close(); });
     var closeBtn = document.getElementById("dashSelisihClose");
     if(closeBtn) closeBtn.addEventListener("click", close);
+    function korGo_(el){
+      if(!el || typeof window.krOpen !== "function") return;
+      window.krOpen(el.getAttribute("data-kor"), el.getAttribute("data-kor-bln"), function(){ try{ loadDashSelisih(true); }catch(e){} close(); });
+    }
+    overlay.addEventListener("click", function(e){ var el = e.target.closest && e.target.closest("[data-kor]"); if(el) korGo_(el); });
+    overlay.addEventListener("keydown", function(e){ if(e.key !== "Enter" && e.key !== " ") return; var el = e.target.closest && e.target.closest("[data-kor]"); if(el){ e.preventDefault(); korGo_(el); } });
   }
 
   function bindDashSelisihCard_(){
@@ -11986,6 +12212,49 @@ function applyRejectedAlasanFilter_(which){
 
   // ---------------- Notifikasi admin (cuti + input omset) ----------------
   var adminNotifCache = [];
+  // ---- Pengingat otomatis (KC): Senin = share pekan, Rabu & Jumat = share detail omset, jam 09.00 ----
+  var BLN_ID_ = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  function ohRemItems_(){
+    var out = [];
+    try{
+      var now = new Date(), dow = now.getDay();
+      if(now.getHours() < 9) return out;
+      function p2(n){ return (n < 10 ? "0" : "") + n; }
+      var ymd = now.getFullYear() + "-" + p2(now.getMonth() + 1) + "-" + p2(now.getDate());
+      var when = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 9, 0).toISOString();
+      if(dow === 1){
+        var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+        var rg = kdWeekRanges_(y, m, new Date(y, m, 0).getDate());
+        var done = 0, cur = 0;
+        rg.forEach(function(r, i){ if(r.end < d) done = i + 1; if(d >= r.start && d <= r.end) cur = i + 1; });
+        var title, body;
+        if(done >= 1){
+          var w = rg[done - 1], lbl = BLN_ID_[m - 1];
+          if(cur === rg.length){
+            title = "Bagikan pencapaian Pekan " + done + " sekarang";
+            body = "Pekan " + cur + " (terakhir bulan ini) sudah berjalan. Bagikan hasil Pekan " + done + " (" + w.start + "–" + w.end + " " + lbl + ") supaya semua cabang memaksimalkan omset sisa bulan ini. Buka Omset Harian, lalu tombol Bagikan di Pencapaian per Pekan.";
+          } else {
+            title = "Waktunya bagikan pencapaian Pekan " + done;
+            body = "Pekan " + done + " (" + w.start + "–" + w.end + " " + lbl + ") sudah selesai. Buka Omset Harian, tombol Bagikan di Pencapaian per Pekan, lalu paste di grup.";
+          }
+        } else {
+          var py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1;
+          var prg = kdWeekRanges_(py, pm, new Date(py, pm, 0).getDate()), pl = prg[prg.length - 1];
+          title = "Bagikan pencapaian akhir bulan " + BLN_ID_[pm - 1];
+          body = "Pekan " + prg.length + " (" + pl.start + "–" + pl.end + " " + BLN_ID_[pm - 1] + ") sudah selesai. Di Omset Harian pilih bulan " + BLN_ID_[pm - 1] + ", lalu klik Bagikan di Pekan " + prg.length + ".";
+        }
+        out.push({ id: "rem-pekan-" + ymd, type: "rem-pekan", title: title, body: body, time: when });
+      } else if(dow === 3 || dow === 5){
+        out.push({ id: "rem-detail-" + ymd, type: "rem-detail", title: "Bagikan pencapaian harian (Detail Omset)",
+          body: "Kirim gambar capaian omset per kategori ke grup. Buka Dashboard Harian, Lihat detail, lalu klik ikon Teruskan ke WhatsApp. Gambar otomatis tersalin, tinggal paste.", time: when });
+      }
+    }catch(e){}
+    return out;
+  }
+  function ohRemMerge_(items){
+    var extra = ohRemItems_().filter(function(it){ return _notifDismissed.indexOf(String(it.id)) < 0; });
+    return extra.concat(items || []);
+  }
   function formatNotifTime(t){
     if(!t) return "";
     try{
@@ -12048,6 +12317,12 @@ function applyRejectedAlasanFilter_(which){
         if(panel) panel.classList.remove("open");
         // Notif yang sudah dibuka dianggap terbaca: hapus dari daftar & kurangi angka badge
         dismissAdminNotif_(nid);
+        if(type === "rem-pekan" || type === "rem-detail"){
+          var tabN = type === "rem-pekan" ? "menuharian" : "kinerjaharian";
+          var bt = document.querySelector('#adminSidebar .admin-nav-btn[data-tab="'+tabN+'"]') || document.querySelector('.admin-nav-btn[data-tab="'+tabN+'"]');
+          if(bt) bt.click();
+          return;
+        }
         if(type === "dokumen" && link){
           var btn3 = document.querySelector('#adminSidebar .admin-nav-btn[data-tab="dokumen"]')
             || document.querySelector('.admin-nav-btn[data-tab="dokumen"]');
@@ -12085,7 +12360,7 @@ function applyRejectedAlasanFilter_(which){
     google.script.run
       .withSuccessHandler(function(r){
         if(!r || r.status !== "OK") return;
-        adminNotifCache = filterNotifDismissed_(r.items || []);
+        adminNotifCache = ohRemMerge_(filterNotifDismissed_(r.items || []));
         var badge = document.getElementById("adminNotifBadge");
         var n = adminNotifCache.length;
         if(badge){
@@ -16490,7 +16765,7 @@ function renderKanitAuditWizard(){
         }
         if(r.notifications && r.notifications.status === "OK"){
           try{
-            adminNotifCache = filterNotifDismissed_(r.notifications.items || []);
+            adminNotifCache = ohRemMerge_(filterNotifDismissed_(r.notifications.items || []));
             var n = adminNotifCache.length;
             var badge = document.getElementById("adminNotifBadge");
             if(badge){
@@ -20845,7 +21120,28 @@ html .mk-scope .mk-rb .mk-anl{margin:0;padding-left:20px;font-size:12.8px;line-h
   function sess_(){ try{ return (typeof session !== "undefined" && session) ? session : {}; }catch(e){ return {}; } }
   function todayLocal(){ var d = new Date(); return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
   function daysIn(b){ return new Date(+b.slice(0,4), +b.slice(5,7), 0).getDate(); }
-  function pk(b, n){ var s = (n-1)*7 + 1, e = n === 4 ? daysIn(b) : n*7; return { s:s, e:e, sd:b+"-"+p2(s), ed:b+"-"+p2(e) }; }
+  // Pekan marketing = pekan di Omset Harian: Senin–Minggu, maksimal 4 pekan per bulan.
+  // Sisa hari di awal bulan (<=3 hari) digabung ke pekan setelahnya, sisa di akhir bulan (<=3 hari) ke pekan sebelumnya.
+  // (algoritma yang sama dengan kdWeekRanges_ pada dashboard & Omset Harian, juga dengan server)
+  function weekRanges(b){
+    var y = +b.slice(0,4), m = +b.slice(5,7), nDays = daysIn(b), r = [], st = 1;
+    for(var d = 1; d <= nDays; d++){
+      var dow = new Date(y, m - 1, d).getDay();
+      if(dow === 0 || d === nDays){ r.push({ start: st, end: d }); st = d + 1; }
+    }
+    function len(x){ return x.end - x.start + 1; }
+    function mergeNext(i){ r[i + 1].start = r[i].start; r.splice(i, 1); }
+    function mergePrev(i){ r[i - 1].end = r[i].end; r.splice(i, 1); }
+    if(r.length > 1 && len(r[0]) <= 3) mergeNext(0);
+    if(r.length > 1 && len(r[r.length - 1]) <= 3) mergePrev(r.length - 1);
+    while(r.length > 4){
+      var f = len(r[0]), l = len(r[r.length - 1]);
+      if(f < 7 && f <= l) mergeNext(0); else mergePrev(r.length - 1);
+    }
+    return r;
+  }
+  function pk(b, n){ var rg = weekRanges(b), x = rg[Math.max(0, Math.min(rg.length, n) - 1)], s = x.start, e = x.end; return { s:s, e:e, sd:b+"-"+p2(s), ed:b+"-"+p2(e) }; }
+  function pekanOfDay(b, day){ var rg = weekRanges(b); for(var i = 0; i < rg.length; i++){ if(day >= rg[i].start && day <= rg[i].end) return i + 1; } return rg.length; }
   function pkLabel(b, n){ var r = pk(b, n); return r.s + "–" + r.e + " " + BLNS[+b.slice(5,7)-1]; }
   function monthLabel(b){ return BLN[+b.slice(5,7)-1] + " " + b.slice(0,4); }
   function fmtDate(d){ d = String(d || ""); return d.length >= 10 ? (+d.slice(8,10) + " " + BLNS[+d.slice(5,7)-1] + " " + d.slice(0,4)) : d; }
@@ -20856,7 +21152,7 @@ html .mk-scope .mk-rb .mk-anl{margin:0;padding-left:20px;font-size:12.8px;line-h
   }
   function pekanOfToday(b, today){
     if(today.slice(0,7) !== b) return today.slice(0,7) > b ? 5 : 0;   // 5 = bulan sudah lewat, 0 = belum mulai
-    var d = +today.slice(8,10); return d <= 7 ? 1 : (d <= 14 ? 2 : (d <= 21 ? 3 : 4));
+    return pekanOfDay(b, +today.slice(8,10));
   }
   function weekState(b, n, done, today){
     var r = pk(b, n);
@@ -20871,7 +21167,9 @@ html .mk-scope .mk-rb .mk-anl{margin:0;padding-left:20px;font-size:12.8px;line-h
     var o = {};
     (items || []).forEach(function(it){
       var c = o[it.cabang] = o[it.cabang] || {};
-      var w = c[it.pekan] = c[it.pekan] || {};
+      var pn = (it.tanggal && it.tanggal.length >= 10 && it.tanggal.slice(0,7) === (it.bulan || it.tanggal.slice(0,7))) ? pekanOfDay(it.tanggal.slice(0,7), +it.tanggal.slice(8,10)) : it.pekan;
+      it.pekan = pn;
+      var w = c[pn] = c[pn] || {};
       (w[it.kegiatan] = w[it.kegiatan] || []).push(it);
     });
     return o;
@@ -20900,7 +21198,7 @@ html .mk-scope .mk-rb .mk-anl{margin:0;padding-left:20px;font-size:12.8px;line-h
   var RULES_HTML = '<div class="mk-ans"><b>Cara mengisi</b></div>' +
     '<ol class="mk-anl"><li>Tekan <b>Isi laporan</b> pada kegiatan yang sudah dilakukan.</li><li>Isi tanggal dan catatan singkat.</li><li>Upload <b>1 foto bukti</b>: screenshot chat foto-foto kegiatan yang sudah dibagikan di grup <b>All Karyawan</b>.</li><li>Tekan <b>Kirim laporan</b>.</li></ol>' +
     '<div class="mk-ans"><b>Aturan</b></div>' +
-    '<ul class="mk-anl"><li>Target tiap pekan: Sebar Brosur, SMM, FU Nasabah Lunas, FU Nasabah Lama, FU Rejected, masing-masing minimal 1x.</li><li>Foto bukti wajib, 1 foto per laporan.</li><li>Tanggal kegiatan tidak boleh tanggal yang akan datang.</li><li>Lebih dari 1x dalam sepekan? Boleh ditambah lewat <b>Tambah lagi</b>.</li><li>Pekan 1 = tgl 1–7 · Pekan 2 = 8–14 · Pekan 3 = 15–21 · Pekan 4 = 22–akhir bulan.</li><li>Laporan yang salah bisa dihapus lalu diisi ulang.</li></ul>';
+    '<ul class="mk-anl"><li>Target tiap pekan: Sebar Brosur, SMM, FU Nasabah Lunas, FU Nasabah Lama, FU Rejected, masing-masing minimal 1x.</li><li>Foto bukti wajib, 1 foto per laporan.</li><li>Tanggal kegiatan tidak boleh tanggal yang akan datang.</li><li>Lebih dari 1x dalam sepekan? Boleh ditambah lewat <b>Tambah lagi</b>.</li><li>Pekan mengikuti pekan di Omset Harian (Senin–Minggu, maksimal 4 pekan per bulan); rentang tanggalnya tampil di tiap pekan.</li><li>Laporan yang salah bisa dihapus lalu diisi ulang.</li></ul>';
   document.addEventListener("click", function(e){
     var t = e.target.closest && e.target.closest("#mkRulesT"); if(!t) return;
     var b = $("mkRulesB"); var on = !b.classList.contains("on"); b.classList.toggle("on", on); t.classList.toggle("on", on); t.setAttribute("aria-expanded", on ? "true" : "false");
@@ -21410,6 +21708,206 @@ html .bkj-exn{margin:0;padding:8px 14px 12px;font-size:11.5px;color:#6b7690 !imp
     }
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<style id="kr-css">html .kd-kr{display:flex !important;flex-direction:column;gap:8px;width:100% !important;max-width:none !important;grid-column:1/-1;flex:1 1 100%;align-self:stretch;box-sizing:border-box}
+html .kd-kr .kr-big{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+html .kd-kr .kr-big.ok{color:#15803D} html .kd-kr .kr-big.bad{color:#DC2626}
+html .kd-kr .kr-li{font-size:12.5px;color:#5B667A;margin-top:2px}
+html .kr-ov{position:fixed;inset:0;z-index:100000;background:rgba(8,15,40,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+html .kr-box{background:var(--mk-surface);color:var(--mk-ink);border-radius:18px;width:100%;max-width:620px;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+html .kr-box *{box-sizing:border-box}
+html .kr-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+html .kr-h b{font-size:16px;display:block} html .kr-h small{color:var(--mk-mute);font-size:12.5px}
+html .kr-x{cursor:pointer;padding:7px 14px;border-radius:10px;background:var(--mk-tint);border:1px solid var(--mk-line);font-size:12.5px;font-weight:700;user-select:none}
+html .kr-lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mute);margin:12px 0 6px}
+html .kr-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
+html .kr-d{cursor:pointer;border:1.5px solid var(--mk-line);border-radius:11px;padding:6px 4px;text-align:center;background:var(--mk-surface);user-select:none}
+html .kr-d b{display:block;font-size:13px} html .kr-d span{display:block;font-size:11px;color:var(--mk-mute)}
+html .kr-d.on{border-color:var(--mk-brand);background:var(--mk-brand-bg)}
+html .kr-d.fix{border-color:#F59E0B} html .kr-d.fut{opacity:.35;pointer-events:none} html .kr-d.off span{opacity:.6}
+html .kr-f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+html .kr-f label{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mk-mute);display:block;margin-bottom:4px}
+html .kr-f input,html .kr-al{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--mk-line);background:var(--mk-surface);color:var(--mk-ink);font-size:15px;font-weight:700;font-family:inherit}
+html .kr-al{font-size:13px;font-weight:500;margin-top:8px}
+html .kr-tot{margin-top:10px;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--mk-tint);font-size:13px}
+html .kr-tot b{font-size:16px}
+html .kr-save{margin-top:12px;cursor:pointer;text-align:center;padding:12px;border-radius:12px;background:var(--mk-brand);color:#fff;font-weight:800;font-size:14px;user-select:none}
+html .kr-save.dis{opacity:.5;pointer-events:none}
+html .kr-msg{margin-top:10px;font-size:13px;padding:9px 12px;border-radius:10px}
+html .kr-msg.ok{background:var(--mk-ok-bg);color:var(--mk-ok)} html .kr-msg.err{background:var(--mk-bad-bg);color:var(--mk-bad)}
+html .kr-note{font-size:12px;color:var(--mk-mute);margin-top:8px;line-height:1.4}
+/* halaman KC */
+html .kr-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+html .kr-tile{background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:14px;padding:12px 14px;box-shadow:var(--mk-shadow)}
+html .kr-tile small{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mute)}
+html .kr-tile b{display:block;font-size:24px;margin-top:3px} html .kr-tile em{font-style:normal;font-size:12px;color:var(--mk-mute)}
+html .kr-card{background:var(--mk-surface);border:1px solid var(--mk-line);border-radius:16px;box-shadow:var(--mk-shadow);overflow:hidden}
+html .kr-card>h4{margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--mk-line);background:var(--mk-tint)}
+html .kr-r{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--mk-line);flex-wrap:wrap}
+html .kr-r:last-child{border-bottom:0}
+html .kr-r .kc{font-weight:800;min-width:76px}
+html .kr-n{font-size:20px;font-weight:800;min-width:54px} html .kr-n.bad{color:var(--mk-bad)} html .kr-n.ok{color:var(--mk-ok)}
+html .kr-ppl{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+html .kr-pp{padding:3px 10px;border-radius:99px;background:var(--mk-brand-bg);color:var(--mk-brand);font-size:12px;font-weight:700}
+html .kr-sm{font-size:12px;color:var(--mk-mute)}
+html .kr-hi{padding:12px 16px;border-bottom:1px solid var(--mk-line);font-size:13px;line-height:1.5}
+html .kr-hi:last-child{border-bottom:0} html .kr-hi b{font-weight:800}
+html .kr-arrow{color:var(--mk-mute)}
+@media(max-width:560px){html .kr-f{grid-template-columns:1fr}}
+</style>
+<script id="kr-js">
+(function(){
+  if(window.__krInit) return; window.__krInit = 1;
+  var BLN = ["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  var BLNS = ["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+  var _ihd = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML");
+  function setH(el, h){ _ihd.set.call(el, h); }
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function p2(n){ return (n < 10 ? "0" : "") + n; }
+  function sess_(){ try{ return (typeof session !== "undefined" && session) ? session : {}; }catch(e){ return {}; } }
+  function aPin(){ var s = sess_(); return s.adminPin || s.sessionToken || ""; }
+  function fmtN(n){ n = Math.round(Number(n) || 0); try{ return n.toLocaleString("id-ID"); }catch(e){ return String(n); } }
+  function fmtDate(d){ d = String(d || ""); return d.length >= 10 ? (+d.slice(8,10) + " " + BLNS[+d.slice(5,7)-1] + " " + d.slice(0,4)) : d; }
+  function call_(name, args, ok, bad){
+    try{ var r = google.script.run.withSuccessHandler(ok).withFailureHandler(bad || function(){}); r[name].apply(r, args); }
+    catch(e){ (bad || function(){})(e); }
+  }
+  function monthOptions(){
+    var d = new Date(), out = [];
+    for(var i = 0; i < 4; i++){ var y = d.getFullYear(), m = d.getMonth() + 1 - i; while(m < 1){ m += 12; y--; } out.push(y + "-" + p2(m)); }
+    return out;
+  }
+
+  /* ============ DIALOG PERBAIKI OMSET (KC) ============ */
+  window.krOpen = function(cabang, monthLabel, onDone){
+    var old = $("krOv"); if(old && old.parentNode) old.parentNode.removeChild(old);
+    var ov = document.createElement("div"); ov.id = "krOv"; ov.className = "kr-ov mk-scope kdx";
+    ov.innerHTML = '<div class="kr-box"><div class="kr-h"><div><b>Perbaiki omset · ' + esc(cabang) + '</b><small>' + esc(monthLabel) + ' · pilih tanggal yang mau diperbaiki</small></div><div role="button" tabindex="0" class="kr-x" id="krX">Tutup</div></div><div id="krBody"><div class="kr-note">Memuat omset harian...</div></div></div>';
+    document.body.appendChild(ov);
+    var saved = 0, S = { days: [], sel: 0 };
+    function close(){ if(ov.parentNode) ov.parentNode.removeChild(ov); if(saved && typeof onDone === "function"){ try{ onDone(); }catch(e){} } }
+    ov.addEventListener("click", function(e){ if(e.target === ov) close(); });
+    $("krX").addEventListener("click", close);
+    function body(h){ setH($("krBody"), h); }
+    function drawDays(){
+      return '<div class="kr-lbl">Tanggal</div><div class="kr-days">' + S.days.map(function(d){
+        return '<div role="button" tabindex="0" class="kr-d' + (d.future ? ' fut' : '') + (d.koreksi ? ' fix' : '') + (d.libur ? ' off' : '') + (S.sel === d.day ? ' on' : '') + '" data-day="' + d.day + '"><b>' + d.day + '</b><span>' + (d.future ? '—' : fmtN(d.total)) + '</span></div>';
+      }).join("") + '</div><div class="kr-note">Garis oranye = tanggal yang pernah diperbaiki.</div>';
+    }
+    function drawForm(){
+      var d = null; S.days.forEach(function(x){ if(x.day === S.sel) d = x; });
+      if(!d) return '';
+      return '<div class="kr-lbl">Tanggal ' + d.day + ' · ubah angka</div><div class="kr-f">' +
+        '<div><label>GE</label><input id="krGe" type="number" inputmode="numeric" min="0" value="' + d.ge + '"></div>' +
+        '<div><label>GB</label><input id="krGb" type="number" inputmode="numeric" min="0" value="' + d.gb + '"></div>' +
+        '<div><label>GG</label><input id="krGg" type="number" inputmode="numeric" min="0" value="' + d.gg + '"></div></div>' +
+        '<div class="kr-tot"><span>Total tanggal ini: <span id="krTLama">' + fmtN(d.total) + '</span> <span class="kr-arrow">→</span></span><b id="krTBaru">' + fmtN(d.ge + d.gb + d.gg) + '</b></div>' +
+        '<input class="kr-al" id="krAl" type="text" maxlength="200" placeholder="Alasan (opsional), mis. salah ketik GB">' +
+        '<div role="button" tabindex="0" class="kr-save" id="krSave">Simpan perbaikan</div>' +
+        '<div class="kr-note">Perbaikan ini dicatat sebagai salah input Kepala Unit cabang ' + esc(cabang) + ' (dihitung per tanggal). Angka Rejected tidak berubah.</div>' +
+        '<div id="krMsg"></div>';
+    }
+    function paint(){ body(drawDays() + drawForm()); wire(); }
+    function num(id){ var v = Number(($(id) || {}).value); return isNaN(v) ? 0 : v; }
+    function wire(){
+      document.querySelectorAll("#krBody .kr-d").forEach(function(el){
+        function pick(){ S.sel = +el.getAttribute("data-day"); paint(); }
+        el.addEventListener("click", pick);
+        el.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); pick(); } });
+      });
+      ["krGe","krGb","krGg"].forEach(function(id){ var el = $(id); if(el) el.addEventListener("input", function(){ var t = $("krTBaru"); if(t) t.textContent = fmtN(num("krGe") + num("krGb") + num("krGg")); }); });
+      var sv = $("krSave");
+      if(sv){
+        function go(){
+          var d = null; S.days.forEach(function(x){ if(x.day === S.sel) d = x; });
+          var ge = num("krGe"), gb = num("krGb"), gg = num("krGg");
+          var msg = $("krMsg");
+          if(ge < 0 || gb < 0 || gg < 0){ setH(msg, '<div class="kr-msg err">Angka tidak boleh negatif.</div>'); return; }
+          if(ge === d.ge && gb === d.gb && gg === d.gg){ setH(msg, '<div class="kr-msg err">Belum ada angka yang diubah.</div>'); return; }
+          sv.classList.add("dis"); sv.textContent = "Menyimpan...";
+          call_("koreksiOmsetAdmin", [aPin(), cabang, d.tanggal, ge, gb, gg, ($("krAl") || {}).value || ""], function(r){
+            if(!r || r.status !== "OK"){ sv.classList.remove("dis"); sv.textContent = "Simpan perbaikan"; setH(msg, '<div class="kr-msg err">' + esc((r && r.reason) || "Gagal menyimpan.") + '</div>'); return; }
+            saved++; d.ge = ge; d.gb = gb; d.gg = gg; d.total = ge + gb + gg; d.koreksi = true;
+            paint();
+            setH($("krMsg"), '<div class="kr-msg ok">Tersimpan. Total tanggal ' + d.day + ': ' + fmtN(r.totalLama) + ' → ' + fmtN(r.totalBaru) + '. Total bulan sekarang ' + fmtN(r.totalBulan) + '. Pilih tanggal lain kalau masih ada yang salah, atau tutup untuk melihat selisih terbaru.</div>');
+          }, function(){ sv.classList.remove("dis"); sv.textContent = "Simpan perbaikan"; setH(msg, '<div class="kr-msg err">Gagal terhubung. Coba lagi.</div>'); });
+        }
+        sv.addEventListener("click", go);
+        sv.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); } });
+      }
+    }
+    call_("getOmsetBulanKoreksi", [aPin(), cabang, monthLabel], function(r){
+      if(!r || r.status !== "OK"){ body('<div class="kr-msg err">' + esc((r && r.reason) || "Gagal memuat omset.") + '</div>'); return; }
+      S.days = r.days || []; paint();
+    }, function(){ body('<div class="kr-msg err">Gagal terhubung. Coba lagi.</div>'); });
+  };
+
+  /* ============ HALAMAN KC: SALAH INPUT OMSET ============ */
+  var A = { bulan: "", inited: false };
+  function aShell(){
+    var root = $("krAdminRoot"); if(!root || A.inited) return; A.inited = true;
+    var opts = monthOptions().map(function(b){ return '<option value="' + b + '">' + BLN[+b.slice(5,7)-1] + ' ' + b.slice(0,4) + '</option>'; }).join("");
+    setH(root, '<div class="mk-head"><p class="mk-sub">Daftar Kepala Unit yang salah input omset dan sudah diperbaiki KC, lengkap dengan jumlahnya. Perbaikan dilakukan dari Dashboard → Cek Selisih → klik cabang yang Beda.</p>' +
+      '<div class="mk-ctl"><select class="mk-sel" id="krABulan" aria-label="Bulan">' + opts + '</select></div></div>' +
+      '<div class="kr-tiles" id="krATiles"></div><div class="kr-card" id="krARank"></div><div class="kr-card" id="krAHist"></div>');
+    A.bulan = monthOptions()[0];
+    $("krABulan").addEventListener("change", function(){ A.bulan = this.value; aLoad(); });
+  }
+  function aLoad(){
+    aShell(); var t = $("krATiles"); if(!t) return;
+    setH($("krARank"), '<h4>Salah input per cabang</h4><div class="kr-hi">Memuat...</div>'); setH($("krAHist"), "");
+    call_("getKoreksiOmsetAdmin", [aPin(), A.bulan], function(r){
+      if(!r || r.status !== "OK"){ setH($("krARank"), '<h4>Salah input per cabang</h4><div class="kr-hi">' + esc((r && r.reason) || "Gagal memuat.") + '</div>'); return; }
+      var rg = r.ringkas || [], tot = 0, top = null;
+      rg.forEach(function(x){ tot += x.kaliBulan; if(x.kaliBulan > 0 && (!top || x.kaliBulan > top.kaliBulan)) top = x; });
+      setH(t, '<div class="kr-tile"><small>Salah input bulan ini</small><b>' + tot + ' kali</b><em>' + rg.filter(function(x){ return x.kaliBulan > 0; }).length + ' dari ' + rg.length + ' cabang</em></div>' +
+        '<div class="kr-tile"><small>Paling sering</small><b>' + (top ? esc(top.cabang) : '—') + '</b><em>' + (top ? (top.kaliBulan + ' kali bulan ini') : 'Tidak ada salah input') + '</em></div>');
+      var sorted = rg.slice().sort(function(a, b){ return b.kaliBulan - a.kaliBulan || b.kaliSemua - a.kaliSemua; });
+      setH($("krARank"), '<h4>Salah input per cabang</h4>' + sorted.map(function(x){
+        return '<div class="kr-r"><span class="kc">' + esc(x.cabang) + '</span><span class="kr-n ' + (x.kaliBulan ? 'bad' : 'ok') + '">' + x.kaliBulan + ' kali</span>' +
+          '<div class="kr-ppl">' + (x.orang.length ? x.orang.map(function(o){ return '<span class="kr-pp">' + esc(o.nama) + ' · ' + o.kali + 'x</span>'; }).join("") : '<span class="kr-sm">Tidak ada salah input bulan ini</span>') + '</div>' +
+          '<span class="kr-sm">Semua bulan: ' + x.kaliSemua + ' kali' + (x.terakhir ? ' · terakhir ' + fmtDate(x.terakhir) : '') + '</span></div>';
+      }).join(""));
+      var h = r.riwayat || [];
+      setH($("krAHist"), '<h4>Riwayat perbaikan</h4>' + (h.length ? h.map(function(x){
+        return '<div class="kr-hi"><b>' + esc(x.cabang) + '</b> · tanggal ' + fmtDate(x.tanggal) + ' · <b>' + fmtN(x.totalLama) + ' → ' + fmtN(x.totalBaru) + '</b><br>' +
+          '<span class="kr-sm">GE ' + fmtN(x.geLama) + '→' + fmtN(x.geBaru) + ' · GB ' + fmtN(x.gbLama) + '→' + fmtN(x.gbBaru) + ' · GG ' + fmtN(x.ggLama) + '→' + fmtN(x.ggBaru) + '</span><br>' +
+          '<span class="kr-sm">Diinput: ' + esc(x.oleh || ('Kepala Unit ' + x.cabang)) + ' · diperbaiki: ' + esc(x.koreksiOleh || 'KC') + ' · ' + esc(x.waktu) + (x.alasan ? ' · "' + esc(x.alasan) + '"' : '') + '</span></div>';
+      }).join("") : '<div class="kr-hi">Belum ada perbaikan di bulan ini.</div>'));
+    }, function(){ setH($("krARank"), '<h4>Salah input per cabang</h4><div class="kr-hi">Gagal terhubung.</div>'); });
+  }
+
+  /* ============ KARTU DI DASHBOARD KEPALA UNIT ============ */
+  var KD = { data: null, ts: 0, busy: false, err: "" };
+  function kCab(){ return sess_().cabang || ""; }
+  function kPin(){ var s = sess_(); return s.cabangPin || s.sessionToken || ""; }
+  function kdBuild(){
+    var bl = BLN[new Date().getMonth()];
+    if(!KD.data) return '<div class="kd-k-row"><span class="kd-k">Salah input omset · ' + bl + '</span></div><div class="kd-sub">' + (KD.err ? 'Gagal memuat' : 'Memuat...') + '</div>';
+    var n = KD.data.kali || 0, it = (KD.data.items || [])[0];
+    return '<div class="kd-k-row"><span class="kd-k">Salah input omset · ' + bl + '</span></div>' +
+      '<div class="kr-big ' + (n ? 'bad' : 'ok') + '">' + n + ' kali</div>' +
+      '<div class="kr-li">' + (n ? ('Terakhir diperbaiki KC: tanggal ' + fmtDate(it && it.tanggal) + ' (' + fmtN(it && it.totalLama) + ' → ' + fmtN(it && it.totalBaru) + '). Teliti lagi sebelum kirim omset.') : 'Tidak ada salah input bulan ini. Pertahankan.') + '</div>';
+  }
+  function kdPaint(){ var c = $("dashKanitKr"); if(c) _ihd.set.call(c, kdBuild()); }
+  function kdRefresh(){
+    if(KD.busy) return;
+    if(KD.data && Date.now() - KD.ts < 60000) return;
+    KD.busy = true;
+    call_("getKoreksiKanit", [kCab(), kPin()], function(r){
+      KD.busy = false;
+      if(!r || r.status !== "OK"){ KD.err = "gagal"; kdPaint(); return; }
+      KD.data = r; KD.ts = Date.now(); KD.err = ""; kdPaint();
+    }, function(){ KD.busy = false; KD.err = "gagal"; kdPaint(); });
+  }
+  window.__krKanitDashInner = function(){ setTimeout(kdPaint, 30); kdRefresh(); return kdBuild(); };
+
+  function wire(){
+    document.querySelectorAll('.tab-btn[data-tab="koreksi"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(aLoad, 0); }); });
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire); else wire();
 })();
 </script>
 </body>
