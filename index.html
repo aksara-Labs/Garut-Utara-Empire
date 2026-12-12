@@ -568,6 +568,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
           </button>
           <div class="admin-topbar-title" id="kanitTopbarTitle">Input Omset</div>
           <div class="admin-topbar-right">
+            <div class="admin-topbar-bell-wrap"><button type="button" class="admin-topbar-bell" id="kanitNotifBtn" aria-label="Notifikasi" title="Notifikasi"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span class="notif-badge" id="kanitNotifBadge" style="display:none;">0</span></button><div class="notif-panel" id="kanitNotifPanel"><div class="notif-panel-head">Notifikasi</div><div class="notif-panel-body" id="kanitNotifList"><div class="empty-log">Belum ada notifikasi.</div></div></div></div>
             <div class="topbar-user-group">
               <button type="button" class="kanit-profile-btn" id="kanitProfileBtn" title="Profil">
                 <span class="mini-av" id="kanitMiniAv">K</span>
@@ -7068,7 +7069,7 @@ function $el(id){ try{ return document.getElementById(id); }catch(e){ return nul
         '<div class="dash-selisih-row"><span class="k">Input Kanit</span><span class="v">'+fmt(row.kanitTotal)+'</span></div>'+
         '<div class="dash-selisih-row"><span class="k">Data Program</span><span class="v">'+fmt(row.programAktual)+'</span></div>'+
         '<div class="dash-selisih-row diff"><span class="k">Selisih (Kanit − Program)</span>'+selisihValHtml+'</div>'+
-        (korAttr ? '<div style="margin-top:8px;text-align:right"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#2563EB;color:#fff;font-size:12px;font-weight:700">Perbaiki omset</span></div>' : '')+
+        (korAttr ? '<div style="margin-top:8px;text-align:right"><span style="display:inline-block;padding:6px 14px;border-radius:999px;background:#2563EB;color:#fff !important;-webkit-text-fill-color:#fff !important;font-size:12px;font-weight:700">Perbaiki omset</span></div>' : '')+
       '</div>';
     }).join("");
   }
@@ -21713,13 +21714,13 @@ html .bkj-exn{margin:0;padding:8px 14px 12px;font-size:11.5px;color:#6b7690 !imp
 <style id="kr-css">html .kd-kr{display:flex !important;flex-direction:column;gap:8px;width:100% !important;max-width:none !important;grid-column:1/-1;flex:1 1 100%;align-self:stretch;box-sizing:border-box}
 html .kd-kr .kr-big{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
 html .kd-kr .kr-big.ok{color:#15803D} html .kd-kr .kr-big.bad{color:#DC2626}
-html .kd-kr .kr-li{font-size:12.5px;color:#5B667A;margin-top:2px}
+html .kd-kr .kr-li{font-size:13px;color:#5B667A;margin-top:2px}
 html .kr-ov{position:fixed;inset:0;z-index:100000;background:rgba(8,15,40,.55);display:flex;align-items:center;justify-content:center;padding:14px}
 html .kr-box{background:var(--mk-surface);color:var(--mk-ink);border-radius:18px;width:100%;max-width:620px;max-height:92vh;overflow:auto;padding:18px;box-shadow:0 24px 70px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
 html .kr-box *{box-sizing:border-box}
 html .kr-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
-html .kr-h b{font-size:16px;display:block} html .kr-h small{color:var(--mk-mute);font-size:12.5px}
-html .kr-x{cursor:pointer;padding:7px 14px;border-radius:10px;background:var(--mk-tint);border:1px solid var(--mk-line);font-size:12.5px;font-weight:700;user-select:none}
+html .kr-h b{font-size:16px;display:block} html .kr-h small{color:var(--mk-mute);font-size:13px}
+html .kr-x{cursor:pointer;padding:7px 14px;border-radius:10px;background:var(--mk-tint);border:1px solid var(--mk-line);font-size:13px;font-weight:700;user-select:none}
 html .kr-lbl{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mk-mute);margin:12px 0 6px}
 html .kr-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:6px}
 html .kr-d{cursor:pointer;border:1.5px solid var(--mk-line);border-radius:11px;padding:6px 4px;text-align:center;background:var(--mk-surface);user-select:none}
@@ -21755,6 +21756,23 @@ html .kr-hi{padding:12px 16px;border-bottom:1px solid var(--mk-line);font-size:1
 html .kr-hi:last-child{border-bottom:0} html .kr-hi b{font-weight:800}
 html .kr-arrow{color:var(--mk-mute)}
 @media(max-width:560px){html .kr-f{grid-template-columns:1fr}}
+/* ===== Dashboard Kepala Unit: baris bawah dipadatkan (Marketing + Salah input berdampingan) ===== */
+@layer uipolish{
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-mk{grid-column:1/5 !important;grid-row:6 !important;margin:0 !important;padding:11px 14px !important;gap:8px !important;min-height:0 !important;height:auto !important;align-self:stretch !important;max-height:none !important}
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-kr{grid-column:5/-1 !important;grid-row:6 !important;margin:0 !important;padding:11px 14px !important;gap:4px !important;min-height:0 !important;height:auto !important;align-self:stretch !important;max-height:none !important;justify-content:center !important}
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-mk .mk-dk{padding:4px 10px !important;font-size:12px !important}
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-mk .mk-dkl{gap:6px !important}
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-kr .kr-big{font-size:24px !important;line-height:1.1 !important}
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-kr .kr-li{font-size:12px !important;line-height:1.35 !important}
+@media (max-width:900px){
+:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-mk,:root[data-mode] #tab-kanitdashboard#tab-kanitdashboard .kd-kr{grid-column:1/-1 !important;grid-row:auto !important}
+}
+}
+/* ===== Tombol berlatar biru/hijau/navy: tulisan selalu putih ===== */
+html .kr-save,html .kr-save *,
+html [style*="background:#2563EB"],html [style*="background:#2563EB"] *,
+html [style*="background:#16A34A"],html [style*="background:#16A34A"] *,
+html [style*="background:#0F172A"],html [style*="background:#0F172A"] *{color:#fff !important;-webkit-text-fill-color:#fff !important}
 </style>
 <script id="kr-js">
 (function(){
@@ -21903,6 +21921,76 @@ html .kr-arrow{color:var(--mk-mute)}
     }, function(){ KD.busy = false; KD.err = "gagal"; kdPaint(); });
   }
   window.__krKanitDashInner = function(){ setTimeout(kdPaint, 30); kdRefresh(); return kdBuild(); };
+
+
+  /* ============ KEPALA UNIT: POP UP + NOTIFIKASI PERBAIKAN OMSET ============ */
+  var KN = { sig: "", list: [], dis: [] };
+  try{ KN.dis = JSON.parse(localStorage.getItem("krKanitDis") || "[]"); }catch(e){ KN.dis = []; }
+  function knSaveDis(){ try{ localStorage.setItem("krKanitDis", JSON.stringify(KN.dis.slice(-200))); }catch(e){} }
+  function knItemHtml(it){
+    return '<div class="kr-hi" style="border:1px solid var(--mk-line);border-radius:12px;margin-bottom:8px">' +
+      '<b>Tanggal ' + fmtDate(it.tanggal) + '</b><br>' +
+      'Kamu input <b style="color:var(--mk-bad)">' + fmtN(it.totalLama) + '</b>, seharusnya <b style="color:var(--mk-ok)">' + fmtN(it.totalBaru) + '</b><br>' +
+      '<span class="kr-sm">GE ' + fmtN(it.geLama) + ' → ' + fmtN(it.geBaru) + ' · GB ' + fmtN(it.gbLama) + ' → ' + fmtN(it.gbBaru) + ' · GG ' + fmtN(it.ggLama) + ' → ' + fmtN(it.ggBaru) + '</span>' +
+      (it.alasan ? '<br><span class="kr-sm">Catatan KC: ' + esc(it.alasan) + '</span>' : '') + '</div>';
+  }
+  function knPopup(items, ackAfter){
+    var old = $("krKnOv"); if(old && old.parentNode) old.parentNode.removeChild(old);
+    if(!items || !items.length) return;
+    var ov = document.createElement("div"); ov.id = "krKnOv"; ov.className = "kr-ov mk-scope kdx";
+    ov.innerHTML = '<div class="kr-box"><div class="kr-h"><div><b>Ada salah input omset</b><small>Sudah diperbaiki oleh Kepala Cabang</small></div></div>' +
+      '<div class="kr-lbl">Rincian perbaikan</div>' + items.map(knItemHtml).join("") +
+      '<div class="kr-msg" style="background:var(--mk-brand-bg);color:var(--mk-brand);line-height:1.5"><b>Pesan untuk kamu:</b> mohon lebih teliti saat input omset. Sebelum menekan Kirim, cek lagi angka GE, GB, GG dengan data di program, dan pastikan tanggalnya benar. Salah input akan tercatat dan terlihat oleh Kepala Cabang.</div>' +
+      '<div role="button" tabindex="0" class="kr-save" id="krKnOk">Saya mengerti</div></div>';
+    document.body.appendChild(ov);
+    function ok(){
+      if(ov.parentNode) ov.parentNode.removeChild(ov);
+      if(ackAfter) call_("ackKoreksiKanit", [kCab(), kPin()], function(){}, function(){});
+    }
+    $("krKnOk").addEventListener("click", ok);
+    $("krKnOk").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); ok(); } });
+  }
+  function knRender(){
+    var btn = $("kanitNotifBtn"), badge = $("kanitNotifBadge"), list = $("kanitNotifList");
+    if(!btn) return;
+    var items = KN.list.filter(function(it){ return KN.dis.indexOf(it.id) < 0; });
+    if(badge){ if(items.length){ badge.style.display = "flex"; badge.textContent = items.length > 99 ? "99+" : String(items.length); } else badge.style.display = "none"; }
+    if(!list) return;
+    if(!items.length){ _ihd.set.call(list, '<div class="empty-log" style="padding:14px;">Belum ada notifikasi.</div>'); return; }
+    _ihd.set.call(list, items.map(function(it, i){
+      return '<div class="notif-item" data-i="' + i + '"><div class="ni-title">Salah input omset tanggal ' + fmtDate(it.tanggal) + '</div>' +
+        '<div class="ni-body">Kamu input ' + fmtN(it.totalLama) + ', seharusnya ' + fmtN(it.totalBaru) + '. Mohon lebih teliti saat input.</div><div class="ni-time">' + esc(it.waktu) + '</div></div>';
+    }).join(""));
+    list.querySelectorAll(".notif-item").forEach(function(el){
+      el.addEventListener("click", function(){
+        var it = items[+el.getAttribute("data-i")]; if(!it) return;
+        var pn = $("kanitNotifPanel"); if(pn) pn.classList.remove("open");
+        KN.dis.push(it.id); knSaveDis(); knRender();
+        knPopup([it], false);
+      });
+    });
+  }
+  function knLoad(){
+    call_("getKoreksiKanit", [kCab(), kPin()], function(r){
+      if(!r || r.status !== "OK") return;
+      KN.list = r.notif || []; knRender();
+      if(r.belum && r.belum.length) knPopup(r.belum, true);
+    }, function(){});
+  }
+  function knWatch(){
+    var s = sess_();
+    if(!s.cabang || s.adminPin){ KN.sig = ""; return; }
+    var sig = s.cabang + "|" + (s.loginAt || "") + "|" + (s.nama || "");
+    if(sig === KN.sig) return;
+    KN.sig = sig; setTimeout(knLoad, 800);
+  }
+  setInterval(knWatch, 2000);
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest && e.target.closest("#kanitNotifBtn"), pn = $("kanitNotifPanel");
+    if(!pn) return;
+    if(btn){ pn.classList.toggle("open"); return; }
+    if(pn.classList.contains("open") && !(e.target.closest && e.target.closest("#kanitNotifPanel"))) pn.classList.remove("open");
+  });
 
   function wire(){
     document.querySelectorAll('.tab-btn[data-tab="koreksi"]').forEach(function(b){ b.addEventListener("click", function(){ setTimeout(aLoad, 0); }); });
