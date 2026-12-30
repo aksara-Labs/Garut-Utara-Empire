@@ -18431,7 +18431,8 @@ function loadAdminBertugas(){
       {k:5,text:"Feedback Audit",day:last,ket:"akhir bulan"},
       {k:K_BERSIH_,text:"Penilaian Kebersihan Cabang",ket:"Sabtu minggu ke-2",subs:true,day:1+(6-new Date(y,m,1).getDay()+7)%7+7},
       {k:7,text:"Penutupan Kas Kecil",ket:"semua cabang aktif",subs:true,from:last-1,day:new Date(y,m,last).getDay()===0?last-1:last},
-      {k:8,text:"Set Kirim Lelang",ket:"semua cabang aktif",subs:true,from:tglLelang_(y,m),day:last-1}
+      {k:8,text:"Set Kirim Lelang",ket:"semua cabang aktif",subs:true,from:tglLelang_(y,m),day:last-1},
+      {k:9,text:"Acc Jadwal Shift",ket:"semua cabang aktif",subs:true,from:25,day:new Date(y,m,last).getDay()===0?last-1:last}
     ].map(function(w){
       var o={id:"wajib_"+y+"-"+pad2_(m+1)+"_"+w.k, text:w.text, done:false, wajib:true,
         ket:w.ket, at:new Date(y,m,1,0,0,w.k).getTime()};
@@ -18487,7 +18488,7 @@ function loadAdminBertugas(){
   }
 
   function isGroup_(x){
-    return !!(x && x.wajib && (Array.isArray(x.subs) || /_[678]$/.test(String(x.id||""))));
+    return !!(x && x.wajib && (Array.isArray(x.subs) || /_[6789]$/.test(String(x.id||""))));
   }
   /* samakan sub-cabang dengan cabang aktif & hitung status induk. true = ada perubahan */
   function syncSubs_(item){
@@ -18581,6 +18582,31 @@ function loadAdminBertugas(){
     }
     return dueChip_(item);
   }
+  window.__todoToggleG=function(id,c){ toggleTodo(id,c); };
+  function accSet_(id,kode,ok){
+    var list=loadLocalTodos();
+    list.forEach(function(x){
+      if(x.id!==id || !Array.isArray(x.subs)) return;
+      x.subs.forEach(function(s){ if(s.k===kode){ s.done=ok; s.tolak=!ok; } });
+      x.done=x.subs.length>0 && x.subs.every(function(s){ return !!s.done; });
+      x.updatedAt=Date.now();
+    });
+    saveLocalTodos(list); renderTodos(); scheduleTodoSync();
+  }
+  window.__accDone=function(id,kode){ accSet_(id,kode,true); };
+  window.__accTolak=function(id,kode){ accSet_(id,kode,false); };
+  window.__accJadwal=function(id,kode,checked,el){
+    if(!checked){ if(kode) toggleSub(id,kode,false); else toggleTodo(id,false); return; }
+    el.checked=false;
+    if(!kode){
+      var it=loadLocalTodos().filter(function(x){ return x.id===id; })[0];
+      var belum=((it&&it.subs)||[]).filter(function(s){ return !s.done; })[0];
+      if(!belum) return; kode=belum.k;
+    }
+    if(window.__todoClose) window.__todoClose();
+    var nav=document.querySelector('.admin-nav-btn[data-tab="cekjadwal"]'); if(nav) nav.click();
+    setTimeout(function(){ if(window.cjBukaAcc) window.cjBukaAcc(id,kode); },150);
+  };
   function rowPlain_(item){
     return '<div class="todo-item'+(item.done?" done":"")+'">'+
       '<input type="checkbox" '+(item.done?"checked":"")+' onchange="window.__todoToggle(\''+item.id+'\', this.checked)">'+
@@ -18594,12 +18620,12 @@ function loadAdminBertugas(){
     var open=openGroups_[item.id]!==false;
     var inner=subs.length ? subs.map(function(s){
       return '<label class="todo-sub'+(s.done?" done":"")+'">'+
-        '<input type="checkbox" '+(s.done?"checked":"")+' onchange="window.__todoSub(\''+item.id+'\',\''+esc(s.k)+'\', this.checked)">'+
-        '<span>'+esc(s.k)+'</span></label>';
+        '<input type="checkbox" '+(s.done?"checked":"")+' onchange="'+(/_9$/.test(item.id)?'window.__accJadwal':'window.__todoSub')+'(\''+item.id+'\',\''+esc(s.k)+'\', this.checked, this)">'+
+        '<span>'+esc(s.k)+'</span>'+(!s.done&&s.tolak?'<em class="acc-tolak" data-keepcolor>Ditolak</em>':'')+'</label>';
     }).join("") : '<div class="todo-empty">Belum ada cabang aktif.</div>';
     return '<div class="todo-group'+(item.done?" done":"")+(open?" is-open":"")+'">'+
       '<div class="todo-group-head">'+
-        '<input type="checkbox" '+(item.done?"checked":"")+' onchange="window.__todoToggle(\''+item.id+'\', this.checked)">'+
+        '<input type="checkbox" '+(item.done?"checked":"")+' onchange="'+(/_9$/.test(item.id)?'window.__accJadwal':'window.__todoToggleG')+'(\''+item.id+'\', '+(/_9$/.test(item.id)?'\'\', ':'')+'this.checked, this)">'+
         '<span class="todo-text">'+esc(item.text)+'</span>'+periodChip_(item)+soonChip_(item)+
         '<span class="todo-subcount'+(subs.length&&n===subs.length?" is-full":"")+'">'+n+'/'+subs.length+' cabang</span>'+
         '<button type="button" class="todo-expand" title="Buka / tutup" onclick="window.__todoExpand(\''+item.id+'\')">›</button>'+
@@ -18693,7 +18719,7 @@ function loadAdminBertugas(){
   }
   function deleteTodo(id){
     var list=loadLocalTodos();
-    if(/^wajib_\d{4}-\d{2}_[78]$/.test(String(id))){
+    if(/^wajib_\d{4}-\d{2}_[789]$/.test(String(id))){
       try{ var h=JSON.parse(localStorage.getItem("gue_todo_wajib_del")||"[]"); h.push(String(id)); localStorage.setItem("gue_todo_wajib_del", JSON.stringify(h.slice(-24))); }catch(e){}
     }
     var mm=/^wajib_\d{4}-\d{2}_c([a-z0-9]+)$/i.exec(String(id));
@@ -23121,7 +23147,7 @@ function isi(){
  const ym=$('month').value;if(!ym)return;
  $('holidays').value=(LIBUR[ym]||[]).join(', ');$('auction').value=$('meeting').value='';$('result').hidden=true;tampil();
  server('getJadwalAgenda',r=>{if($('month').value!==ym)return;
-  if(!cabang.length){cabang=r.cabang;$('branch').replaceChildren(...cabang.map(x=>new Option(x,x)))}
+  if(!cabang.length){cabang=r.cabang;$('branch').replaceChildren(...cabang.map(x=>new Option(x,x)));if(acc)$('branch').value=acc.kode}
   agenda=r.data;const a=agenda[$('branch').value];$('auction').value=a&&a.lelang||'';$('meeting').value=a&&a.meeting||'';
   info(LIBUR[ym]?'':'Daftar libur tahun ini belum tersedia, isi tanggal merah manual.');tampil();
  },info,ym);
@@ -23167,6 +23193,25 @@ $('agSave').onclick=()=>{
  $('agSave').disabled=true;$('agMsg').textContent='Menyimpan...';
  server('saveJadwalAgenda',()=>{const c=Object.keys(data)[0];try{localStorage.setItem('gue_lelang_'+$('agMonth').value,data[c].lelang||99)}catch(e){}isiAgenda();setTimeout(()=>$('agMsg').textContent='Tersimpan.',600)},t=>{$('agMsg').textContent=t;$('agSave').disabled=false},$('agMonth').value,data);
 };
+let acc=null;
+window.cjBukaAcc=(id,kode)=>{
+ const m=/^wajib_(\d{4})-(\d{2})_9$/.exec(id);if(!m)return;
+ const d=new Date(+m[1],+m[2],1),ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ acc={id,kode,ym};
+ if(![...$('branch').options].some(o=>o.value===kode))$('branch').append(new Option(kode,kode));
+ $('branch').value=kode;$('month').value=ym;$('paste').value='';report='';isi();$('paste').focus();
+};
+function tombolAcc(box,n){
+ if(!acc||$('branch').value!==acc.kode||$('month').value!==acc.ym)return;
+ const b=el('button',n?'Tetap approve '+acc.kode+' ('+n+' tanggal bermasalah)':'Approve jadwal '+acc.kode,'cj-acc'+(n?' warn':''));b.type='button';
+ b.onclick=()=>{if(n&&!confirm('Masih ada '+n+' tanggal bermasalah. Tetap approve?'))return;
+  window.__accDone(acc.id,acc.kode);acc=null;b.disabled=true;b.textContent='Sudah di-approve ✓';
+  const t=document.getElementById('adminTodoBtn');if(t)t.click()};
+ const x=el('button','Tolak jadwal '+acc.kode,'cj-acc no');x.type='button';
+ x.onclick=()=>{window.__accTolak(acc.id,acc.kode);acc=null;x.disabled=b.disabled=true;x.textContent='Ditolak';
+  const t=document.getElementById('adminTodoBtn');if(t)t.click()};
+ box.prepend(b,x);
+}
 window.cjBukaAgenda=ym=>{document.getElementById('cabangAgendaCard').click();$('agMonth').value=ym||depan();isiAgenda()};
 document.getElementById('cabangAgendaCard').addEventListener('click',()=>{if(!$('agMonth').value){$('agMonth').value=depan();isiAgenda()}});
 document.querySelectorAll('.tab-btn[data-tab="cekjadwal"]').forEach(b=>b.addEventListener('click',()=>{if(!$('month').value)$('month').value=depan();isi()}));
@@ -23240,6 +23285,7 @@ $('check').onclick=()=>{
   let branch=$('branch').value.trim(),label=$('month').value;let otherIssues=issues.map(([d,p])=>[d,p.filter(x=>x!=='2 OFF di hari biasa belum boleh sebelum tanggal prioritas penuh.')]).filter(x=>x[1].length);
   report=(branch?branch+' – ':'')+label+'\n'+(issues.length?'Mohon revisi berikut.':'Jadwal aman sesuai aturan wajib.');if(otherIssues.length)report+='\n'+otherIssues.map(([d,p])=>'Tanggal '+d+': '+p.join(' ')).join('\n');if(maxOff===2&&priorityShort.length)report+='\n'+priorityNote;
   $('copyActions').hidden=false;
+  tombolAcc(box,issues.length);
  }catch(e){box.append(el('div','Data belum dapat diperiksa. '+e.message,'issue'));}
 };
 $('clear').onclick=()=>{$('paste').value='';$('result').hidden=true;report='';$('paste').focus()};
@@ -23323,6 +23369,19 @@ html:root #todoModal:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#
 html:root #todoModal:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) summary.todo-sec-title::before{content:"▸"}
 html:root #todoModal:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) details[open]>summary.todo-sec-title::before{content:"▾"}
 html:root #todoModal:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) details.todo-section>.todo-list{margin-top:8px}
+}
+</style>
+<style id="acc-css">
+@layer uipolish{
+html:root .cjx:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .cj-acc{display:block;width:100%;margin:0 0 14px;padding:13px 18px;border:0;border-radius:12px;background:#15803D!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px;font-weight:800;cursor:pointer}
+html:root .cjx:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .cj-acc.warn{background:#B45309!important}
+html:root .cjx:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .cj-acc:disabled{opacity:.7;cursor:default}
+}
+</style>
+<style id="tolak-css">
+@layer uipolish{
+html:root:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .cjx .cj-acc.no{background:transparent!important;border:2px solid #DC2626!important;color:#DC2626!important;-webkit-text-fill-color:#DC2626!important}
+html:root:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #todoModal .acc-tolak{margin-left:auto;font-style:normal;font-size:11px;font-weight:800;color:#DC2626!important;-webkit-text-fill-color:#DC2626!important}
 }
 </style>
 </body>
