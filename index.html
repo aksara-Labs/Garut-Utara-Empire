@@ -800,6 +800,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
 
     <div class="panel subpanel" id="tab-kanitaudit">
       <div class="filter-row-compact" id="kanitAuditFilterRow" style="align-items:flex-end;">
+        <div class="field"><label>Tahun</label><select id="kanitAuditTahun"></select></div>
         <div class="field"><label>Bulan mulai</label><select id="kanitAuditBulanMulai"></select></div>
         <div class="field"><label>Bulan akhir</label><select id="kanitAuditBulanAkhir"></select></div>
         <div class="field"><label>Petugas</label><select id="kanitAuditPetugas"><option value="SEMUA">Semua</option></select></div>
@@ -1783,6 +1784,7 @@ html:has(body.so-lock),body.so-lock,body.so-lock .admin-shell,body.so-lock .admi
       <div id="auditMainView">
       <div class="filter-row-compact" id="auditFilterRow" style="align-items:flex-end;">
         <div class="field"><label>Cabang</label><select id="auditCabang"><option value="SEMUA">Semua Cabang</option></select></div>
+        <div class="field"><label>Tahun</label><select id="auditTahun"></select></div>
         <div class="field"><label>Bulan mulai</label><select id="auditBulanMulai"></select></div>
         <div class="field"><label>Bulan akhir</label><select id="auditBulanAkhir"></select></div>
         <div class="field"><label>Petugas</label><select id="auditPetugas"><option value="SEMUA">Semua</option></select></div>
@@ -13052,9 +13054,9 @@ function applyRejectedAlasanFilter_(which){
       bulanAkhir: document.getElementById("auditBulanAkhir").value,
       petugas: document.getElementById("auditPetugas").value,
       tipe: tipeEl ? tipeEl.value : "Pelanggaran",
-      tahun: "2026"
+      tahun: document.getElementById("auditTahun").value || String(new Date().getFullYear())
     };
-    var key = cKey(["auditAdmin_v3", filters.cabang, filters.bulanMulai, filters.bulanAkhir, filters.petugas, filters.tipe]);
+    var key = cKey(["auditAdmin_v3", filters.cabang, filters.bulanMulai, filters.bulanAkhir, filters.petugas, filters.tipe, filters.tahun]);
     var hadCache = false;
     if (!force) {
       var cached = cGet(key);
@@ -13100,9 +13102,9 @@ function applyRejectedAlasanFilter_(which){
       bulanAkhir: document.getElementById("kanitAuditBulanAkhir").value,
       petugas: document.getElementById("kanitAuditPetugas").value,
       tipe: tipeEl ? tipeEl.value : "Pelanggaran",
-      tahun: "2026"
+      tahun: document.getElementById("kanitAuditTahun").value || String(new Date().getFullYear())
     };
-    var key = cKey(["auditKanit_v3", session.cabang, filters.bulanMulai, filters.bulanAkhir, filters.petugas, filters.tipe]);
+    var key = cKey(["auditKanit_v3", session.cabang, filters.bulanMulai, filters.bulanAkhir, filters.petugas, filters.tipe, filters.tahun]);
     var hadCache = false;
     if (!force) {
       var cached = cGet(key);
@@ -18448,6 +18450,12 @@ function loadAdminBertugas(){
     }
     return v;
   }
+  /* tanggal merah / Minggu: maju ke hari kerja berikutnya */
+  function hariKerja_(y,m,t){
+    var libur=(window.LIBUR_NASIONAL||{})[y+"-"+pad2_(m+1)]||[];
+    while(new Date(y,m,t).getDay()===0 || libur.indexOf(t)>=0) t++;
+    return t;
+  }
   function wajibBaseDefs_(y,m){
     var secondSunday=(function(){ var d=new Date(y,m,1), off=(7-d.getDay())%7; return 1+off+7; })();
     var last=new Date(y,m+1,0).getDate();
@@ -18460,12 +18468,17 @@ function loadAdminBertugas(){
       {k:K_BERSIH_,text:"Penilaian Kebersihan Cabang",ket:"Sabtu minggu ke-2",subs:true,day:1+(6-new Date(y,m,1).getDay()+7)%7+7},
       {k:7,text:"Penutupan Kas Kecil",ket:"semua cabang aktif",subs:true,from:last-1,day:new Date(y,m,last).getDay()===0?last-1:last},
       {k:8,text:"Set Kirim Lelang",ket:"semua cabang aktif",subs:true,from:tglLelang_(y,m),day:last-1},
-      {k:9,text:"Acc Jadwal Shift",ket:"semua cabang aktif",subs:true,from:25,day:new Date(y,m,last).getDay()===0?last-1:last}
-    ].map(function(w){
+      {k:9,text:"Acc Jadwal Shift",ket:"semua cabang aktif",subs:true,from:25,day:new Date(y,m,last).getDay()===0?last-1:last},
+      {k:10,text:"BA Pergantian Air Uji",ket:"tgl 1",subs:true,only:true,from:hariKerja_(y,m,1),day:hariKerja_(y,m,1)},
+      {k:11,text:"BA Pergantian Air Uji",ket:"tgl 16",subs:true,only:true,from:hariKerja_(y,m,16),day:hariKerja_(y,m,16)}
+    ].concat((m===0||m===6)?[   /* jerigen: tiap Januari & Juli, deadline = pergantian air uji tgl 16 */
+      {k:12,text:"Pergantian Jerigen Air Uji",ket:"Januari & Juli",subs:true,from:1,day:hariKerja_(y,m,16)}
+    ]:[]).map(function(w){
       var o={id:"wajib_"+y+"-"+pad2_(m+1)+"_"+w.k, text:w.text, done:false, wajib:true,
         ket:w.ket, at:new Date(y,m,1,0,0,w.k).getTime()};
       if(w.day) o.due=y+"-"+pad2_(m+1)+"-"+pad2_(w.day);
       if(w.from!==undefined) o.from=w.from;
+      if(w.only) o.only=true;
       if(w.subs) o.subs=cabangAktif_().map(function(c){ return {k:c,done:false}; });
       return o;
     });
@@ -18516,7 +18529,7 @@ function loadAdminBertugas(){
   }
 
   function isGroup_(x){
-    return !!(x && x.wajib && (Array.isArray(x.subs) || /_[6789]$/.test(String(x.id||""))));
+    return !!(x && x.wajib && (Array.isArray(x.subs) || /_([6789]|1[012])$/.test(String(x.id||""))));
   }
   /* samakan sub-cabang dengan cabang aktif & hitung status induk. true = ada perubahan */
   function syncSubs_(item){
@@ -18547,9 +18560,15 @@ function loadAdminBertugas(){
       var before=list.length;
       list=list.filter(function(x){ return !(x&&x.wajib&&x.done&&String(x.id).indexOf(pref)!==0); });
       if(list.length!==before) changed=true;
+      // BA Air Uji hanya tampil pada hari deadline-nya
+      var hariIni=key+"-"+pad2_(now.getDate()), n0=list.length;
+      list=list.filter(function(x){ return !(x && /^wajib_\d{4}-\d{2}_1[01]$/.test(String(x.id)) && x.due!==hariIni); });
+      if(list.length!==n0) changed=true;
       wajibDefs_(y,m).forEach(function(d){
         var k=+String(d.id).split("_").pop();
         var from=d.from; delete d.from;
+        var only=d.only; delete d.only;
+        if(only && now.getDate()!==from) return;
         if(from===null) return;                      // tanggal lelang belum diketahui
         var lama=list.filter(function(x){ return x&&x.id===d.id; })[0];
         if(from!==undefined && now.getDate()<from){  // belum waktunya muncul
@@ -18560,6 +18579,7 @@ function loadAdminBertugas(){
           return;
         }
         if(lama && (from!==undefined || k===K_BERSIH_) && lama.due!==d.due){ lama.due=d.due; lama.updatedAt=Date.now(); changed=true; }
+        if(lama && k>=10 && lama.text!==d.text){ lama.text=d.text; lama.updatedAt=Date.now(); changed=true; }
         if(has[d.id]){ if(seen.indexOf(d.id)<0) seen.push(d.id); return; }
         /* Kas Kecil & Kirim Lelang: hanya disembunyikan kalau dihapus lewat tombol x, bukan karena hilang saat sinkron */
         var hapus=[]; try{ hapus=JSON.parse(localStorage.getItem("gue_todo_wajib_del")||"[]"); }catch(e){}
@@ -18642,10 +18662,34 @@ function loadAdminBertugas(){
       '<button type="button" class="todo-del-btn" onclick="window.__todoDelete(\''+item.id+'\')">×</button>'+
     '</div>';
   }
+  /* tombol Follow Up WA ke grup: daftar cabang yang belum; 7 kas kecil, 8 lelang, 9 jadwal, 10/11 BA air uji, 12 jerigen */
+  var FU_={
+    7:["melakukan *penutupan Kas Kecil periode {periode}*","Mohon segera dilakukan penutupannya ya."],
+    8:["melakukan *set pengiriman lelang*","Mohon segera set pengiriman di program ya."],
+    9:["menyelesaikan *pembuatan jadwal*","Mohon segera diselesaikan, dan kalau sudah selesai diisi segera *submit* ya."],
+    10:["mengirimkan *BA Pergantian Air Uji*","Mohon segera dikirimkan ya."],
+    11:["mengirimkan *BA Pergantian Air Uji*","Mohon segera dikirimkan ya."],
+    12:["melakukan *Pergantian Jerigen Air Uji*","Mohon segera lakukan pembelian Air Uji ya."]
+  };
+  function waFollow_(item){
+    var m=/^wajib_\d{4}-\d{2}_(\d+)$/.exec(String(item.id)), isi=m&&FU_[m[1]];
+    var belum=(item.subs||[]).filter(function(x){ return !x.done; });
+    if(!isi || !belum.length) return "";
+    var p=String(item.due||"").split("-"), ada=p.length===3;
+    var teks="Berikut daftar cabang yang belum "+isi[0].replace("{periode}",ada?BLN_FULL_[p[1]-1]+" "+p[0]:"")+":\n\n"+
+      belum.map(function(x,i){ return (i+1)+". "+x.k; }).join("\n")+"\n\n"+isi[1]+
+      (ada?"\nDeadline: "+(+p[2])+" "+BLN_FULL_[p[1]-1]+" "+p[0]:"")+"\nTerima kasih.";
+    /* !important: gaya tema aplikasi menimpa warna tulisan */
+    var c="color:#067647!important;-webkit-text-fill-color:#067647!important;";
+    return '<a href="https://api.whatsapp.com/send?text='+encodeURIComponent(teks)+'" target="_blank" rel="noopener" data-keepcolor title="Kirim daftar cabang yang belum ke grup WA" '+
+      'style="grid-column:1/-1;justify-self:end;display:inline-flex!important;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid #ABEFC6!important;border-radius:999px;background:#ECFDF3!important;'+c+'font-size:12px!important;font-weight:600!important;text-decoration:none!important">'+
+      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#067647" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>'+
+      '<span style="'+c+'">Follow Up · '+belum.length+' belum</span></a>';
+  }
   function rowGroup_(item){
     var subs=Array.isArray(item.subs)?item.subs:[];
     var n=subs.filter(function(s){ return !!s.done; }).length;
-    var open=openGroups_[item.id]!==false;
+    var open=openGroups_[item.id]===true;   /* default tertutup */
     var inner=subs.length ? subs.map(function(s){
       return '<label class="todo-sub'+(s.done?" done":"")+'">'+
         '<input type="checkbox" '+(s.done?"checked":"")+' onchange="'+(/_9$/.test(item.id)?'window.__accJadwal':'window.__todoSub')+'(\''+item.id+'\',\''+esc(s.k)+'\', this.checked, this)">'+
@@ -18659,8 +18703,20 @@ function loadAdminBertugas(){
         '<button type="button" class="todo-expand" title="Buka / tutup" onclick="window.__todoExpand(\''+item.id+'\')">›</button>'+
         '<button type="button" class="todo-del-btn" onclick="window.__todoDelete(\''+item.id+'\')">×</button>'+
       '</div>'+
-      '<div class="todo-subs">'+inner+'</div>'+
+      '<div class="todo-subs">'+inner+waFollow_(item)+'</div>'+
     '</div>';
+  }
+  /* tugas air uji ditampilkan dalam satu kelompok "Pergantian Air Uji" */
+  function rowsAir_(items,row){
+    var re=/^wajib_\d{4}-\d{2}_1[012]$/;
+    var air=items.filter(function(x){ return re.test(String(x.id)); }), sudah=false;
+    return items.map(function(x){
+      if(!re.test(String(x.id))) return row(x);
+      if(sudah) return "";
+      sudah=true;
+      return '<div style="border-left:3px solid #2563EB;padding-left:8px;margin-bottom:8px">'+
+        '<div style="font-weight:700;font-size:13px;margin:2px 0 6px">Pergantian Air Uji</div>'+air.map(row).join("")+'</div>';
+    }).join("");
   }
   function setText_(id,t){ var el=document.getElementById(id); if(el) el.textContent=t; }
 
@@ -18686,8 +18742,8 @@ function loadAdminBertugas(){
       ? (function(){
           var row=function(x){ return isGroup_(x)?rowGroup_(x):rowPlain_(x); };
           var sudah=routine.filter(function(x){ return !!x.done; });
-          return routine.filter(function(x){ return !x.done; }).map(row).join("")+
-            (sudah.length ? '<button type="button" class="rt-done" aria-expanded="'+doneOpen_+'" onclick="window.__todoDoneToggle()">'+(doneOpen_?'▾ ':'▸ ')+sudah.length+' selesai</button>'+(doneOpen_?sudah.map(row).join(""):'') : '');
+          return rowsAir_(routine.filter(function(x){ return !x.done; }),row)+
+            (sudah.length ? '<button type="button" class="rt-done" aria-expanded="'+doneOpen_+'" onclick="window.__todoDoneToggle()">'+(doneOpen_?'▾ ':'▸ ')+sudah.length+' selesai</button>'+(doneOpen_?rowsAir_(sudah,row):'') : '');
         })()
       : '<div class="todo-empty">Belum ada tugas rutin bulan ini.</div>';
     if(pb) pb.innerHTML = pending.length ? pending.map(rowPlain_).join("") : '<div class="todo-empty">Tidak ada tugas aktif.</div>';
@@ -18742,12 +18798,12 @@ function loadAdminBertugas(){
     saveLocalTodos(list); renderTodos(); scheduleTodoSync();
   }
   function expandGroup(id){
-    openGroups_[id] = !(openGroups_[id]!==false);
+    openGroups_[id] = openGroups_[id]!==true;
     renderTodos();
   }
   function deleteTodo(id){
     var list=loadLocalTodos();
-    if(/^wajib_\d{4}-\d{2}_[789]$/.test(String(id))){
+    if(/^wajib_\d{4}-\d{2}_([789]|1[012])$/.test(String(id))){
       try{ var h=JSON.parse(localStorage.getItem("gue_todo_wajib_del")||"[]"); h.push(String(id)); localStorage.setItem("gue_todo_wajib_del", JSON.stringify(h.slice(-24))); }catch(e){}
     }
     var mm=/^wajib_\d{4}-\d{2}_c([a-z0-9]+)$/i.exec(String(id));
@@ -18799,7 +18855,7 @@ function loadAdminBertugas(){
     box.innerHTML=list.map(function(n){
       var active = n.id===activeNoteId ? " is-active" : "";
       var lines=String(n.body||"").split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
-      var preview=(lines[0]||"").slice(0,60);
+      var preview=(lines[0]||"").replace(/^(#{1,2}|[-*\u2022]|\d+[.)]|\[[ xX]?\])\s+/,"").replace(/\*\*/g,"").slice(0,60);
       return '<button type="button" class="notes-item'+active+'" onclick="window.__notesOpen(\''+n.id+'\')">'+
         '<div class="notes-item-title">'+esc(n.title||"Tanpa judul")+'</div>'+
         '<div class="notes-item-preview">'+esc(preview||"Catatan kosong")+'</div>'+
@@ -23731,5 +23787,194 @@ html .mk-scope .mk-mxc.no,html .mk-scope .mk-mxh.late{background:#FFF8F8!importa
 #mkPop button{display:block;width:100%!important;height:42px!important;margin:8px 0 0!important;border-radius:10px!important;border:1px solid #D5DCEA!important;background:#fff!important;color:#0B1F4B!important;-webkit-text-fill-color:#0B1F4B!important;font-weight:700;cursor:pointer}
 #mkPop button[data-a="isi"]{background:#0B1F4B!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
+<style id="notepad-v5">
+#todoModal#todoModal #todoModalPanel#todoModalPanel:has(#todoPaneNotes:not([style*="none"])):not(#_h):not(#_h):not(#_h):not(#_h){width:min(1060px,calc(100vw - 32px)) !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-layout{grid-template-columns:270px minmax(0,1fr) !important;height:clamp(280px,calc(100dvh - 180px),620px) !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel .note-title-input{font-size:24px !important;font-weight:700 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #nxBar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;flex:0 0 auto}
+#nxBar button{height:32px;padding:0 10px;border:1px solid #D5DEEE;border-radius:8px;background:#fff;color:#1E3A8A;-webkit-text-fill-color:#1E3A8A;font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+#nxBar button.nx-mode{margin-left:auto;background:#1E3A8A;border-color:#1E3A8A;color:#fff;-webkit-text-fill-color:#fff}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #notesEditorInner.nx-read #nxBar button:not(.nx-mode){display:none !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #nxBar{height:auto !important;min-height:0 !important;margin:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #nxBar button{flex:0 0 auto !important;width:auto !important;height:30px !important;min-height:0 !important;margin:0 !important}
+#nxRead{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;padding:4px 18px 20px;background:#fff;border:1px solid #E2E8F0;border-radius:12px;color:#172554;font:400 15px/1.7 Inter,system-ui,sans-serif;overflow-wrap:anywhere;cursor:text}
+#nxRead>*{max-width:68ch}
+#nxRead h3,#nxRead h4{margin:18px 0 6px;color:#0B1F4B;line-height:1.35;font-family:Inter,system-ui,sans-serif}
+#nxRead h3{font-size:19px;padding-bottom:6px;border-bottom:2px solid #DBE4FA}
+#nxRead h4{font-size:15.5px}
+#nxRead p{margin:6px 0}
+#nxRead ul,#nxRead ol{margin:6px 0;padding-left:26px}
+#nxRead ul{list-style:disc}#nxRead ol{list-style:decimal}
+#nxRead li{display:list-item;margin:4px 0}
+#nxRead label{display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer}
+#nxRead label input{width:17px;height:17px;margin:4px 0 0;flex:0 0 auto;accent-color:#2A5BD7}
+#nxRead label.on span{text-decoration:line-through;opacity:.55}
+#nxRead hr{border:0;border-top:1px solid #E2E8F0;margin:14px 0}
+#todoModal#todoModal #todoModalPanel#todoModalPanel #notesEditorInner.nx-read #noteBodyInput{display:none !important}
+#notesEditorInner.nx-read #nxRead{display:block}
+#notesEditorInner.nx-read #nxBar button:not(.nx-mode){display:none}
+html[data-mode="dark"] #nxRead{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#E2E9FF}
+html[data-mode="dark"] #nxRead h3,html[data-mode="dark"] #nxRead h4{color:#fff}
+html[data-mode="dark"] #nxBar button:not(.nx-mode){background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#C9DAFF;-webkit-text-fill-color:#C9DAFF}
+@media (max-width:700px){#todoModal#todoModal #todoModalPanel#todoModalPanel .notes-layout{grid-template-columns:minmax(0,1fr) !important;height:calc(92dvh - 170px) !important}}
+</style>
+<script id="notepad-v5-js">
+(function(){
+  var inner=document.getElementById("notesEditorInner"), ta=document.getElementById("noteBodyInput"), meta=document.getElementById("noteMeta");
+  if(!inner||!ta||!meta) return;
+  var bar=document.createElement("div"); bar.id="nxBar";
+  [["# ","Judul"],["## ","Subjudul"],["- ","• Daftar"],["1. ","1. Nomor"],["[ ] ","☐ Ceklis"],["**","Tebal"],["---","Garis"],["mode",""]].forEach(function(b){
+    var e=document.createElement("button"); e.type="button"; e.textContent=b[1]; e.setAttribute("data-nx",b[0]);
+    if(b[0]==="mode") e.className="nx-mode"; bar.appendChild(e);
+  });
+  var view=document.createElement("div"); view.id="nxRead";
+  inner.insertBefore(bar,ta); inner.insertBefore(view,ta.nextSibling);
+  var MARK=/^\s*(#{1,2} |[-*•] |\d+[.)] |\[[ xX]?\] ?)/;
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+  function render(){
+    var html="", list="";
+    function close(){ if(list){ html+="</"+list+">"; list=""; } }
+    ta.value.split("\n").forEach(function(line,i){
+      var t=line.trim(), m;
+      if((m=/^\[([ xX]?)\]\s*(.*)$/.exec(t))){ close(); var on=/x/i.test(m[1]); html+='<label class="'+(on?"on":"")+'"><input type="checkbox" data-line="'+i+'"'+(on?" checked":"")+'><span>'+esc(m[2])+'</span></label>'; }
+      else if((m=/^[-*•]\s+(.*)$/.exec(t))){ if(list!=="ul"){ close(); html+="<ul>"; list="ul"; } html+="<li>"+esc(m[1])+"</li>"; }
+      else if((m=/^(\d+)[.)]\s+(.*)$/.exec(t))){ if(list!=="ol"){ close(); html+='<ol start="'+m[1]+'">'; list="ol"; } html+="<li>"+esc(m[2])+"</li>"; }
+      else { close();
+        if((m=/^(#{1,2})\s+(.*)$/.exec(t))){ var h=m[1].length===1?"h3":"h4"; html+="<"+h+">"+esc(m[2])+"</"+h+">"; }
+        else if(t==="---") html+="<hr>";
+        else if(t) html+="<p>"+esc(t)+"</p>";
+      }
+    });
+    close(); view.innerHTML=html||"<p>Catatan masih kosong. Klik Ubah untuk menulis.</p>";
+  }
+  function setMode(read){
+    inner.classList.toggle("nx-read",read);
+    bar.querySelector(".nx-mode").textContent=read?"Ubah":"Selesai";
+    if(read) render();
+  }
+  function save(){ if(window.__notesSaveBody) window.__notesSaveBody(); }
+  var current=null;
+  new MutationObserver(function(){
+    var id=localStorage.getItem("gue_notes_active_v1");
+    if(id!==current){ current=id; setMode(!!ta.value.trim()); }
+    else if(inner.classList.contains("nx-read")) render();
+  }).observe(meta,{childList:true});
+  bar.addEventListener("click",function(ev){
+    var b=ev.target.closest("button"); if(!b) return;
+    var k=b.getAttribute("data-nx");
+    if(k==="mode"){ var read=!inner.classList.contains("nx-read"); setMode(read); if(!read) ta.focus(); return; }
+    var v=ta.value, a=ta.selectionStart, z=ta.selectionEnd;
+    ta.focus();
+    if(k==="**") ta.setRangeText("**"+(v.slice(a,z)||"teks")+"**",a,z,"end");
+    else if(k==="---") ta.setRangeText("\n---\n",z,z,"end");
+    else {
+      var s=a?v.lastIndexOf("\n",a-1)+1:0, e=v.indexOf("\n",z>a?z-1:z); if(e<0) e=v.length;
+      var n=0, out=v.slice(s,e).split("\n").map(function(l){ return (k==="1. "?(++n)+". ":k)+l.replace(MARK,""); }).join("\n");
+      ta.setRangeText(out,s,e,"end");
+    }
+    save();
+  });
+  ta.addEventListener("keydown",function(ev){
+    if(ev.key!=="Enter"||ev.shiftKey||ev.isComposing||ta.selectionStart!==ta.selectionEnd) return;
+    var a=ta.selectionStart, s=a?ta.value.lastIndexOf("\n",a-1)+1:0, line=ta.value.slice(s,a);
+    var m=/^(\s*)([-*•] |(\d+)([.)]) |\[[ xX]?\] ?)(.*)$/.exec(line); if(!m) return;
+    ev.preventDefault();
+    if(!m[5].trim()) ta.setRangeText("",s,a,"end");
+    else ta.setRangeText("\n"+m[1]+(m[3]?(+m[3]+1)+m[4]+" ":(m[2].charAt(0)==="["?"[ ] ":m[2])),a,a,"end");
+    save();
+  });
+  view.addEventListener("click",function(ev){
+    var c=ev.target;
+    if(c.getAttribute("data-line")!==null){
+      var L=ta.value.split("\n"), i=+c.getAttribute("data-line");
+      L[i]=L[i].replace(/\[[ xX]?\]/,c.checked?"[x]":"[ ]"); ta.value=L.join("\n"); save(); render();
+    }
+  });
+  view.addEventListener("dblclick",function(ev){ if(!ev.target.closest("label")){ setMode(false); ta.focus(); } });
+})();
+</script>
+<style id="notepad-v6">
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):has(#todoPaneNotes:not([style*="none"])){width:min(1360px,calc(125vw - 80px),96%) !important;max-width:96% !important;height:min(820px,94%) !important;max-height:94% !important;padding:0 !important;display:flex !important;flex-direction:column !important;border-radius:18px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):has(#todoPaneNotes:not([style*="none"])) .todo-modal-head{margin:0 !important;padding:12px 18px !important;border-bottom:1px solid #E2E8F0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):has(#todoPaneNotes:not([style*="none"])) #todoPaneNotes{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-layout{flex:1 1 auto !important;height:100% !important;grid-template-columns:290px minmax(0,1fr) !important;grid-template-rows:minmax(0,1fr) !important;gap:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-sidebar{padding:16px !important;background:#F5F7FB !important;border:0 !important;border-right:1px solid #E2E8F0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-item{background:transparent !important;border:0 !important;border-radius:10px !important;padding:11px 12px !important;width:100% !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-item.is-active{background:#fff !important;box-shadow:inset 3px 0 0 #2A5BD7,0 1px 4px rgba(15,23,42,.12) !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-editor{background:#fff !important;border:0 !important;border-radius:0 !important;padding:22px 36px 14px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #notesEditorInner{position:relative !important;gap:10px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .note-title-input{border:0 !important;background:transparent !important;padding:0 110px 0 0 !important;font-size:28px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .note-meta{margin:0 !important;padding:0 !important;border:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #nxBar .nx-mode{position:absolute !important;top:6px !important;right:0 !important;height:34px !important;padding:0 20px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #nxBar{padding:8px 0 !important;border-top:1px solid #E2E8F0 !important;border-bottom:1px solid #E2E8F0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #notesEditorInner.nx-read #nxBar{padding:0 !important;border-bottom:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #noteBodyInput{border:0 !important;background:transparent !important;padding:6px 0 !important;font:400 16px/1.75 Inter,system-ui,sans-serif !important;resize:none !important;box-shadow:none !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) #nxRead{border:0 !important;border-radius:0 !important;background:transparent !important;padding:4px 0 20px !important;font-size:16px !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-editor-foot{border:0 !important;padding:0 !important;margin:0 !important}
+#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-del-btn{background:transparent !important;border:0 !important;padding:0 !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-sidebar{background:rgba(0,0,0,.18) !important;border-color:rgba(255,255,255,.1) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-item.is-active{background:rgba(141,178,255,.18) !important}
+html[data-mode="dark"] #todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-editor{background:transparent !important}
+@media (max-width:700px){#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-layout{grid-template-columns:minmax(0,1fr) !important;grid-template-rows:auto minmax(0,1fr) !important}#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-sidebar{padding:10px !important;border-right:0 !important;border-bottom:1px solid #E2E8F0 !important}#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-item{width:150px !important}#todoModal#todoModal #todoModalPanel#todoModalPanel:not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h):not(#_h) .notes-editor{padding:14px !important}}
+</style>
+<script id="audit-tahun">
+(function(){
+  var now=new Date().getFullYear();
+  [["auditTahun","auditLoadBtn"],["kanitAuditTahun","kanitAuditLoadBtn"]].forEach(function(p){
+    var s=document.getElementById(p[0]); if(!s) return;
+    for(var y=now;y>=2026;y--) s.add(new Option(y,y));
+    s.value=String(now);
+    s.addEventListener("change",function(){ var b=document.getElementById(p[1]); if(b) b.click(); });
+  });
+  var t=document.getElementById("kanitAcpTahun"); if(t) t.value=now;
+})();
+</script>
+<script id="bulan-per-tahun">
+(function(){
+  var RE=/(?:Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(20\d{2})/i;
+  function thn(o){ var m=RE.exec(o.textContent); return m?m[1]:""; }
+  function pasang(sel){
+    var field=sel.closest(".field"), wrap=document.createElement(field?"div":"span"), y=document.createElement("select");
+    wrap.className=field?field.className:""; y.setAttribute("aria-label","Tahun"); y.setAttribute("data-tahun-untuk",sel.id);
+    if(field){ var l=document.createElement("label"); l.textContent="Tahun"; wrap.appendChild(l); }
+    wrap.appendChild(y);
+    var ref=field||sel; ref.parentNode.insertBefore(wrap,ref);
+    function sync(){
+      var opts=[].slice.call(sel.options), years=[];
+      opts.forEach(function(o){ var t=thn(o); if(t&&years.indexOf(t)<0) years.push(t); });
+      years.sort().reverse();
+      var cur=(sel.selectedOptions[0]&&thn(sel.selectedOptions[0]))||years[0]||"";
+      if([].map.call(y.options,function(o){return o.value;}).join()!==years.join()){
+        y.innerHTML=""; years.forEach(function(t){ y.add(new Option(t,t)); });
+      }
+      y.value=cur;
+      wrap.style.display=years.length>1?"":"none";
+      opts.forEach(function(o){ var t=thn(o); o.hidden=o.disabled=!!(t&&t!==cur); });
+    }
+    y.addEventListener("change",function(){
+      var opts=[].slice.call(sel.options), bulan=(sel.selectedOptions[0]?sel.selectedOptions[0].textContent:"").split(" ")[0];
+      var ada=opts.filter(function(o){ return thn(o)===y.value; });
+      var pilih=ada.filter(function(o){ return o.textContent.indexOf(bulan)===0; })[0]||ada[0];
+      if(!pilih) return;
+      opts.forEach(function(o){ o.hidden=o.disabled=false; });
+      sel.value=pilih.value; sync();
+      sel.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    sel.addEventListener("change",sync);
+    sel.addEventListener("focus",sync);
+    sel.addEventListener("pointerenter",sync);
+    new MutationObserver(sync).observe(sel,{childList:true});
+    sync();
+  }
+  function cari(){
+    [].forEach.call(document.querySelectorAll("select[id]:not([data-per-tahun])"),function(s){
+      if([].some.call(s.options,function(o){ return RE.test(o.textContent); })){ s.setAttribute("data-per-tahun","1"); pasang(s); }
+    });
+  }
+  var t=null;
+  new MutationObserver(function(){ clearTimeout(t); t=setTimeout(cari,200); }).observe(document.body,{childList:true,subtree:true});
+  cari();
+})();
+</script>
 </body>
 </html>
